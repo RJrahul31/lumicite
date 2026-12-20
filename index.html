@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lumicite — how AI sees your firm</title>
-<meta name="description" content="When clients ask AI who to trust, most professional firms are invisible. Lumicite measures exactly where you stand across every major AI platform — then does the work to make you the recommendation.">
+<title>Lumicite - how AI sees your firm</title>
+<meta name="description" content="When clients ask AI who to trust, most professional firms are invisible. Lumicite measures where you stand across the major AI platforms, then does the work to improve it.">
 <meta name="theme-color" content="#0E1116">
 <link rel="canonical" href="https://www.lumicite.in/">
 
@@ -18,16 +18,16 @@
 
 <!-- open graph / twitter -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lumicite — how AI sees your firm">
-<meta property="og:description" content="Lumicite measures whether AI recommends your firm across every major platform — then does the work to earn it. Measured, not promised.">
+<meta property="og:title" content="Lumicite - how AI sees your firm">
+<meta property="og:description" content="Lumicite measures whether AI recommends your firm across every major platform - then does the work to earn it. Measured, not promised.">
 <meta property="og:image" content="https://www.lumicite.in/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://www.lumicite.in/">
 <meta property="og:site_name" content="Lumicite">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lumicite — how AI sees your firm">
-<meta name="twitter:description" content="Lumicite measures whether AI recommends your firm across every major platform — then does the work to earn it. Measured, not promised.">
+<meta name="twitter:title" content="Lumicite - how AI sees your firm">
+<meta name="twitter:description" content="Lumicite measures whether AI recommends your firm across every major platform - then does the work to earn it. Measured, not promised.">
 <meta name="twitter:image" content="https://www.lumicite.in/assets/og-image.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,7 +100,7 @@
   .shift-intro{margin:0 auto 52px;text-align:center}
   .shift-intro .shift-title{max-width:none;white-space:nowrap;margin:0 auto}
   .shift-intro .lead{max-width:62ch;margin:18px auto 0}
-  /* §1 + §3 + §7 grid-pattern background — adapted from grid-pattern.tsx, brand-tuned */
+  /* §1 + §3 + §7 grid-pattern background - adapted from grid-pattern.tsx, brand-tuned */
   #shift,#seo,#honest{overflow:hidden}
   #shift > .wrap,#seo > .wrap,#honest > .wrap{position:relative;z-index:1}
   .grid-pattern{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;
@@ -144,6 +144,34 @@
   .nav-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
   .nav-burger span{width:22px;height:2px;background:var(--paper);border-radius:2px;transition:.3s}
 
+  /* services dropdown - a click/keyboard disclosure on desktop, an open list
+     in the mobile menu (index.html and site.css each carry this; keep in sync) */
+  .nav-links{white-space:nowrap}
+  .nav-drop{position:relative}
+  .nav-drop-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;transition:color .2s}
+  .nav-drop-btn:hover,.nav-drop-btn[aria-expanded="true"]{color:var(--paper)}
+  .nav-caret{display:inline-block;transition:transform .2s}
+  .nav-drop-btn[aria-expanded="true"] .nav-caret{transform:rotate(180deg)}
+  .nav-drop-label{display:none}
+  .nav-sub{list-style:none;display:none;position:absolute;top:calc(100% + 16px);left:-18px;min-width:236px;padding:8px;background:var(--ink-2);border:1px solid var(--line-dark);border-radius:12px;box-shadow:0 24px 50px -24px rgba(0,0,0,.9)}
+  .nav-drop.open .nav-sub{display:block}
+  .nav-sub a{display:block;padding:10px 12px;border-radius:7px}
+  .nav-sub a:hover{background:var(--ink-3)}
+  /* the seven-item menu needs more room than 820px allows */
+  @media(max-width:980px){
+    .nav-menu{display:none}
+    .nav-burger{display:flex}
+    header.nav.open .nav-menu{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:20px;max-height:calc(100vh - 64px);overflow-y:auto;background:rgba(14,17,22,0.97);backdrop-filter:blur(14px) saturate(1.2);padding:24px;border-bottom:1px solid var(--line-dark)}
+    header.nav.open .nav-links{flex-direction:column;align-items:flex-start;gap:18px;font-size:14px}
+    header.nav.open .nav-cta{display:inline-flex}
+    .nav-drop-btn{display:none}
+    .nav-drop-label{display:block}
+    .nav-sub{display:block;position:static;min-width:0;margin:14px 0 0;padding:0 0 0 16px;background:none;border:0;border-left:1px solid var(--line-dark);border-radius:0;box-shadow:none}
+    .nav-sub a{padding:0}
+    .nav-sub li + li{margin-top:14px}
+    .nav-sub a:hover{background:none}
+  }
+
   /* ── hero ────────────────────────────────── */
   .hero{padding-top:168px;padding-bottom:96px;overflow:hidden}
   .hero .glow{position:absolute;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(47,224,174,0.17),transparent 60%);top:-220px;right:-180px;filter:blur(24px);z-index:0;animation:pulse 8s ease-in-out infinite}
@@ -157,14 +185,13 @@
   .hero-stat .big{color:var(--signal);font-size:15px;font-weight:500}
   .hero-stat .src{color:var(--graphite-2)}
 
-  /* hero visual — tilted "live scan" dashboard card */
+  /* hero visual - tilted "live scan" dashboard card */
   .hero-visual{position:relative}
   .dash-card{background:var(--ink-2);border:1px solid var(--line-dark);border-radius:18px;padding:30px;position:relative;z-index:1;
     transform-origin:left center;box-shadow:0 50px 100px -50px rgba(0,0,0,.95);transform:rotate(4deg) scale(1.06);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
   .hero-visual:hover .dash-card{transform:rotate(0) scale(1.06)}
-  .dc-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line-dark);padding-bottom:16px;margin-bottom:18px}
-  .dc-live{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--signal);display:flex;align-items:center;gap:9px}
-  .dc-sub{font-family:var(--mono);font-size:10.5px;letter-spacing:0.06em;color:var(--graphite-2);margin-top:7px;text-transform:uppercase}
+  .dc-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line-dark);padding-bottom:16px;margin-bottom:18px}
+  .dc-sub{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--graphite-2);display:flex;align-items:center;gap:11px}
   .live-dot{width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px 2px rgba(47,224,174,.6);animation:livepulse 2.4s ease-in-out infinite}
   @keyframes livepulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
   .dc-prompt{font-family:var(--mono);font-size:13px;color:#C7CCD2;background:var(--ink-3);border:1px solid var(--line-dark);border-radius:9px;padding:12px 14px;line-height:1.5}
@@ -184,14 +211,14 @@
   .dc-metric .mv{font-family:var(--mono);font-size:14px;color:var(--paper);margin-top:5px}
   .dc-metric .mv.sig{color:var(--signal)}
   .dc-metric.right{text-align:right}
-  /* one restrained, on-brand floating accent — the mark's lit-line motif */
+  /* one restrained, on-brand floating accent - the mark's lit-line motif */
   .accent-chip{position:absolute;top:-20px;left:-20px;z-index:2;background:var(--ink-3);border:1px solid var(--line-dark);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:6px;box-shadow:0 24px 50px -30px rgba(0,0,0,.9);transform:rotate(-6deg)}
   .accent-chip span{display:block;height:5px;border-radius:3px;background:var(--graphite);opacity:.5}
   .accent-chip span:nth-child(1){width:22px}
   .accent-chip span:nth-child(2){width:31px;background:var(--signal);opacity:1;box-shadow:0 0 10px 1px rgba(47,224,174,.55)}
   .accent-chip span:nth-child(3){width:16px}
 
-  /* trust strip — the platforms Lumicite measures across (official logos) */
+  /* trust strip - the platforms Lumicite measures across (official logos) */
   .trust{margin-top:64px;padding-top:30px;border-top:1px solid var(--line-dark);display:flex;align-items:center;gap:16px 36px;flex-wrap:wrap}
   .trust-label{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--graphite-2)}
   .trust-logos{list-style:none;display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap}
@@ -275,7 +302,7 @@
   .layer p{font-size:15px;color:#3A4048;margin-top:12px;line-height:1.55}
   .layer .note{font-family:var(--mono);font-size:12px;color:var(--graphite);margin-top:14px;padding-top:14px;border-top:1px solid var(--mist);line-height:1.6}
 
-  /* ── §5 bento — adapted from combined-featured-section.tsx ── */
+  /* ── §5 bento - adapted from combined-featured-section.tsx ── */
   .bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:1fr;gap:28px;margin-top:52px}
   .bcard{background:var(--paper-2);border:1px solid var(--mist);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px}
   .bcard.lg{grid-column:span 6}
@@ -290,6 +317,8 @@
   .bviz{display:flex;flex-direction:column;gap:10px}
   .bcap{font-family:var(--mono);font-size:11px;color:var(--graphite);line-height:1.5}
   .bcap .src{color:var(--graphite-2)}
+  .bnote{font-size:14px;line-height:1.55;color:#3A4048;border-top:1px solid var(--mist);padding-top:16px}
+  .bnote a{color:var(--signal-deep);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
   /* robots panel */
   .robots{background:var(--paper);border:1px solid var(--mist);border-radius:12px;padding:16px 18px;font-family:var(--mono);font-size:12.5px;line-height:1.5;color:#3A4048;overflow-x:auto}
   .robots .cmt{color:var(--graphite-2);margin-bottom:6px}
@@ -338,6 +367,9 @@
   .audit-side .path p{font-size:15.5px;color:#C7CCD2;line-height:1.6}
   .audit-side .path .nq{font-family:var(--mono);font-size:12px;color:var(--graphite-2);margin-top:14px}
 
+  .audit-side .path-quiet p{font-size:14.5px;color:var(--graphite-2)}
+  .audit-side .path-quiet .btn-ghost{display:inline-block;margin-top:14px;font-size:14.5px}
+
   /* ── limitations (§7) ────────────────────── */
   .honest{display:grid;grid-template-columns:1fr 1fr;margin-top:44px}
   .honest .col{padding-right:48px}
@@ -366,7 +398,7 @@
   .who-card .d{font-size:14px;color:#C7CCD2;margin-top:8px;line-height:1.5}
   @media(max-width:1080px) and (min-width:821px){
     .who-grid{grid-template-columns:repeat(2,1fr)}
-    /* six nav items need tighter gaps below 1080px or the row wraps */
+    /* the nav items need tighter gaps below 1080px or the row wraps */
     .nav-inner{padding:18px 32px}
     .nav-menu{gap:18px}
     .nav-links{gap:18px}
@@ -405,12 +437,17 @@
   form.contact textarea{min-height:84px;resize:vertical}
   form.contact input:focus,form.contact textarea:focus{outline:none;border-color:var(--signal)}
   form.contact input::placeholder,form.contact textarea::placeholder{color:var(--graphite)}
+  form.contact select{width:100%;-webkit-appearance:none;appearance:none;background:var(--ink-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238A9098' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line-dark);border-radius:9px;padding:12px 38px 12px 14px;color:var(--paper);font-family:var(--sans);font-size:15px;cursor:pointer;transition:border-color .2s}
+  form.contact select:invalid{color:var(--graphite-2)}
+  form.contact select option{background:var(--ink-3);color:var(--paper)}
+  form.contact select:focus{outline:none;border-color:var(--signal)}
   form.contact .btn{width:100%;justify-content:center;margin-top:6px}
   .form-thanks{background:var(--ink-2);border:1px solid var(--line-dark);border-radius:16px;padding:32px;font-size:16px;line-height:1.6;color:#C7CCD2}
   .form-thanks strong{color:var(--signal);font-weight:600;display:block;margin-top:4px}
   .start-contact{margin-top:34px;font-family:var(--mono);font-size:14px;color:#C7CCD2;line-height:2}
-  .start-contact a{color:var(--signal)}
-  .start-contact .lbl{color:var(--graphite-2);display:inline-block;width:18px}
+  .start-contact a{color:var(--signal);display:inline-flex;align-items:center;gap:14px}
+  .start-contact svg{width:20px;height:20px;flex:none}
+  .start-contact div + div{margin-top:8px}
 
   /* ── footer ──────────────────────────────── */
   footer{background:var(--ink);color:var(--graphite-2);padding:64px 0 56px;border-top:1px solid var(--line-dark)}
@@ -420,6 +457,10 @@
   .foot-tag{font-family:var(--mono);font-size:12px;letter-spacing:0.06em;color:var(--graphite-2);margin-top:14px}
   .foot-contact{font-family:var(--mono);font-size:13px;color:var(--graphite-2);text-align:right;line-height:1.9}
   .foot-contact a{color:var(--paper)}
+  .foot-social{display:flex;justify-content:flex-end;gap:6px;margin:10px -11px 0 0}
+  .foot-social a{display:flex;align-items:center;justify-content:center;width:42px;height:42px;color:var(--graphite-2);transition:color .2s}
+  .foot-social a:hover{color:var(--signal)}
+  .foot-social svg{width:20px;height:20px;display:block}
   .foot-rule{height:1px;background:var(--line-dark);margin:36px 0 24px}
   .foot-fine{font-family:var(--mono);font-size:11.5px;color:var(--graphite-2);line-height:1.9;letter-spacing:0.02em}
   .foot-legal{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px}
@@ -465,11 +506,6 @@
     .wrap{padding:0 24px}
     section{padding:72px 0}
     .nav-inner{padding:16px 24px}
-    .nav-menu{display:none}
-    .nav-burger{display:flex}
-    header.nav.open .nav-menu{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:20px;background:rgba(14,17,22,0.97);backdrop-filter:blur(14px) saturate(1.2);padding:24px;border-bottom:1px solid var(--line-dark)}
-    header.nav.open .nav-links{flex-direction:column;align-items:flex-start;gap:18px;font-size:14px}
-    header.nav.open .nav-cta{display:inline-flex}
     .hero{padding-top:128px}
     .hero-grid{grid-template-columns:1fr;gap:0}
     .hero-copy{display:contents}
@@ -477,11 +513,12 @@
     .hero-stat{order:2}
     .dash-card{transform:none;transform-origin:center}
     .accent-chip{top:-14px;left:auto;right:8px;transform:rotate(-6deg) scale(.92)}
+    .dc-head .mark{display:none}
     .trust{margin-top:48px;gap:18px}
     .trust-logos{gap:14px 22px}
     .stat-grid,.method,.layers,.who-grid{grid-template-columns:1fr}
     .bento{grid-template-columns:1fr;grid-auto-rows:auto}
-    .bento .bcard{grid-column:auto}
+    .bento .bcard{grid-column:auto;min-width:0}
     .sec-head,.split{grid-template-columns:1fr;gap:18px}
     .sec-head{margin-bottom:36px}
     .demo-title,.seo-title{white-space:normal;margin-bottom:28px}
@@ -506,6 +543,7 @@
     .honest-close::before{left:4px}.honest-close::after{right:4px}
     .device-demo{order:-1}
     .foot-contact{text-align:left}
+    .foot-social{justify-content:flex-start;margin:10px 0 0 -11px}
     .foot-top{flex-direction:column;gap:24px}
     .modal{padding:0}
     .modal-panel{width:100%;height:100%;max-height:100%;border-radius:0}
@@ -517,7 +555,7 @@
 <body>
 <div class="grain"></div>
 
-<!-- the cited line — primary mark (sprite) -->
+<!-- the cited line - primary mark (sprite) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="mark" viewBox="0 0 48 48">
   <rect x="10" y="12" width="20" height="5" rx="2.5" fill="currentColor" opacity="0.4"/>
   <rect class="dot" x="10" y="21.5" width="29" height="6.5" rx="3.25"/>
@@ -533,12 +571,20 @@
     </a>
     <div class="nav-menu" id="navmenu">
       <nav class="nav-links" aria-label="Primary">
-        <a href="#shift">the shift</a>
-        <a href="#how">how it works</a>
-        <a href="#audit">the audit</a>
+        <a href="/#shift">the shift</a>
+        <a href="/#how">how it works</a>
+        <div class="nav-drop">
+          <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-services">services <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <span class="nav-drop-label" id="nav-services-label">services</span>
+          <ul class="nav-sub" id="nav-services">
+            <li><a href="/#audit">AI visibility audit</a></li>
+            <li><a href="/services/local-presence/">AI-ready local presence</a></li>
+          </ul>
+        </div>
+        <a href="/#who">who it's for</a>
         <a href="/blog/">blog</a>
-        <a href="#faq">faq</a>
-        <a href="#contact">contact</a>
+        <a href="/#faq">faq</a>
+        <a href="/#contact">contact</a>
       </nav>
       <a class="nav-cta" href="#audit">see where you stand <span class="ar">→</span></a>
     </div>
@@ -556,7 +602,7 @@
       <div class="hero-copy">
         <div class="hero-kicker fu d1">ai visibility, <b>measured</b> &nbsp;·&nbsp; for professional firms</div>
         <h1 class="hero-title fu d2">How AI sees your&nbsp;firm.</h1>
-        <p class="hero-sub fu d3">When a client asks ChatGPT or Perplexity who to trust, your firm is either in the answer or it isn't. Lumicite measures where you stand across every major AI platform — then does the work to make you the firm it names.</p>
+        <p class="hero-sub fu d3">When a client asks ChatGPT or Perplexity who to trust, your firm is either in the answer or it isn't. Lumicite measures where you stand across every major AI platform - then does the work to earn your place in the answer.</p>
         <div class="cta-row fu d4">
           <a class="btn btn-primary" href="#audit">Start with a visibility audit <span class="ar">→</span></a>
           <a class="btn-ghost" href="#how"><span class="u">see how it works</span></a>
@@ -565,17 +611,16 @@
         <div class="hero-stat fu d5">
           <span class="big">83%</span>
           <span>of people now prefer an AI-generated answer to a page of links.</span>
-          <span class="src">— consumer research, 2026</span>
+          <span class="src">- consumer research, 2026</span>
         </div>
       </div>
 
       <div class="hero-visual fu d4">
         <div class="accent-chip" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="dash-card" role="img" aria-label="Sample AI visibility scan: your firm is cited first; a competitor and a directory also appear; sample visibility score 71 of 120, up 29 since baseline">
+        <div class="dash-card" role="img" aria-label="Sample AI visibility scan: your firm is cited first; a competitor and a directory also appear; sample visibility score 44 of 75, up 18 since baseline">
           <div class="dc-head">
             <div>
-              <div class="dc-live"><span class="live-dot"></span> live scan</div>
-              <div class="dc-sub">visibility dashboard · sample</div>
+              <div class="dc-sub"><span class="live-dot"></span> visibility dashboard · sample</div>
             </div>
             <svg class="mark" style="width:24px;height:24px;color:var(--paper)" aria-hidden="true"><use href="#mark"/></svg>
           </div>
@@ -585,8 +630,8 @@
           <div class="arow"><span class="state off"></span><span class="name">a national competitor</span><span class="tag">also named</span></div>
           <div class="arow"><span class="state off"></span><span class="name">a generic directory</span><span class="tag">not specific</span></div>
           <div class="dc-foot">
-            <div class="dc-metric"><div class="ml">visibility score</div><div class="mv">71 / 120</div></div>
-            <div class="dc-metric right"><div class="ml">since baseline</div><div class="mv sig">▲ +29</div></div>
+            <div class="dc-metric"><div class="ml">visibility score</div><div class="mv">44 / 75</div></div>
+            <div class="dc-metric right"><div class="ml">since baseline</div><div class="mv sig">▲ +18</div></div>
           </div>
         </div>
       </div>
@@ -648,24 +693,24 @@
     <div class="kicker reveal" data-n="01"><span>the shift</span><span class="rule"></span></div>
     <div class="shift-intro">
       <h2 class="reveal shift-title">The client journey changed quietly.</h2>
-      <p class="lead reveal">Referrals still start most engagements. But before a client calls, they check — and increasingly that check happens inside an AI assistant that names just two or three firms. The ones it leaves out lose the client, silently.</p>
+      <p class="lead reveal">Referrals still start most engagements. But before a client calls, they check - and increasingly that check happens inside an AI assistant that names just two or three firms. The ones it leaves out lose the client, silently.</p>
     </div>
 
     <div class="stat-grid">
       <div class="stat-card reveal">
         <div class="fig"><span class="em">~50%</span></div>
         <div class="txt">Organic search traffic is forecast to fall by around 50% by 2028.</div>
-        <div class="src">— Gartner</div>
+        <div class="src">- Gartner</div>
       </div>
       <div class="stat-card reveal">
         <div class="fig">28%</div>
-        <div class="txt">of people now use AI to help find a professional — roughly three times the figure from two years earlier.</div>
-        <div class="src">— Attorney at Work, 2025</div>
+        <div class="txt">of people now use AI to help find a professional - roughly three times the figure from two years earlier.</div>
+        <div class="src">- Attorney at Work, 2025</div>
       </div>
       <div class="stat-card reveal">
         <div class="fig">76% <span class="em">→</span> 38%</div>
         <div class="txt">The overlap between Google's top-10 rankings and AI citations fell in under a year.</div>
-        <div class="src">— Ahrefs, 2026</div>
+        <div class="src">- Ahrefs, 2026</div>
       </div>
     </div>
   </div>
@@ -675,13 +720,13 @@
 <section class="dark" id="demo">
   <div class="wrap">
     <div class="kicker reveal" data-n="02"><span>how ai sees your firm</span><span class="rule"></span></div>
-    <h2 class="reveal demo-title" style="color:var(--paper)">So — how does AI see your firm?</h2>
+    <h2 class="reveal demo-title" style="color:var(--paper)">So - how does AI see your firm?</h2>
 
     <div class="split demo-split">
       <div class="s-body">
-        <p class="lead reveal">There's a simple way to find out. Ask an assistant the question your next client would ask: the best firm for the work you do. Watch which names come back. If yours isn't among them, a competitor is being recommended in your place — today, and every day until something changes.</p>
+        <p class="lead reveal">There's a simple way to find out. Ask an assistant the question your next client would ask: the best firm for the work you do. Watch which names come back. If yours isn't among them, a competitor is being recommended in your place - today, and every day until something changes.</p>
         <hr class="para-div reveal">
-        <p class="lead reveal">Lumicite turns that moment into a number. The <strong>Visibility Score</strong> measures how often, and how prominently, AI names your firm across ChatGPT, Perplexity, Gemini, and Copilot — scored the same way every time, so the trend is real and not a guess.</p>
+        <p class="lead reveal">Lumicite turns that moment into a number. The <strong>Visibility Score</strong> measures how often, and how prominently, AI names your firm across ChatGPT, Perplexity, Gemini, and Copilot - scored the same way every time, so the trend is real and not a guess.</p>
         <div class="cta-row reveal">
           <a class="btn btn-primary" href="#audit">Test your firm <span class="ar">→</span></a>
         </div>
@@ -690,9 +735,9 @@
         <div class="scorecard reveal" aria-label="Sample visibility scorecard">
       <div class="score-head">
         <div>
-          <div class="who">sample — anonymised ca firm</div>
-          <div class="num">71<small>/120</small></div>
-          <div class="delta">▲ +29 since baseline</div>
+          <div class="who">illustrative example - ca firm</div>
+          <div class="num">44<small>/75</small></div>
+          <div class="delta">▲ +18 since baseline</div>
         </div>
         <svg class="mark" style="width:48px;height:48px;color:var(--paper)" aria-hidden="true"><use href="#mark"/></svg>
       </div>
@@ -745,12 +790,12 @@
       </div>
 
       <div class="s-body">
-        <p class="lead reveal">Ranking on Google and being cited by AI used to be the same thing. They have come apart. In mid-2025, 76% of Google's AI answer citations came from pages already ranking in the top 10. By early 2026, that was 38%. — Ahrefs, 2026.</p>
+        <p class="lead reveal">Ranking on Google and being cited by AI used to be the same thing. They have come apart. In mid-2025, 76% of Google's AI answer citations came from pages already ranking in the top 10. By early 2026, that was 38%. - Ahrefs, 2026.</p>
         <hr class="para-div reveal">
-        <p class="lead reveal">The systems now read, weigh, and choose sources on their own terms, and their answers change from one query to the next — so visibility is never "set and forget." Strong SEO is a foundation Lumicite builds on. It is no longer the whole job.</p>
+        <p class="lead reveal">The systems now read, weigh, and choose sources on their own terms, and their answers change from one query to the next - so visibility is never "set and forget." Strong SEO is a foundation Lumicite builds on. It is no longer the whole job.</p>
         <hr class="para-div reveal">
         <h3 class="reveal">Ranking and being recommended have come apart.</h3>
-        <p class="lead reveal" style="margin-top:8px">The gap between where you rank and what AI repeats is the new ground to win — and it is measured, not assumed. — Ahrefs, 2026.</p>
+        <p class="lead reveal" style="margin-top:8px">The gap between where you rank and what AI repeats is the new ground to win - and it is measured, not assumed. - Ahrefs, 2026.</p>
       </div>
     </div>
   </div>
@@ -801,7 +846,7 @@
         </div>
         <div class="trend">
           <span class="tlabel">visibility score · last 4 months</span>
-          <svg viewBox="0 0 320 90" width="100%" height="90" preserveAspectRatio="none" aria-label="Visibility score trend rising from 42 to 71">
+          <svg viewBox="0 0 320 90" width="100%" height="90" preserveAspectRatio="none" aria-label="Visibility score trend rising from 26 to 44">
             <line x1="0" y1="74" x2="320" y2="74" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
             <line x1="0" y1="40" x2="320" y2="40" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
             <polyline points="8,68 80,58 160,44 240,30 312,16" fill="none" stroke="#2FE0AE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -811,7 +856,7 @@
             <circle cx="240" cy="30" r="3" fill="#8A9098"/>
             <circle cx="312" cy="16" r="4" fill="#2FE0AE"/>
           </svg>
-          <span class="tnum">42 → 71 &nbsp;·&nbsp; ▲ +29</span>
+          <span class="tnum">26 → 44 &nbsp;·&nbsp; ▲ +18</span>
         </div>
       </div>
     </div>
@@ -846,8 +891,9 @@
             <div class="row"><span>User-agent: PerplexityBot</span><span class="al">Allow: /</span><span class="ok">✓</span></div>
             <div class="row"><span>User-agent: Google-Extended</span><span class="al">Allow: /</span><span class="ok">✓</span></div>
           </div>
-          <div class="bcap">The AI crawlers most sites block — explicitly welcomed.</div>
+          <div class="bcap">The AI crawlers most sites block - explicitly welcomed.</div>
         </div>
+        <p class="bnote">No website yet, or an incomplete Google profile? <a href="/services/local-presence/">See AI-ready local presence →</a></p>
       </div>
 
       <!-- 04 · ongoing monitoring (top-right, large) -->
@@ -870,7 +916,7 @@
               <div><div class="atitle">Score update <span class="atag">+6</span></div><div class="adesc">visibility this month</div></div>
             </div>
           </div>
-          <div class="bcap">40–60% of cited sources change month to month. <span class="src">— EMARKETER, 2026</span></div>
+          <div class="bcap">40–60% of cited sources change month to month. <span class="src">- EMARKETER, 2026</span></div>
         </div>
       </div>
 
@@ -878,7 +924,7 @@
       <div class="bcard b-authority reveal">
         <div class="beyebrow">authority and citations</div>
         <h3>Earn mentions where AI looks. <span class="muted">The sources that actually feed the answers.</span></h3>
-        <p class="btext">AI leans on a few trusted sources. Lumicite earns genuine presence there — plus citations, reviews, and earned placements.</p>
+        <p class="btext">AI leans on a few trusted sources. Lumicite earns genuine presence there - plus citations, reviews, and earned placements.</p>
         <div class="bviz">
           <div class="cbars" aria-label="Where AI citations come from">
             <div class="cbar lead"><span class="cl">Reddit</span><span class="ctrack"><span class="cfill" style="width:100%"></span></span><span class="cv">40%</span></div>
@@ -886,7 +932,7 @@
             <div class="cbar"><span class="cl">Review sites</span><span class="ctrack"><span class="cfill" style="width:50%"></span></span><span class="cv">20%</span></div>
             <div class="cbar"><span class="cl">Directories</span><span class="ctrack"><span class="cfill" style="width:37.5%"></span></span><span class="cv">15%</span></div>
           </div>
-          <div class="bcap">Where AI citations come from — Reddit leads across major platforms. <span class="src">— citation research, 2026</span></div>
+          <div class="bcap">Where AI citations come from - Reddit leads across major platforms. <span class="src">- citation research, 2026</span></div>
         </div>
       </div>
 
@@ -908,7 +954,7 @@
               <span class="chip">listings</span>
             </div>
           </div>
-          <div class="bcap">44% of citations come from a page's first third. <span class="src">— citation research, 2026</span></div>
+          <div class="bcap">44% of citations come from a page's first third. <span class="src">- citation research, 2026</span></div>
         </div>
       </div>
 
@@ -934,15 +980,20 @@
           <li><span class="tick">→</span><span>The sources AI is citing in your field right now</span></li>
           <li><span class="tick">→</span><span>A 15-page report you keep, whatever you decide next</span></li>
         </ul>
-        <a class="btn btn-primary" href="#contact">Book your visibility audit — ₹9,500 <span class="ar">→</span></a>
+        <a class="btn btn-primary" href="#contact">Book your visibility audit - ₹9,500 <span class="ar">→</span></a>
       </div>
       <div class="audit-side">
         <h2 style="color:var(--paper)">One clear step to begin.</h2>
-        <p class="lead">Every engagement starts the same way — with a visibility audit. A complete, honest read on where your firm stands in AI answers today.</p>
+        <p class="lead">Every engagement starts the same way - with a visibility audit. A complete, honest read on where your firm stands in AI answers today.</p>
         <div class="path">
           <div class="ph">what follows the audit</div>
-          <p>What follows is shaped by what the audit finds: a fixed-scope <strong>90-day Sprint</strong> to build the foundation, then a monthly <strong>Retainer</strong> to hold and extend your position. Both are scoped and priced after the audit, once the work is clear — so the number reflects your firm, not a guess.</p>
+          <p>What follows is shaped by what the audit finds: a fixed-scope <strong>90-day Sprint</strong> to build the foundation, then a monthly <strong>Retainer</strong> to hold and extend your position. Both are scoped and priced after the audit, once the work is clear - so the number reflects your firm, not a guess.</p>
           <div class="nq">No quote theatre.</div>
+        </div>
+        <div class="path path-quiet">
+          <div class="ph">not ready for an audit?</div>
+          <p>If your website is missing or your Google Business Profile is incomplete, AI has little to read. AI-ready local presence puts the basics in place first: website, Google profile, consistent listings, and a before-and-after check.</p>
+          <a class="btn-ghost" href="/services/local-presence/"><span class="u">See local presence →</span></a>
         </div>
       </div>
     </div>
@@ -976,7 +1027,7 @@
   <div class="wrap">
     <div class="kicker reveal" data-n="07"><span>the honest part</span><span class="rule"></span></div>
     <h2 class="reveal">What Lumicite will not promise.</h2>
-    <p class="lead reveal">AI platforms are probabilistic — their answers shift, and no one controls them outright.</p>
+    <p class="lead reveal">AI platforms are probabilistic - their answers shift, and no one controls them outright.</p>
     <div class="honest">
       <div class="col reveal">
         <div class="h">will not promise</div>
@@ -1008,18 +1059,18 @@
     <div class="sec-head">
       <h2 class="reveal" style="color:var(--paper)">Built for professional firms.</h2>
       <div class="s-body">
-        <p class="lead reveal">Lumicite works with a deliberately narrow set of firms — chartered accountants, lawyers in specific practice areas, specialty clinics, and boutique consultancies. Owner-led practices whose clients research carefully before they commit, and for whom a single new client is worth a great deal.</p>
+        <p class="lead reveal">Lumicite is built for owner-led firms whose clients research carefully before they choose, and for whom a single new client is worth a great deal.</p>
       </div>
     </div>
 
     <div class="who-grid">
-      <div class="who-card reveal"><div class="ic">/ 01</div><div class="t">Chartered accountants</div><div class="d">Practices whose clients vet carefully before they commit.</div></div>
-      <div class="who-card reveal"><div class="ic">/ 02</div><div class="t">Lawyers</div><div class="d">In specific practice areas where reputation decides the brief.</div></div>
-      <div class="who-card reveal"><div class="ic">/ 03</div><div class="t">Specialty clinics</div><div class="d">Owner-led, where a single new patient is worth a great deal.</div></div>
-      <div class="who-card reveal"><div class="ic">/ 04</div><div class="t">Boutique consultancies</div><div class="d">Specialist advisers whose clients shortlist them before making contact.</div></div>
+      <div class="who-card reveal"><div class="ic">/ 01</div><div class="t">CA firms</div><div class="d">Practices whose clients vet carefully before they commit.</div></div>
+      <div class="who-card reveal"><div class="ic">/ 02</div><div class="t">Law firms</div><div class="d">Practice areas where reputation decides the brief.</div></div>
+      <div class="who-card reveal"><div class="ic">/ 03</div><div class="t">Clinics</div><div class="d">Owner-led practices where patients compare before they book.</div></div>
+      <div class="who-card reveal"><div class="ic">/ 04</div><div class="t">Interior designers and consultants</div><div class="d">Specialists whose clients shortlist them before making contact.</div></div>
     </div>
 
-    <p class="lead reveal" style="margin-top:40px">It isn't for everyone. If what you need is broad, low-cost marketing or a quick traffic spike, Lumicite is the wrong fit — and we'll tell you so.</p>
+    <p class="lead reveal" style="margin-top:40px">It isn't for everyone. If what you need is broad, low-cost marketing or a quick traffic spike, Lumicite is the wrong fit - and we'll tell you so.</p>
   </div>
 </section>
 
@@ -1030,7 +1081,7 @@
     <div class="sec-head">
       <h2 class="reveal">A specialist, built from the technical side.</h2>
       <div class="s-body">
-        <p class="lead reveal">Most AI-visibility work comes from marketing teams who added "AI" to an existing brochure. Lumicite was built from the other direction — by a technology and AI background, with a working understanding of how these systems actually decide what to cite and recommend. That depth shows up in two places you can feel: the precision of the work, and the honesty of the reporting.</p>
+        <p class="lead reveal">Most AI-visibility work comes from marketing teams who added "AI" to an existing brochure. Lumicite was built from the other direction - by a technology and AI background, with a working understanding of how these systems actually decide what to cite and recommend. That depth shows up in two places you can feel: the precision of the work, and the honesty of the reporting.</p>
         <p class="lead reveal">The method is the same for every client, the data behind every claim is third-party and named, and the measurement is yours to inspect.</p>
       </div>
     </div>
@@ -1071,7 +1122,7 @@
       </details>
       <details class="faq-item">
         <summary class="faq-q">Who does Lumicite work with?<span class="faq-ic" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Lumicite works with owner-operated professional services firms, primarily chartered accountants, specialty clinics, and boutique consultancies. These are firms where clients research and shortlist providers before making contact, and where being named by an AI carries real commercial weight.</p></div>
+        <div class="faq-a"><p>Lumicite is built for owner-led professional firms, including CA firms, law firms, clinics, interior designers, and boutique consultancies. If your field isn't listed but your clients research and compare before they choose, Lumicite may still be a fit. Ask, and you'll get a straight answer.</p></div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">How does Lumicite improve a firm's AI visibility?<span class="faq-ic" aria-hidden="true"></span></summary>
@@ -1083,11 +1134,19 @@
       </details>
       <details class="faq-item">
         <summary class="faq-q">How long does it take to see results?<span class="faq-ic" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Most firms see early movement within the 90-day sprint, as the technical and content work takes effect. AI visibility compounds over time, so results strengthen through the retainer period. Lumicite reports the trajectory every month, so progress stays visible throughout.</p></div>
+        <div class="faq-a"><p>It varies by firm, platform and starting point. Technical and content fixes usually show first. Being recommended by name takes longer, because it depends on reviews, listings and other independent sources. Lumicite reports progress every month, including the slow ones.</p></div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">How do I get started with Lumicite?<span class="faq-ic" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>The usual starting point is the AI visibility audit, which shows exactly where your firm stands in AI search today. The audit then informs whether and how to proceed with a sprint. To begin, contact Lumicite at <a href="mailto:contact@lumicite.in">contact@lumicite.in</a>.</p></div>
+        <div class="faq-a"><p>If you have a working website, start with the AI visibility audit. If the website or Google profile is missing or incomplete, start with AI-ready local presence. If you're not sure, write to <a href="mailto:contact@lumicite.in">contact@lumicite.in</a> and Lumicite will tell you which fits.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Does Lumicite build websites?<span class="faq-ic" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Yes, as part of AI-ready local presence. It is for firms with no website, or one that search engines and AI systems struggle to read. Every build starts with a baseline check, so the change can be measured.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Does Lumicite manage Google Business Profiles?<span class="faq-ic" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Yes. Lumicite completes and maintains the profile, aligns your name, address and phone number across listings, and sets up a simple process for requesting genuine reviews. You remain the owner of the profile.</p></div>
       </details>
     </div>
 
@@ -1102,17 +1161,17 @@
     <div class="start-grid">
       <div class="start-copy">
         <h2 class="reveal" style="color:var(--paper)">See where you stand.</h2>
-        <p class="lead reveal">The audit is the first step, and the smallest one. Within a week you'll know exactly how AI sees your firm today — and what it would take to change the answer.</p>
+        <p class="lead reveal">Tell Lumicite what you need. If you're not sure where to start, say so, and you'll get a straight answer.</p>
         <div class="cta-row reveal">
-          <a class="btn btn-primary" href="#contact">Book your visibility audit — ₹9,500 <span class="ar">→</span></a>
+          <a class="btn btn-primary" href="#contact">Book your visibility audit - ₹9,500 <span class="ar">→</span></a>
         </div>
         <div class="start-contact reveal">
-          <div><span class="lbl">→</span> <a href="mailto:contact@lumicite.in">contact@lumicite.in</a></div>
-          <div><span class="lbl">→</span> <a href="https://www.linkedin.com/company/lumicite" target="_blank" rel="noopener">LinkedIn</a></div>
+          <div><a href="mailto:contact@lumicite.in"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>contact@lumicite.in</a></div>
+          <div><a href="https://www.linkedin.com/company/lumicite" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></div>
         </div>
       </div>
 
-      <form class="contact reveal" name="audit-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-label="Visibility audit enquiry">
+      <form class="contact reveal" name="audit-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-label="Enquiry form">
         <input type="hidden" name="form-name" value="audit-enquiry">
         <p hidden><label>Leave this empty if you are human <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="field">
@@ -1128,12 +1187,21 @@
           <input id="f-email" name="email" type="email" placeholder="you@firm.in" required>
         </div>
         <div class="field">
-          <label class="fl" for="f-does">what your firm does</label>
-          <textarea id="f-does" name="what_your_firm_does" placeholder="e.g. chartered accountancy — startup compliance & GST"></textarea>
+          <label class="fl" for="f-need">what do you need?</label>
+          <select id="f-need" name="service_needed" required>
+            <option value="" disabled selected hidden>Choose one</option>
+            <option>AI visibility audit</option>
+            <option>AI-ready local presence</option>
+            <option>Not sure yet</option>
+          </select>
         </div>
-        <button class="btn btn-primary" type="submit">Request the audit <span class="ar">→</span></button>
+        <div class="field">
+          <label class="fl" for="f-does">what your firm does</label>
+          <textarea id="f-does" name="what_your_firm_does" placeholder="e.g. chartered accountancy - startup compliance & GST"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Send enquiry <span class="ar">→</span></button>
       </form>
-      <div class="form-thanks" id="form-thanks" hidden>Thank you — your enquiry is in. <strong>Lumicite will reply within one working day.</strong></div>
+      <div class="form-thanks" id="form-thanks" hidden>Thank you - your enquiry is in. <strong>Lumicite will reply within one working day.</strong></div>
     </div>
   </div>
 </section>
@@ -1154,6 +1222,10 @@
       <div class="foot-contact">
         <a href="mailto:contact@lumicite.in">contact@lumicite.in</a><br>
         <a href="https://www.lumicite.in">www.lumicite.in</a>
+        <div class="foot-social">
+          <a href="mailto:contact@lumicite.in" aria-label="Email Lumicite"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a>
+          <a href="https://www.linkedin.com/company/lumicite" target="_blank" rel="noopener" aria-label="Lumicite on LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        </div>
       </div>
     </div>
     <div class="foot-rule"></div>
@@ -1420,6 +1492,25 @@
     a.addEventListener('click', () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); })
   );
 
+  // services dropdown: click or keyboard to open; Escape, an outside click or
+  // tabbing away closes it
+  document.querySelectorAll('.nav-drop').forEach((drop) => {
+    const btn = drop.querySelector('.nav-drop-btn');
+    const set = (open) => {
+      drop.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    btn.addEventListener('click', () => set(!drop.classList.contains('open')));
+    drop.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drop.classList.contains('open')) { set(false); btn.focus(); }
+    });
+    drop.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !drop.contains(e.relatedTarget)) set(false);
+    });
+    document.addEventListener('click', (e) => { if (!drop.contains(e.target)) set(false); });
+    drop.querySelectorAll('.nav-sub a').forEach((a) => a.addEventListener('click', () => set(false)));
+  });
+
   // reveal on scroll
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && 'IntersectionObserver' in window) {
@@ -1494,7 +1585,7 @@
   window.addEventListener('hashchange', openFromHash); // already on the page
 </script>
 
-<!-- FAQPage structured data — keep in sync with the visible FAQ (§10) -->
+<!-- FAQPage structured data - keep in sync with the visible FAQ (§10) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1528,7 +1619,7 @@
     {
       "@type": "Question",
       "name": "Who does Lumicite work with?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Lumicite works with owner-operated professional services firms, primarily chartered accountants, specialty clinics, and boutique consultancies. These are firms where clients research and shortlist providers before making contact, and where being named by an AI carries real commercial weight." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Lumicite is built for owner-led professional firms, including CA firms, law firms, clinics, interior designers, and boutique consultancies. If your field isn't listed but your clients research and compare before they choose, Lumicite may still be a fit. Ask, and you'll get a straight answer." }
     },
     {
       "@type": "Question",
@@ -1543,12 +1634,57 @@
     {
       "@type": "Question",
       "name": "How long does it take to see results?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Most firms see early movement within the 90-day sprint, as the technical and content work takes effect. AI visibility compounds over time, so results strengthen through the retainer period. Lumicite reports the trajectory every month, so progress stays visible throughout." }
+      "acceptedAnswer": { "@type": "Answer", "text": "It varies by firm, platform and starting point. Technical and content fixes usually show first. Being recommended by name takes longer, because it depends on reviews, listings and other independent sources. Lumicite reports progress every month, including the slow ones." }
     },
     {
       "@type": "Question",
       "name": "How do I get started with Lumicite?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The usual starting point is the AI visibility audit, which shows exactly where your firm stands in AI search today. The audit then informs whether and how to proceed with a sprint. To begin, contact Lumicite at contact@lumicite.in." }
+      "acceptedAnswer": { "@type": "Answer", "text": "If you have a working website, start with the AI visibility audit. If the website or Google profile is missing or incomplete, start with AI-ready local presence. If you're not sure, write to contact@lumicite.in and Lumicite will tell you which fits." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Lumicite build websites?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, as part of AI-ready local presence. It is for firms with no website, or one that search engines and AI systems struggle to read. Every build starts with a baseline check, so the change can be measured." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Lumicite manage Google Business Profiles?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Lumicite completes and maintains the profile, aligns your name, address and phone number across listings, and sets up a simple process for requesting genuine reviews. You remain the owner of the profile." }
+    }
+  ]
+}
+</script>
+
+<!-- business structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://www.lumicite.in/#organization",
+  "name": "Lumicite",
+  "url": "https://www.lumicite.in/",
+  "email": "contact@lumicite.in",
+  "logo": "https://www.lumicite.in/assets/favicon/favicon-512.png",
+  "image": "https://www.lumicite.in/assets/og-image.png",
+  "sameAs": [
+    "https://www.linkedin.com/company/lumicite"
+  ],
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "AI search visibility",
+        "url": "https://www.lumicite.in/"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "AI-ready local presence",
+        "url": "https://www.lumicite.in/services/local-presence/"
+      }
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "Lumicite",
   "short_name": "Lumicite",
-  "description": "How AI sees your firm — AI-visibility measurement for professional firms.",
+  "description": "How AI sees your firm - AI-visibility measurement for professional firms.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0E1116",

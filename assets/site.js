@@ -1,4 +1,4 @@
-// Lumicite — shared chrome behaviour (nav state, mobile menu, scroll reveal).
+// Lumicite - shared chrome behaviour (nav state, mobile menu, scroll reveal).
 // Mirrors the equivalent block in index.html so both pages behave identically.
 
 const nav = document.getElementById('nav');
@@ -21,6 +21,25 @@ if (nav) {
     );
   }
 }
+
+// services dropdown: click or keyboard to open; Escape, an outside click or
+// tabbing away closes it
+document.querySelectorAll('.nav-drop').forEach((drop) => {
+  const btn = drop.querySelector('.nav-drop-btn');
+  const set = (open) => {
+    drop.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  btn.addEventListener('click', () => set(!drop.classList.contains('open')));
+  drop.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drop.classList.contains('open')) { set(false); btn.focus(); }
+  });
+  drop.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !drop.contains(e.relatedTarget)) set(false);
+  });
+  document.addEventListener('click', (e) => { if (!drop.contains(e.target)) set(false); });
+  drop.querySelectorAll('.nav-sub a').forEach((a) => a.addEventListener('click', () => set(false)));
+});
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduce && 'IntersectionObserver' in window) {
@@ -51,7 +70,7 @@ if (toc) {
   );
 
   if (targets.length) {
-    // Highlight the section the reader is currently inside — the last heading
+    // Highlight the section the reader is currently inside - the last heading
     // whose top has passed the nav. An observer-band approach leaves the rail
     // blank whenever no heading happens to be on screen.
     let ticking = false;

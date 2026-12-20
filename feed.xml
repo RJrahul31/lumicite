@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Lumicite — blog</title>
+    <title>Lumicite - blog</title>
     <link>https://www.lumicite.in/blog/</link>
     <atom:link href="https://www.lumicite.in/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Notes on how AI search sees professional firms: method, measurements, and what the data actually shows. Every figure carries its source by name.</description>
