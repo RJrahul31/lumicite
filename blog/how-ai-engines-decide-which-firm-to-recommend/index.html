@@ -134,6 +134,84 @@
 <link rel="alternate" type="application/rss+xml" title="Lumicite blog" href="/feed.xml">
 
 <link rel="stylesheet" href="/assets/site.css">
+
+<style>
+  /* ── article hero: colour, marked squares, and a slot for one illustration per post ── */
+  .bh.post-head{position:relative;overflow:hidden;padding:128px 0 76px;background:#0E1116;
+    background:radial-gradient(760px 560px at 74% 46%,#103F33 0%,rgba(16,63,51,0) 74%),linear-gradient(#0E1116,#0E1116)}
+  .bh-grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:rgba(190,232,217,.1);fill:rgba(190,232,217,.065);
+    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.6),#000 62%);mask-image:linear-gradient(90deg,rgba(0,0,0,.6),#000 62%)}
+  .bh-grid .tk{fill:none;stroke:rgba(47,224,174,.62);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  header.nav:not(.scrolled):not(.open) .nav-links > a,header.nav:not(.scrolled):not(.open) .nav-drop-btn{color:#B4BAC1}
+  header.nav:not(.scrolled):not(.open) .nav-links > a:hover,header.nav:not(.scrolled):not(.open) .nav-drop-btn:hover{color:#fff}
+  @media(scripting:none){.eb-f,.eb-w,.rc-t,.sg-s{display:none}}
+  .bh-in{display:grid;grid-template-columns:minmax(0,1fr) 424px;gap:64px;align-items:center}
+  .bh .crumbs{margin-bottom:22px;color:#9AA1A9}
+  .bh .post-kicker{margin-bottom:22px;color:#9AA1A9}
+  .bh .post-h1{font-size:clamp(30px,3.3vw,44px);text-wrap:balance}
+  .bh .lead{color:#C7CCD2;max-width:54ch}
+  .bh .byline{margin-top:34px;padding-top:22px;border-top-color:rgba(255,255,255,.13)}
+  .bh .byline-role{color:#9AA1A9}
+
+  @media(max-width:1180px){ .bh-in{grid-template-columns:minmax(0,1fr) 392px;gap:44px} .qs-p{padding:18px 18px 16px} }
+  @media(max-width:980px){ .bh-grid .sq{display:none} .bh-in{grid-template-columns:minmax(0,1fr);gap:46px} .qs,.bh .art{max-width:560px} }
+  @media(max-width:820px){
+    .bh.post-head{padding:104px 0 60px}
+    .bh .crumbs,.bh .post-kicker{margin-bottom:18px}
+    .qs-l li{min-height:40px}
+    .qs-l .gap{margin-top:5px;padding-top:5px;min-height:46px}
+    .qs-m button{width:33px;height:32px;font-size:13px}
+    .qs::before{transform:rotate(-1.4deg) translate(-4px,8px)}
+  }
+
+  .bh-in.solo{grid-template-columns:minmax(0,1fr)}
+  .sg{position:relative;z-index:1;color:var(--paper)}
+  .sg-p{background:#161A20;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px 24px 20px;box-shadow:0 40px 70px -30px rgba(0,0,0,.9)}
+  .sg-q{background:#1F242C;border-radius:20px;padding:10px 18px;font-size:15px;line-height:1.4;color:#fff}
+  .sg-h{display:flex;justify-content:space-between;margin:16px 0 4px;padding-left:38px;font-size:13px;color:#9AA1A9}
+  .sg-l{list-style:none;counter-reset:s;position:relative}
+  .sg-l li{counter-increment:s;position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;height:43px;padding-left:38px;font-size:15.5px;transition:opacity .35s}
+  .sg-l li::before{content:counter(s);position:absolute;left:0;top:9px;width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;line-height:1;color:#9AA1A9;background:#161A20;border:1.5px solid #4A525C;box-sizing:border-box;transition:background .3s,border-color .3s,color .3s;z-index:1}
+  .sg-l li+li::after{content:"";position:absolute;left:11.5px;top:-9px;width:2px;height:18px;background:#3A424B;transition:background .3s}
+  .sg-l a{font-weight:600;color:#F5F6F4}
+  .sg-l a:hover{color:var(--signal)}
+  .sg-l span{font-size:14px;color:#9AA1A9;white-space:nowrap}
+  .sg-l .hi{color:var(--signal)}
+  .sg-l .ok::before{background:var(--signal);border-color:var(--signal);color:#0E1116}
+  .sg-l .ok+li::after{background:var(--signal)}
+  .sg-l .stop::before{background:#F5F6F4;border-color:#F5F6F4;color:#0E1116;box-shadow:0 0 0 5px rgba(245,246,244,.16)}
+  .sg-l .off{opacity:.76}
+  .sg-f{margin-top:12px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
+  .sg-s{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600}
+  .sg-s span{margin-right:auto}
+  .sg-s button{font:600 13.5px/1 var(--sans);min-width:48px;padding:9px 12px;border-radius:7px;border:1px solid #4A525C;background:none;color:#C7CCD2;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .sg-s button:hover{border-color:#9AA1A9}
+  .sg-s button[aria-pressed="true"]{background:#F5F6F4;border-color:#F5F6F4;color:#0E1116}
+  .sg-f p{margin-top:12px;min-height:42px;font-size:14px;line-height:1.5;color:#C7CCD2}
+  .sg :focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:5px}
+  @media(max-width:820px){.sg-p{padding:18px 18px 16px}.sg-s button{padding:13px 14px}}
+
+  /* every dark section: brand black with the hero's grid, glow and squares */
+  section.dark:not(.hero),footer,header.nav,.takeaways{--ink-2:#161A20;--ink-3:#1F242C;--line-dark:rgba(255,255,255,.11);--graphite-2:#9AA1A9;--soft:#C7CCD2}
+  section.dark:not(.hero),footer{position:relative;isolation:isolate}
+  section.dark:not(.hero){--graphite-2:#9AA1A9;background:#0E1116;background:radial-gradient(760px 520px at var(--gl),#0F3F33 0%,rgba(15,63,51,0) 72%),linear-gradient(#0E1116,#0E1116)}
+  .dk-grid{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;stroke:rgba(190,232,217,.1);fill:rgba(190,232,217,.065);-webkit-mask-image:radial-gradient(1100px 800px at var(--gl),#000 0%,rgba(0,0,0,.72) 100%);mask-image:radial-gradient(1100px 800px at var(--gl),#000 0%,rgba(0,0,0,.72) 100%)}
+  section.dark:not(.hero) .kicker{color:#C7CCD2}
+  section.dark .stage:not(.next){background:#0E1116}
+  @media(max-width:1240px){.dk-grid .sq{display:none}}
+  .dark .lead,.dark .tk-list li,.dark .svc-card p,.dark .stage li,.dark .hero-sub{color:#C7CCD2}
+  :where(section.dark) .qrow .state.off,:where(section.dark) .rubric .r .pip.s1,:where(section.dark) .self label i{border-color:#747C85}
+  #contact form.contact{--ink-3:#0E1116}
+  #contact form.contact input::placeholder,#contact form.contact textarea::placeholder{color:#8A9098;opacity:1}
+  footer{background:#08090C;background:#08090C}
+  header.nav.scrolled{background:rgba(14,17,22,.94)}
+  @media(max-width:980px){header.nav.open .nav-menu{background:#0E1116}}
+  .takeaways{--ink-2:#0E1116}
+  .hero .glow{display:none}
+  .post-head.bh .byline-role{color:#B4BAC1}
+  /* small screens: the glow falls behind text, so it is softer */
+  @media(max-width:980px){#hero,section.hero.dark.svc-hero,section.blog-hero.bh,header.post-head.dark.bh{background:radial-gradient(760px 560px at 74% 60%,#0E2E27 0%,rgba(14,46,39,0) 76%),#0E1116}}
+</style>
 </head>
 <body>
 <div class="grain"></div>
@@ -180,8 +258,14 @@
 <article>
 
   <!-- ════════════════ ARTICLE HEAD ════════════════ -->
-  <header class="post-head dark">
-    <div class="wrap">
+  <header class="post-head dark bh">
+    <svg class="bh-grid" aria-hidden="true">
+      <defs><pattern id="bhgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M.5 40V.5H40" fill="none"/></pattern></defs>
+      <svg x="50%" overflow="visible"><rect x="-2000" width="4000" height="1600" stroke-width="0" fill="url(#bhgrid)"/><g class="sq"><rect x="-519" y="81" width="39" height="39" stroke-width="0"/><rect x="-159" y="81" width="39" height="39" stroke-width="0"/><rect x="161" y="81" width="39" height="39" stroke-width="0"/><rect x="521" y="81" width="39" height="39" stroke-width="0"/><rect x="641" y="241" width="39" height="39" stroke-width="0"/><rect x="601" y="481" width="39" height="39" stroke-width="0"/><rect x="681" y="361" width="39" height="39" stroke-width="0"/><rect x="81" y="441" width="39" height="39" stroke-width="0"/><rect x="-359" y="681" width="39" height="39" stroke-width="0"/><rect x="41" y="681" width="39" height="39" stroke-width="0"/><rect x="401" y="681" width="39" height="39" stroke-width="0"/><rect x="-679" y="361" width="39" height="39" stroke-width="0"/>
+</g></svg>
+    </svg>
+    <div class="wrap bh-in">
+      <div class="bh-t">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">home</a><span class="sep">/</span><a href="/blog/">blog</a>
       </nav>
@@ -196,6 +280,27 @@
         <span class="byline-name">Rahul Jagtap</span>
         <span class="byline-role">Founder, Lumicite</span>
       </div>
+      </div>
+      <aside class="art sg" aria-label="The seven steps between a question and a recommendation">
+        <div class="sg-p" data-at="4">
+          <p class="sg-q">best CA firm in Mumbai for GST</p>
+          <div class="sg-h"><span>step</span><span>your control</span></div>
+          <ol class="sg-l">
+            <li class="ok"><a href="#step-1-prompt-interpretation">Prompt interpretation</a><span>none</span></li>
+            <li class="ok"><a href="#step-2-parametric-recall">Parametric recall</a><span>very low</span></li>
+            <li class="ok"><a href="#step-3-query-fan-out">Query fan-out</a><span>none directly</span></li>
+            <li class="stop"><a href="#step-4-retrieval">Retrieval</a><span class="hi">high</span></li>
+            <li class="off"><a href="#step-5-reranking">Reranking</a><span>medium</span></li>
+            <li class="off"><a href="#step-6-grounding-and-passage-selection">Grounding</a><span class="hi">high</span></li>
+            <li class="off"><a href="#step-7-synthesis-and-naming">Synthesis and naming</a><span>none</span></li>
+          </ol>
+          <div class="sg-f">
+            <div class="sg-s" role="group" aria-label="Is the site in the search index?"><span>In the search index?</span><button type="button" data-v="4" aria-pressed="true">no</button><button type="button" data-v="7" aria-pressed="false">yes</button></div>
+            <p role="status">Out at step 4. Quality was never even judged.</p>
+          </div>
+        </div>
+      </aside>
+
     </div>
   </header>
 
@@ -618,5 +723,40 @@
 </footer>
 
 <script src="/assets/site.js"></script>
+<script>
+(() => {
+  const card = document.querySelector('.sg-p');
+  if (!card) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rows = [...card.querySelectorAll('.sg-l li')], tabs = [...card.querySelectorAll('.sg-s button')], say = card.querySelector('.sg-f p');
+  const END = { 4: say.textContent, 7: 'Through to the answer. Your firm is named, cited, or left out.' };
+  let run = 0;
+  const paint = (n, end) => rows.forEach((r, i) => { r.className = i < n - 1 || (n === 7 && end === 7 && i === 6) ? 'ok' : i === n - 1 ? (n === end ? 'stop' : 'ok') : 'off'; });
+  const go = (end, from) => {
+    const id = ++run;
+    tabs.forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === end));
+    if (still) { paint(end, end); say.textContent = END[end]; return; }
+    say.textContent = '';
+    let n = from;
+    const step = () => {
+      if (id !== run) return;
+      paint(n, end);
+      if (n === end) { say.textContent = END[end]; return; }
+      n++;
+      setTimeout(step, 340);
+    };
+    step();
+  };
+  tabs.forEach((b) => b.addEventListener('click', () => go(+b.dataset.v, +b.dataset.v === 7 ? 3 : 1)));
+  /* the firm travels once, when the card is on screen */
+  if (still || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    if (!run) go(4, 1);
+  }, { threshold: 0.3 });
+  io.observe(card);
+})();
+</script>
 </body>
 </html>

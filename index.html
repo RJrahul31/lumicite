@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lumicite - how AI sees your firm</title>
 <meta name="description" content="When clients ask AI who to trust, most professional firms are invisible. Lumicite measures where you stand across the major AI platforms, then does the work to improve it.">
@@ -70,7 +71,7 @@
   /* ── type ─────────────────────────────────── */
   h2{font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-0.02em;line-height:1.12;max-width:20ch}
   .lead{font-size:18px;max-width:60ch;color:#2A2F36;margin-top:18px}
-  .dark .lead{color:#C7CCD2}
+  .dark .lead{color:var(--soft,#C7CCD2)}
   .lead + .lead{margin-top:16px}
   .em{color:var(--signal-deep)}
   .dark .em{color:var(--signal)}
@@ -180,7 +181,7 @@
   .hero-kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--graphite-2);margin-bottom:26px}
   .hero-kicker b{color:var(--signal);font-weight:500}
   h1.hero-title{font-size:clamp(46px,8vw,86px);font-weight:600;letter-spacing:-0.035em;line-height:0.98;color:var(--paper)}
-  .hero-sub{font-size:clamp(17px,1.5vw,19px);color:#C7CCD2;max-width:50ch;margin-top:26px;line-height:1.55}
+  .hero-sub{font-size:clamp(17px,1.5vw,19px);color:var(--soft,#C7CCD2);max-width:50ch;margin-top:26px;line-height:1.55}
   .hero-stat{margin-top:40px;font-family:var(--mono);font-size:12.5px;letter-spacing:0.04em;color:var(--graphite-2);display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--line-dark);padding-top:22px;max-width:60ch}
   .hero-stat .big{color:var(--signal);font-size:15px;font-weight:500}
   .hero-stat .src{color:var(--graphite-2)}
@@ -194,7 +195,7 @@
   .dc-sub{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--graphite-2);display:flex;align-items:center;gap:11px}
   .live-dot{width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px 2px rgba(47,224,174,.6);animation:livepulse 2.4s ease-in-out infinite}
   @keyframes livepulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
-  .dc-prompt{font-family:var(--mono);font-size:13px;color:#C7CCD2;background:var(--ink-3);border:1px solid var(--line-dark);border-radius:9px;padding:12px 14px;line-height:1.5}
+  .dc-prompt{font-family:var(--mono);font-size:13px;color:var(--soft,#C7CCD2);background:var(--ink-3);border:1px solid var(--line-dark);border-radius:9px;padding:12px 14px;line-height:1.5}
   .dc-prompt .q{color:var(--graphite-2)}
   .dc-label{font-family:var(--mono);font-size:11px;letter-spacing:0.06em;color:var(--graphite-2);margin:18px 0 6px}
   .arow{display:grid;grid-template-columns:14px 1fr auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line-dark)}
@@ -202,7 +203,7 @@
   .arow .state{width:11px;height:11px;border-radius:50%}
   .arow .state.on{background:var(--signal);box-shadow:0 0 12px 2px rgba(47,224,174,.55)}
   .arow .state.off{background:transparent;border:1.5px solid var(--graphite)}
-  .arow .name{font-size:14.5px;color:#C7CCD2}
+  .arow .name{font-size:14.5px;color:var(--soft,#C7CCD2)}
   .arow.lit .name{color:var(--paper);font-weight:600}
   .arow .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--graphite-2)}
   .arow.lit .tag{color:var(--signal)}
@@ -225,7 +226,7 @@
   .trust-logos li{display:flex;align-items:center;gap:9px;opacity:.92;transition:opacity .25s}
   .trust-logos li:hover{opacity:1}
   .trust-logos svg{width:20px;height:20px;flex:none;display:block}
-  .trust-logos .lname{font-size:14px;font-weight:500;color:#C7CCD2;letter-spacing:-0.01em}
+  .trust-logos .lname{font-size:14px;font-weight:500;color:var(--soft,#C7CCD2);letter-spacing:-0.01em}
 
   /* ── stat cards ──────────────────────────── */
   .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
@@ -247,7 +248,7 @@
   .qrow .state{width:11px;height:11px;border-radius:50%}
   .qrow .state.on{background:var(--signal);box-shadow:0 0 12px 2px rgba(47,224,174,.55)}
   .qrow .state.off{background:transparent;border:1.5px solid var(--graphite)}
-  .qrow .q{font-family:var(--mono);font-size:13.5px;color:#C7CCD2}
+  .qrow .q{font-family:var(--mono);font-size:13.5px;color:var(--soft,#C7CCD2)}
   .qrow .tag{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--graphite-2);white-space:nowrap}
   .qrow .tag.cited{color:var(--signal)}
   .caption{font-family:var(--mono);font-size:12px;color:var(--graphite-2);margin-top:20px;letter-spacing:0.02em;max-width:60ch}
@@ -270,7 +271,7 @@
   .panel h4{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--graphite-2);margin-bottom:20px;display:flex;align-items:center;gap:12px}
   .panel h4 .rule{flex:1;height:1px;background:var(--line-dark)}
   .qbank{display:flex;flex-direction:column;gap:0}
-  .qbank .item{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line-dark);font-family:var(--mono);font-size:13px;color:#C7CCD2}
+  .qbank .item{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line-dark);font-family:var(--mono);font-size:13px;color:var(--soft,#C7CCD2)}
   .qbank .item:last-child{border-bottom:none}
   .qbank .item .n{color:var(--graphite-2)}
   .rubric{display:flex;flex-direction:column;gap:14px}
@@ -286,7 +287,7 @@
   .dash-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
   .platforms{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   .pf{display:flex;align-items:center;justify-content:space-between;background:var(--ink-3);border:1px solid var(--line-dark);border-radius:10px;padding:14px 16px}
-  .pf .pn{font-family:var(--mono);font-size:13px;color:#C7CCD2;display:inline-flex;align-items:center}
+  .pf .pn{font-family:var(--mono);font-size:13px;color:var(--soft,#C7CCD2);display:inline-flex;align-items:center}
   .pf .pn svg{width:20px;height:20px;display:block}
   .pf .pv{font-family:var(--mono);font-size:12px;color:var(--signal)}
   .pf .pv.dim{color:var(--graphite-2)}
@@ -358,13 +359,13 @@
   .audit-card .terms{font-family:var(--mono);font-size:13px;color:var(--signal);margin-top:14px;position:relative}
   .audit-card .inside{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--graphite-2);margin:28px 0 16px;position:relative}
   .audit-card ul{list-style:none;display:flex;flex-direction:column;gap:13px;position:relative}
-  .audit-card li{display:grid;grid-template-columns:18px 1fr;gap:12px;font-size:15px;color:#C7CCD2;line-height:1.45}
+  .audit-card li{display:grid;grid-template-columns:18px 1fr;gap:12px;font-size:15px;color:var(--soft,#C7CCD2);line-height:1.45}
   .audit-card li .tick{color:var(--signal);font-family:var(--mono);margin-top:1px}
   .audit-card .btn{margin-top:30px;position:relative}
   .audit-side h2{margin-bottom:0}
   .audit-side .path{margin-top:28px;padding-top:28px;border-top:1px solid var(--line-dark)}
   .audit-side .path .ph{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--graphite-2);margin-bottom:14px}
-  .audit-side .path p{font-size:15.5px;color:#C7CCD2;line-height:1.6}
+  .audit-side .path p{font-size:15.5px;color:var(--soft,#C7CCD2);line-height:1.6}
   .audit-side .path .nq{font-family:var(--mono);font-size:12px;color:var(--graphite-2);margin-top:14px}
 
   .audit-side .path-quiet p{font-size:14.5px;color:var(--graphite-2)}
@@ -395,7 +396,7 @@
   .who-card{border:1px solid var(--line-dark);border-radius:14px;padding:26px;background:var(--ink-2)}
   .who-card .ic{font-family:var(--mono);font-size:12px;color:var(--signal);letter-spacing:0.08em}
   .who-card .t{font-size:18px;font-weight:600;margin-top:14px}
-  .who-card .d{font-size:14px;color:#C7CCD2;margin-top:8px;line-height:1.5}
+  .who-card .d{font-size:14px;color:var(--soft,#C7CCD2);margin-top:8px;line-height:1.5}
   @media(max-width:1080px) and (min-width:821px){
     .who-grid{grid-template-columns:repeat(2,1fr)}
     /* the nav items need tighter gaps below 1080px or the row wraps */
@@ -442,9 +443,9 @@
   form.contact select option{background:var(--ink-3);color:var(--paper)}
   form.contact select:focus{outline:none;border-color:var(--signal)}
   form.contact .btn{width:100%;justify-content:center;margin-top:6px}
-  .form-thanks{background:var(--ink-2);border:1px solid var(--line-dark);border-radius:16px;padding:32px;font-size:16px;line-height:1.6;color:#C7CCD2}
+  .form-thanks{background:var(--ink-2);border:1px solid var(--line-dark);border-radius:16px;padding:32px;font-size:16px;line-height:1.6;color:var(--soft,#C7CCD2)}
   .form-thanks strong{color:var(--signal);font-weight:600;display:block;margin-top:4px}
-  .start-contact{margin-top:34px;font-family:var(--mono);font-size:14px;color:#C7CCD2;line-height:2}
+  .start-contact{margin-top:34px;font-family:var(--mono);font-size:14px;color:var(--soft,#C7CCD2);line-height:2}
   .start-contact a{color:var(--signal);display:inline-flex;align-items:center;gap:14px}
   .start-contact svg{width:20px;height:20px;flex:none}
   .start-contact div + div{margin-top:8px}
@@ -489,7 +490,7 @@
   .modal-body .fineprint{font-size:12.5px;color:var(--graphite);font-style:italic}
 
   /* ── reveal motion ───────────────────────── */
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  :where(.js) .reveal{opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
   .fu{opacity:0;transform:translateY(16px);animation:fu .9s cubic-bezier(.2,.7,.2,1) forwards}
   @keyframes fu{to{opacity:1;transform:none}}
@@ -497,7 +498,7 @@
 
   @media (prefers-reduced-motion: reduce){
     *{animation:none!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
+    .reveal,.fu{opacity:1;transform:none}
     html{scroll-behavior:auto}
   }
 
@@ -550,7 +551,506 @@
     .modal-head{padding:18px 20px}
     .modal-body{padding:20px 20px 28px}
   }
+
+  /* ════════ REDESIGN (builds on the base styles above) ════════ */
+
+  /* hero: same type and tilted card, more depth and life */
+  .hero-grid-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;stroke:rgba(255,255,255,.055);
+    -webkit-mask-image:radial-gradient(ellipse 60% 70% at 78% 34%,#000,transparent 78%);mask-image:radial-gradient(ellipse 60% 70% at 78% 34%,#000,transparent 78%)}
+  .hero-visual{perspective:1400px}
+  .hero-visual .dash-card{transform:rotate(3deg) scale(1.04) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out;padding:26px 28px}
+  .hero-visual:hover .dash-card{transform:rotate(0) scale(1.04) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  .dash-card .dc-head{margin-bottom:14px;padding-bottom:14px}
+  .hc-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 -8px 14px}
+  .hc-tabs button{font-family:var(--mono);font-size:11.5px;color:var(--graphite-2);background:none;border:0;border-radius:6px;padding:6px 9px;cursor:pointer;transition:color .2s,background .2s}
+  .hc-tabs button:hover{color:var(--paper)}
+  .hc-tabs button[aria-pressed="true"]{background:var(--ink-3);color:var(--paper)}
+  .dc-prompt{min-height:45px}
+  .dc-prompt .car{display:inline-block;width:7px;height:14px;background:var(--signal);vertical-align:-2px;margin-left:3px;opacity:0}
+  .typing .dc-prompt .car{opacity:1}
+  .hc-plats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+  .hc-plats span{height:34px;border:1px solid var(--line-dark);border-radius:8px;display:flex;align-items:center;justify-content:center;opacity:.32;transition:opacity .35s,border-color .35s,background .35s}
+  .hc-plats span.on{opacity:1;background:var(--ink-3);border-color:rgba(47,224,174,.38)}
+  .hc-plats svg{width:16px;height:16px;display:block}
+  .dash-card .arow{transition:opacity .45s,transform .45s}
+  .dash-card.scan .arow{opacity:0;transform:translateX(-8px)}
+  .dc-meter{height:4px;border-radius:2px;background:var(--ink-3);overflow:hidden;margin-top:14px}
+  .dc-meter i{display:block;height:100%;width:var(--w,58.7%);background:var(--signal);border-radius:2px;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+  .hc-toast{position:absolute;z-index:3;top:-30px;right:-22px;width:236px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:var(--paper-2);color:var(--ink);border-radius:12px;padding:12px 14px;box-shadow:0 24px 50px -18px rgba(0,0,0,.8);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
+  .hc-toast.off{opacity:0;transform:translateY(12px)}
+  .hc-toast .ai{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--signal);display:flex;align-items:center;justify-content:center}
+  .hc-toast svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .hc-toast b{display:block;font-size:13.5px;font-weight:600;line-height:1.3}
+  .hc-toast small{font-family:var(--mono);font-size:11px;color:var(--graphite)}
+
+  /* cards answer the pointer */
+  .stat-card,.bcard,.panel,.who-card,.scorecard,.gbp{position:relative}
+  .spot::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(14,124,94,.09),transparent 70%);box-shadow:inset 0 0 0 1px rgba(14,124,94,.4)}
+  .dark .spot::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(47,224,174,.10),transparent 70%);box-shadow:inset 0 0 0 1px rgba(47,224,174,.36)}
+  .spot:hover::after{opacity:1}
+
+  /* the shift: three sentences, three phones */
+  .jny{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.36fr);gap:56px;align-items:center;margin-bottom:60px}
+  .jny .shift-title{max-width:14ch}
+  .jny-t{position:relative}
+  .jny-t::before{content:"";position:absolute;inset:-50px -40px;z-index:-1;background:radial-gradient(closest-side,var(--paper) 72%,transparent)}
+  .hush{transition:opacity 2s ease .9s}
+  :where(.js) .reveal:not(.in) .hush{opacity:0}
+  .jny-s{list-style:none;margin-top:26px}
+  .jny-s button{position:relative;display:block;width:100%;text-align:left;font:400 18px/1.5 var(--sans);color:var(--graphite);background:none;border:0;cursor:pointer;padding:13px 0 13px 24px;transition:color .35s}
+  .jny-s button:hover{color:var(--ink)}
+  .jny-s button[aria-pressed="true"]{color:var(--ink);-webkit-text-stroke:.3px currentColor}
+  .jny-s button::before,.jny-s button::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#D3D8D3}
+  .jny-s li:first-child button::before,.jny-s li:first-child button::after{border-radius:2px 2px 0 0}
+  .jny-s li:last-child button::before,.jny-s li:last-child button::after{border-radius:0 0 2px 2px}
+  .jny-s button::after{background:var(--signal-deep);transform:scaleY(0);transform-origin:50% 0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .jny-s .past button::after,.jny-s button[aria-pressed="true"]::after{transform:none}
+  .jny-r{min-width:0}
+  .jny-k{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:14px}
+  .jny-k[hidden]{display:none}
+  .jny-k button{font-family:var(--mono);font-size:12px;line-height:18px;color:var(--graphite);background:none;border:0;border-radius:7px;padding:6px 11px;cursor:pointer;transition:background .25s,color .25s}
+  .jny-k button:hover{color:var(--ink)}
+  .jny-k button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .jny-k .hold{width:30px;height:30px;padding:0;margin-left:6px;border:1px solid #CDD3CE;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+  .jny-k .hold svg{width:10px;height:10px;fill:currentColor}
+  .jny-v{position:relative;height:448px}
+  .fone{position:absolute;left:50%;top:14px;width:226px;height:420px;margin-left:-113px;border:6px solid var(--ink);border-radius:32px;background:var(--paper-2);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;font-size:13.5px;line-height:1.42;color:var(--ink);
+    transform:translateX(calc(var(--o)*192px)) rotate(calc(var(--o)*3deg)) scale(.9);box-shadow:0 16px 34px -20px rgba(14,17,22,.5);transition:transform .6s cubic-bezier(.3,.7,.2,1),box-shadow .6s}
+  .fone::after{content:"";position:absolute;inset:0;background:var(--paper);opacity:.45;transition:opacity .5s;pointer-events:none}
+  .fone-1{--o:-1}.fone-2{--o:0}.fone-3{--o:1}
+  [data-step="0"] .fone-1,[data-step="1"] .fone-2,[data-step="2"] .fone-3{z-index:3;transform:translateX(calc(var(--o)*192px)) scale(1);box-shadow:0 36px 60px -26px rgba(14,17,22,.55)}
+  [data-step="0"] .fone-1::after,[data-step="1"] .fone-2::after,[data-step="2"] .fone-3::after{opacity:0}
+  [data-step="0"] .fone-2,[data-step="2"] .fone-2{z-index:2}
+  .fone-h{display:flex;align-items:center;gap:9px;padding:15px 15px 12px;border-bottom:1px solid var(--mist);font-weight:600;flex:none}
+  .fone .av{width:26px;height:26px;border-radius:50%;background:#DDE6E1;color:var(--signal-deep);font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .fone .av.ai{background:var(--ink);color:var(--signal)}
+  .fone .av svg{width:14px;height:14px;fill:currentColor}
+  .fone-b{flex:1;padding:14px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+  .fone .msg{max-width:88%;padding:9px 12px;border-radius:14px 14px 14px 4px;background:#EEF0ED}
+  .fone .msg.me{align-self:flex-end;background:#D9F3E9;border-radius:14px 14px 4px 14px}
+  .fone .msg .you{display:inline-block;font-weight:600;line-height:20px;padding:0 8px;border-radius:5px;background:var(--signal-deep);color:#fff}
+  .fone .ans{padding:4px 2px 0}
+  .fone .nm{width:100%;display:flex;gap:9px;align-items:center;padding:6px 10px;border:1px solid var(--mist);border-radius:9px;font-weight:600;font-size:13px}
+  .fone .nm i{font:400 11px var(--mono);color:var(--graphite)}
+  .fone .nm.no{border:1.5px dashed #A9B0AB;color:var(--graphite);font-weight:400;justify-content:center}
+  .fone-in{margin:0 12px 13px;padding:8px 13px;border:1px solid var(--mist);border-radius:17px;font-size:12.5px;color:var(--graphite-2);flex:none}
+  .fone-3{background:var(--ink-2);color:var(--paper)}
+  .fone-3::after{opacity:.12}
+  .fone-l{text-align:center;padding:44px 0 22px}
+  .fone-l .tm{display:block;font-size:50px;font-weight:500;letter-spacing:-.03em;line-height:1}
+  .fone-l .dt{display:block;margin-top:9px;color:var(--soft,#C7CCD2)}
+  .fone .nt{width:100%;padding:12px 14px;border-radius:12px;background:var(--ink-3)}
+  .fone .nt b{font-weight:500}
+  .fone .sh{margin-top:auto;padding:0 14px 14px;text-align:center;align-self:center;color:var(--soft,#C7CCD2)}
+  .jny-v.play .x{opacity:0;transform:translateY(8px)}
+  .jny-v.play .seen .x{opacity:1;transform:none;transition:opacity .4s ease,transform .4s ease}
+  .jny-v.play .seen .x:nth-child(1){transition-delay:.25s}.jny-v.play .seen .x:nth-child(2){transition-delay:.85s}.jny-v.play .seen .x:nth-child(3){transition-delay:1.3s}
+  .jny-v.play .seen .x:nth-child(4){transition-delay:1.55s}.jny-v.play .seen .x:nth-child(5){transition-delay:1.8s}.jny-v.play .seen .x:nth-child(6){transition-delay:2.5s}
+
+  /* the shift: a small chart in each stat card */
+  .mini{height:44px;width:100%;display:block;margin:2px 0 4px;overflow:visible}
+  .draw{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(.3,.6,.2,1) .2s}
+  :where(.js) .reveal:not(.in) .draw{stroke-dashoffset:1}
+  .wipe{clip-path:inset(-20px 0 -20px 0);transition:clip-path 1.4s cubic-bezier(.3,.6,.2,1) .2s}
+  :where(.js) .reveal:not(.in) .wipe{clip-path:inset(-20px 100% -20px 0)}
+  .mini-dots{display:grid;grid-template-columns:repeat(25,1fr);gap:4px;height:44px;align-content:center;margin:2px 0 4px}
+  .mini-dots i{aspect-ratio:1;border-radius:50%;background:var(--mist);transition:background .3s}
+  .in .mini-dots i.on{background:var(--signal-deep)}
+
+  /* not seo: the figure now has its evidence under it */
+  .device-demo{padding:40px 36px 30px}
+  .bracketed{display:inline-block;white-space:nowrap}
+  .slope{width:100%;height:auto;display:block;margin-top:26px}
+  .slope text{font-family:var(--mono);font-size:11px;fill:var(--graphite)}
+
+  /* scorecard rows light one after another */
+  .scorecard .qrow{transition:opacity .5s}
+  .scorecard.pre .qrow{opacity:.22}
+
+  /* method: pick a query, every platform answers */
+  .qbank .item{border-left:0;border-right:0;border-top:0;background:none;text-align:left;width:100%;transition:color .2s,padding-left .25s}
+  .qbank button.item{cursor:pointer}
+  .qbank button.item:hover{color:var(--paper)}
+  .qbank button.item[aria-pressed="true"]{color:var(--paper);padding-left:10px;box-shadow:inset 2px 0 0 var(--signal)}
+  .qbank button.item[aria-pressed="true"] .n{color:var(--signal)}
+  .rubric .r{transition:opacity .3s}
+  .rubric .r .pts{font-family:var(--mono);font-size:12px;color:var(--graphite-2);font-weight:400;margin-left:8px}
+  .rubric.pick .r{opacity:.32}.rubric.pick .r.hit{opacity:1}
+  .dash h4 .which{color:var(--signal);text-transform:none;letter-spacing:.02em}
+  .platforms{grid-template-columns:repeat(3,1fr);gap:12px}
+  .pf{display:block;padding:12px 14px}
+  .pf .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pf .pv{white-space:nowrap}
+  .pf .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:12px;overflow:hidden}
+  .pf .bar i{display:block;height:100%;width:var(--w,60%);background:var(--signal);border-radius:2px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+  .pf.total{background:transparent;border-color:rgba(47,224,174,.32)}
+  .pf.total .pn{color:var(--paper)}
+  .chart{position:relative;height:96px;border-bottom:1px solid var(--line-dark)}
+  .chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .chart .pt{position:absolute;width:9px;height:9px;border-radius:50%;margin:-4.5px;background:var(--ink-2);border:2px solid var(--graphite-2);transition:all .25s}
+  .chart .pt.on{background:var(--signal);border-color:var(--signal);box-shadow:0 0 12px 2px rgba(47,224,174,.55)}
+  .chart .pt span{font-style:normal;position:absolute;bottom:13px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:12px;color:var(--signal);opacity:0}
+  .chart .pt.on span{opacity:1}
+  .mths{display:grid;grid-template-columns:repeat(5,1fr)}
+  .mths button{font-family:var(--mono);font-size:11px;color:var(--graphite-2);background:none;border:0;border-radius:6px;padding:7px 0;cursor:pointer}
+  .mths button:hover{color:var(--paper)}
+  .mths button[aria-pressed="true"]{background:var(--ink-3);color:var(--paper)}
+
+  /* bento: visuals run once when they come into view */
+  .bento{grid-auto-rows:auto}
+  .cbar .cfill{display:block;transition:width 1.1s cubic-bezier(.2,.7,.2,1) .25s}
+  :where(.js) .reveal:not(.in) .cfill{width:0!important}
+  .alert,.robots .ok{transition:opacity .5s,transform .5s}
+  :where(.js) .reveal:not(.in) .alert{opacity:0;transform:translateX(14px)}
+  .alert:nth-child(1){transition-delay:.35s}.alert:nth-child(2){transition-delay:.6s}.alert:nth-child(3){transition-delay:.85s}
+  :where(.js) .reveal:not(.in) .robots .ok{opacity:0;transform:scale(.3)}
+  .robots .row:nth-child(2) .ok{transition-delay:.35s}.robots .row:nth-child(3) .ok{transition-delay:.5s}.robots .row:nth-child(4) .ok{transition-delay:.65s}.robots .row:nth-child(5) .ok{transition-delay:.8s}
+  .fan-svg{overflow:visible}
+
+  /* local presence */
+  /* framed like the faq board: soft tint behind, darker edge, shadow underneath */
+  #local{background:#E9EDE9;background:linear-gradient(#F5F6F4,#E6ECE7 38%)}
+  #local .kicker .rule{background:#D3D9D4}
+  .gbp{border:1px solid #D9DFDA;border-radius:16px;overflow:hidden;background:var(--paper-2);box-shadow:0 30px 60px -44px rgba(14,17,22,.45);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+  .gbp-l{padding:28px 32px 26px}
+  .gbp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+  .gbp-top .t{font-size:18px;font-weight:600;letter-spacing:-.01em}
+  .gbp-top .s{font-family:var(--mono);font-size:11.5px;color:var(--graphite);margin-top:3px}
+  .tog{display:flex;background:var(--mist);border-radius:8px;padding:3px;flex:none}
+  .tog button{font-family:var(--mono);font-size:12px;border:0;background:none;color:var(--graphite);padding:6px 13px;border-radius:6px;cursor:pointer;transition:background .2s,color .2s}
+  .tog button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .gbp-row{display:grid;grid-template-columns:20px 84px 1fr;gap:12px;align-items:center;height:43px;border-top:1px solid var(--mist);font-size:14.5px}
+  .gbp-row .k{font-family:var(--mono);font-size:11.5px;color:var(--graphite)}
+  .gbp-row .m{width:18px;height:18px;border-radius:50%;border:1.5px dashed #B3B9B5;transition:all .35s;display:flex;align-items:center;justify-content:center;color:transparent}
+  .gbp-row .m svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .gbp-row .v{position:relative;height:22px}
+  .gbp-row .v span{position:absolute;inset:0;white-space:nowrap;transition:opacity .35s,transform .35s}
+  .gbp-row .v .b{color:var(--graphite)}
+  .gbp-row .v .a{opacity:0;transform:translateY(6px);font-weight:600}
+  .gbp-row.done .m{background:var(--signal-deep);border:1.5px solid var(--signal-deep);color:#fff}
+  .gbp-row.done .v .a{opacity:1;transform:none}
+  .gbp-row.done .v .b{opacity:0;transform:translateY(-6px)}
+  .gbp-map{position:relative;overflow:hidden;background:#F3F1ED;min-height:372px;border-left:1px solid var(--mist);--z:1;--fx:505;--fy:246;font-family:Roboto,'Helvetica Neue',Arial,sans-serif;cursor:grab;user-select:none;-webkit-user-select:none}
+  .gbp-map.drag{cursor:grabbing}
+  .mapc{position:absolute;left:50%;top:50%;width:920px;height:620px;transform-origin:0 0;transform:translate(calc(var(--fx)*var(--z)*-1px),calc(var(--fy)*var(--z)*-1px)) scale(var(--z));transition:transform .35s ease-out}
+  .drag .mapc{transition:none}
+  .mapc img{display:block;width:920px;height:620px;max-width:none}
+  .pin{position:absolute;left:0;top:0;width:0;height:0;transform:translate(calc(var(--x)*1px),calc(var(--y)*1px)) scale(calc(1/var(--z)));transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .3s}
+  .pin i{position:absolute;left:-13px;top:-35px;width:26px;height:36px;font-style:normal;filter:drop-shadow(0 1px 1.5px rgba(14,17,22,.4))}
+  .pin i svg{display:block;width:26px;height:36px}
+  .pin b{position:absolute;left:0;right:0;top:4px;text-align:center;font-size:13px;line-height:18px;font-weight:700;color:#fff}
+  .pin em{position:absolute;font-style:normal;font-size:11px;line-height:1.2;white-space:nowrap}
+  .pin.other i{left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#EA4335;border:2px solid #fff;opacity:.85}
+  .pin.old i svg{fill:#6B737D}
+  .pin.old em{top:4px;left:0;transform:translateX(-50%);background:#fff;color:#3C4043;padding:3px 7px;border-radius:4px;box-shadow:0 1px 2px rgba(14,17,22,.28)}
+  .pin.old em{transition:opacity .2s}
+  .pin.you i{left:-16px;top:-44px;width:32px;height:45px;transform:scale(0);transform-origin:50% 100%;transition:transform .2s}
+  .pin.you i svg{width:32px;height:45px;fill:#EA4335}
+  .pin.you b{left:11px;top:11px;width:10px;height:10px;border-radius:50%;background:#8C1D13}
+  .pin.you em{left:20px;top:-40px;font-size:13px;font-weight:700;color:#B3261E;opacity:0;transition:opacity .2s;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}
+  .fixed .pin.old{--x:570!important;--y:248!important;opacity:0;transition:transform .7s cubic-bezier(.5,0,.2,1) .45s,opacity .2s 1.05s}
+  .fixed .pin.old em{opacity:0;transition-delay:.35s}
+  .fixed .pin.you i{transform:none;transition:transform .4s cubic-bezier(.3,1.5,.5,1) 1.05s}
+  .fixed .pin.you em{opacity:1;transition:opacity .3s 1.3s}
+  .msearch{position:absolute;left:14px;top:14px;width:236px;height:40px;border-radius:20px;background:#fff;box-shadow:0 1px 4px rgba(14,17,22,.3);display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 17px;font-size:14px;color:#202124;pointer-events:none}
+  .msearch svg{width:17px;height:17px;fill:none;stroke:#1A73E8;stroke-width:1.8;stroke-linecap:round}
+  .mcard{position:absolute;left:14px;bottom:14px;width:236px;cursor:default}
+  .mcard>div{position:absolute;left:0;right:0;bottom:0;padding:12px 15px 13px;border-radius:12px;background:#fff;box-shadow:0 1px 5px rgba(14,17,22,.3);display:flex;flex-direction:column;justify-content:center;transition:opacity .3s,visibility 0s .3s}
+  .mcard strong{font-size:14.5px;line-height:1.3;font-weight:700;color:#202124}
+  .mcard .c-b span,.mcard .c-a>span{font-size:12.5px;line-height:1.45;color:#5F6368}
+  .mcard .c-a b{color:#137333;font-weight:500}
+  .mcard .c-a{opacity:0;visibility:hidden}
+  .fixed .mcard .c-a{opacity:1;visibility:visible;transition:opacity .3s 1.2s,visibility 0s 1.2s}
+  .fixed .mcard .c-b{opacity:0;visibility:hidden;transition:opacity .25s .95s,visibility 0s 1.2s}
+  .acts{display:flex;gap:14px;margin-top:9px;font-size:11.5px;font-weight:500;color:#1A73E8}
+  .acts span{display:flex;align-items:center;gap:4px}
+  .acts svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+  .mzoom{position:absolute;right:12px;bottom:32px;border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(14,17,22,.3);overflow:hidden}
+  .mzoom button{display:block;width:32px;height:32px;border:0;background:none;font:400 20px/1 Arial,sans-serif;color:#5F6368;cursor:pointer}
+  .mzoom button+button{border-top:1px solid #E6E6E6}
+  .mzoom button:hover{color:#202124}
+  .mzoom button:disabled{color:#C4C7CB;cursor:default}
+  .mattr{position:absolute;right:0;bottom:0;padding:2px 6px;background:rgba(255,255,255,.82);font-size:10px;color:#5A5F66;text-decoration:none}
+  .mattr:hover{text-decoration:underline}
+  .local-foot{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:48px}
+  .local-foot .caption{margin:0}
+  .btn-ink{background:var(--ink);color:var(--paper);flex:none}
+  .btn-ink:hover{transform:translateY(-1px);box-shadow:0 10px 30px -12px rgba(14,17,22,.6)}
+
+  /* sample report */
+  .rep{margin-top:48px}
+  .rep-in{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px}
+  .rep-tabs{display:flex;flex-direction:column;gap:2px}
+  .rep-tabs button{font-family:var(--sans);font-size:14.5px;text-align:left;color:var(--graphite-2);background:none;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;transition:color .2s,background .2s}
+  .rep-tabs button:hover{color:var(--paper)}
+  .rep-tabs button[aria-selected="true"]{background:var(--ink-3);color:var(--paper);font-weight:600}
+  .rep-page{min-height:226px}
+  .rep-page .ttl{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:10px}
+  .rl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 48px;gap:18px;align-items:center;padding:10px 0;border-top:1px solid var(--line-dark);font-size:14px;color:var(--soft,#C7CCD2)}
+  .rl.txt{grid-template-columns:minmax(0,.7fr) minmax(0,1.4fr)}
+  .rl b{font-weight:600;color:var(--paper)}
+  .rl .bar{height:6px;border-radius:3px;background:var(--ink-3);overflow:hidden}
+  .rl .bar i{display:block;height:100%;width:var(--w);background:var(--graphite-2);border-radius:3px;animation:grow .7s cubic-bezier(.2,.7,.2,1)}
+  .rl.you{color:var(--paper);font-weight:600}.rl.you .bar i{background:var(--signal)}
+  .rl .v{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--graphite-2);text-align:right}
+  @keyframes grow{from{width:0}}
+
+  /* the honest part */
+  .odds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.36fr);gap:56px;align-items:center}
+  .odds-x{position:relative}
+  .odds-x::before{content:"";position:absolute;inset:-50px -40px;z-index:-1;background:radial-gradient(closest-side,var(--paper) 72%,transparent)}
+  .odds-v{background:var(--paper-2);border:1px solid var(--mist);border-radius:16px;padding:22px 26px 20px;box-shadow:0 30px 60px -44px rgba(14,17,22,.45)}
+  .odds-h{display:flex;justify-content:space-between;align-items:center;gap:18px}
+  .odds-h small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--graphite)}
+  .odds-h strong{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin-top:3px}
+  .odds-b{flex:none;font:600 14px/1 var(--sans);color:var(--paper);background:var(--ink);border:0;border-radius:8px;padding:12px 17px;cursor:pointer;transition:transform .15s,background .2s}
+  .odds-b:hover{background:var(--ink-3)}
+  .odds-b:active{transform:translateY(1px)}
+  .odds-g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+  .odds-s{height:174px;display:flex;flex-direction:column-reverse;gap:4px;padding-bottom:5px;border-bottom:2px solid var(--ink)}
+  .odds-t:last-child .odds-s{border-bottom:2px dashed #A9B0AB}
+  .odds-slip{display:flex;flex-direction:column;justify-content:center;gap:3px;height:29px;flex:none;padding:0 11px;border:1px solid #D5DAD5;border-radius:5px;background:var(--paper-2);box-shadow:0 1px 2px rgba(14,17,22,.08)}
+  .odds-slip b{display:block;height:4px;border-radius:2px;background:#D9DDD9;width:78%}
+  .odds-slip b:nth-child(2){width:92%}.odds-slip b:nth-child(3){width:64%}
+  .odds-slip.p1 b:nth-child(1),.odds-slip.p2 b:nth-child(2),.odds-slip.p3 b:nth-child(3){background:var(--signal-deep)}
+  .odds-slip.p4{background:#F3F4F2}
+  .odds-l{display:flex;align-items:baseline;gap:8px;margin-top:9px;font-size:14px;color:#3A4048}
+  .odds-l b{font-size:19px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .odds-r{margin-top:16px;padding-top:14px;border-top:1px solid var(--mist);font-size:15.5px;line-height:1.5;color:var(--ink)}
+  .odds-k{display:flex;align-items:center;gap:10px;margin-top:10px;font-family:var(--mono);font-size:11.5px;line-height:1.5;color:var(--graphite)}
+  .odds-k .odds-slip{width:44px;height:22px;padding:0 7px;gap:2px;flex:none}
+  .odds-k .odds-slip b{height:3px}
+
+  #honest .honest{margin-top:40px;background:var(--paper-2);border:1px solid var(--mist);border-radius:16px;overflow:hidden}
+  #honest .honest .col{padding:32px 36px 34px}
+  #honest .honest .promise{background:rgba(47,224,174,.09)}
+  #honest .hlist li{font-size:16.5px}
+  #honest .hlist.pos li > span:last-child{text-wrap:balance}
+  .stk{background:linear-gradient(#A9B0B6,#A9B0B6) 0 58%/100% 1.5px no-repeat;transition:background-size .6s cubic-bezier(.3,.6,.2,1) .5s}
+  :where(.js) #honest .reveal:not(.in) .stk{background-size:0 1.5px}
+  #honest .neg li:nth-child(2) .stk{transition-delay:.8s}#honest .neg li:nth-child(3) .stk{transition-delay:1.1s}
+  #honest .pos .hi{transition:clip-path .45s ease .6s}
+  :where(.js) #honest .reveal:not(.in) .pos .hi{clip-path:inset(0 100% 0 0)}
+  #honest .pos li:nth-child(2) .hi{transition-delay:.9s}#honest .pos li:nth-child(3) .hi{transition-delay:1.2s}
+
+  /* who */
+  .who-card{display:flex;flex-direction:column}
+  .who-card .ic svg{width:24px;height:24px;display:block;fill:none;stroke:var(--signal);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .who-card .ex{font-family:var(--mono);font-size:11.5px;line-height:1.5;color:var(--graphite-2);border-top:1px solid var(--line-dark);margin-top:auto;padding-top:14px}
+  .who-card .d{margin-bottom:18px}
+  @media(min-width:1181px){.who-grid{grid-template-columns:repeat(5,1fr);gap:14px}.who-card{padding:24px 20px}}
+  @media(max-width:1180px) and (min-width:821px){.who-card:last-child{grid-column:1/-1}}
+
+  .foot-cols{display:flex;gap:64px}
+  .foot-cols div>span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--graphite-2);margin-bottom:12px}
+  .foot-cols a{display:block;font-size:14px;color:var(--soft,#C7CCD2);line-height:2}
+  .foot-cols a:hover{color:var(--signal)}
+
+  /* faq: one board, questions on the left, the chosen answer on the right */
+  #faq{background:#E9EDE9;background:linear-gradient(#F5F6F4,#E6ECE7 38%)}
+  #faq .sec-head{margin-bottom:40px}
+  #faq .kicker .rule{background:#D3D9D4}
+  .fqb{position:relative;background:var(--paper-2);border:1px solid #D9DFDA;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -44px rgba(14,17,22,.45)}
+  .fqb-tabs{display:flex;gap:4px;padding:20px 20px 12px}
+  .fqb-tabs[hidden],.fqb.on .fqb-g[hidden],.fqb.on .fqb-g h3{display:none}
+  .fqb-tabs button{font-family:var(--mono);font-size:12px;line-height:18px;color:var(--graphite);background:none;border:0;border-radius:7px;padding:6px 11px;cursor:pointer;transition:background .25s,color .25s}
+  .fqb-tabs button:hover{color:var(--ink)}
+  .fqb-tabs button[aria-pressed="true"]{background:#DDF3EA;color:#0A5F48}
+  .fqb-g h3{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--graphite);padding:22px 30px 8px}
+  .fqb-i summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 30px;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.38;color:var(--ink);transition:background .2s,color .2s}
+  .fqb-i summary::-webkit-details-marker{display:none}
+  .fqb-i summary:hover{color:#0A5F48}
+  .fqb-i[open] summary,.fqb-i[open] summary:hover{background:#F0F7F3;color:#0A5F48}
+  .fqb summary:focus-visible,.fqb-tabs button:focus-visible{outline:2px solid var(--signal-deep);outline-offset:-3px}
+  .fqb-x{flex:none;width:9px;height:9px;border:solid #9AA29C;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .25s,border-color .2s}
+  .fqb-i[open] .fqb-x{border-color:var(--signal-deep)}
+  .fqb-a{background:#F0F7F3;color:#2A2F36;padding:8px 30px 30px}
+  .fqb-p{font-size:17px;line-height:1.62;max-width:62ch}
+  .fqb-p a{color:var(--signal-deep);text-decoration:underline;text-underline-offset:3px}
+  .fqb-i[open] .fqb-a{animation:fqbIn .35s ease}
+  @keyframes fqbIn{from{opacity:0}}
+  .fqb-more{padding:18px 30px 24px;font-size:14.5px;line-height:1.5;color:var(--graphite)}
+  .fqb-more a{color:var(--signal-deep);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  .fqv{margin-top:26px;padding-top:24px;border-top:1px solid #D8E3DC;color:var(--ink);font-size:14.5px;line-height:1.4}
+  .fqv ul,.fqv ol{list-style:none;margin:0;padding:0}
+  .fqv-names{display:grid;gap:6px;max-width:400px}
+  .fqv-names li{display:flex;justify-content:space-between;padding:8px 14px;border:1px solid #DCE5DF;border-radius:8px;background:var(--paper-2);color:var(--graphite)}
+  .fqv-names .me{background:#D3F0E4;border-color:#A9DEC9;color:#0A5F48;font-weight:600}
+  .fqv-bars{max-width:460px}
+  .fqv-bars div{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  .fqv-bars b{width:48px;font-size:19px;font-weight:600}
+  .fqv-bars i{display:block;height:10px;border-radius:2px;width:calc((100% - 62px)*.01*var(--n));background:#A9B2AC}
+  .fqv-bars .g{background:var(--signal-deep)}
+  .fqv-bars p{margin-top:12px;font-size:13px;color:var(--graphite)}
+  .fqv-flow{display:flex;gap:10px}
+  .fqv-flow li{position:relative;flex:1;padding:16px 4px 0 0;border-top:2px solid #CBD6CF}
+  .fqv-flow li::before{content:"";position:absolute;left:0;top:-6px;width:10px;height:10px;border-radius:50%;background:#9DAAA2}
+  .fqv-flow li:last-child{border-top-color:var(--signal-deep);font-weight:600}
+  .fqv-flow li:last-child::before{background:var(--signal-deep)}
+  .fqv-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .fqv-tags li{padding:7px 13px;border:1px solid #D5E0D9;border-radius:8px;background:var(--paper-2)}
+  .fqv-pf{display:flex;flex-wrap:wrap;gap:8px}
+  .fqv-pf li{display:flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #D5E0D9;border-radius:8px;background:var(--paper-2)}
+  .fqv-pf svg{width:17px;height:17px;color:var(--ink);flex:none}
+  .fqv-pf li:first-child path{fill:var(--ink)}
+  .fqv-ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;max-width:460px}
+  .fqv-ticks li{display:flex;align-items:center;gap:9px}
+  .fqv-ticks svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--signal-deep);stroke-width:2}
+  .fqv-go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .fqv-go li{padding:13px 15px;border:1px solid #D5E0D9;border-radius:10px;background:var(--paper-2)}
+  .fqv-go span{display:block;font-size:13.5px;color:var(--graphite)}
+  .fqv-go a{display:inline-block;margin-top:4px;font-weight:600;color:var(--signal-deep);text-decoration:underline;text-underline-offset:3px}
+  @media(min-width:821px){
+    .fqb.on{display:flex;flex-direction:column;min-height:432px;background:linear-gradient(90deg,var(--paper-2) 43%,#F0F7F3 43%)}
+    .fqb.on .fqb-tabs,.fqb.on .fqb-g,.fqb.on .fqb-more{width:43%}
+    .fqb.on .fqb-a{position:absolute;left:43%;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;padding:38px 44px 40px}
+    .fqb.on .fqb-p{font-size:18px}
+    .fqb.on .fqb-more{margin-top:auto}
+  }
+  @media(max-width:1180px) and (min-width:821px){
+    .fqb-i summary{padding:15px 22px;font-size:16px}
+    .fqb-tabs{padding:18px 12px 10px;gap:0}
+    .fqb-tabs button{font-size:11.5px;padding:6px 9px}
+    .fqb-more{padding-left:22px;padding-right:22px}
+    .fqb.on .fqb-a{padding:30px 32px 32px}
+    .fqb.on .fqb-p{font-size:16.5px}
+  }
+  @media(max-width:820px){
+    .fqb-tabs{padding:14px 12px 8px;gap:2px}
+    .fqb-tabs button{padding:9px 10px;font-size:11.5px}
+    .fqb-g h3{padding:20px 20px 6px}
+    .fqb-i summary{padding:15px 20px;font-size:16.5px}
+    .fqb-i[open] .fqb-x{transform:rotate(135deg)}
+    .fqb-a{padding:4px 20px 24px}
+    .fqb-p{font-size:16px}
+    .fqv{margin-top:20px;padding-top:20px}
+    .fqb-more{padding:16px 20px 20px}
+    .fqv-go{grid-template-columns:minmax(0,1fr)}
+    .fqv-ticks{gap:10px 12px;font-size:14px}
+  }
+
+  /* cards in a row arrive one after another */
+  .stat-card:nth-child(2),.who-card:nth-child(2){transition-delay:.1s}
+  .stat-card:nth-child(3),.who-card:nth-child(3){transition-delay:.2s}
+  .who-card:nth-child(4){transition-delay:.3s}
+  .who-card:nth-child(5){transition-delay:.4s}
+
+  @media(max-width:1180px) and (min-width:821px){
+    .platforms{grid-template-columns:repeat(2,1fr)}
+    .hc-toast{right:0}
+    .jny{gap:36px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+    .jny-k{gap:2px}
+    .jny-k button{font-size:11.5px;padding:6px}
+    .fone{transform:translateX(calc(var(--o)*130px)) rotate(calc(var(--o)*3deg)) scale(.88)}
+    [data-step="0"] .fone-1,[data-step="1"] .fone-2,[data-step="2"] .fone-3{transform:translateX(calc(var(--o)*130px)) scale(1)}
+  }
+  @media(max-width:1180px) and (min-width:821px){
+    .odds{gap:36px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+    .odds-g{gap:10px}
+    .odds-l{flex-direction:column;gap:0;line-height:1.35}
+  }
+  @media(max-width:820px){
+    .odds{grid-template-columns:minmax(0,1fr);gap:28px}
+    .odds-v{padding:18px 16px 16px}
+    .odds-h{gap:12px}
+    .odds-h strong{font-size:15.5px}
+    .odds-b{padding:14px 14px}
+    .odds-g{gap:8px}
+    .odds-g .odds-slip{padding:0 8px}
+    .odds-l{flex-direction:column;gap:0;font-size:13px;line-height:1.35}
+    #honest .honest{margin-top:28px}
+    #honest .honest .col{padding:24px 20px 26px}
+    #honest .hlist li{font-size:16px}
+    .hero-visual .dash-card,.hero-visual:hover .dash-card{transform:none;padding:22px 20px}
+    .hero-visual .accent-chip{display:none}
+    .hc-toast{display:none}
+    .jny{grid-template-columns:minmax(0,1fr);gap:26px;margin-bottom:44px}
+    #shift .grid-pattern svg{display:none}
+    .jny-s{margin-top:18px}
+    .jny-s button{font-size:17px;padding:11px 0 11px 20px}
+    .jny-k{gap:2px;margin-bottom:12px}
+    .jny-k button{padding:9px 10px}
+    .jny-k .hold{width:36px;height:36px}
+    .jny-v{margin:0 -24px;overflow:hidden;height:462px}
+    .fone{--p:0;transform:translateX(calc(var(--p)*206px)) rotate(calc(var(--p)*3deg)) scale(.88)}
+    [data-step="0"] .fone-1,[data-step="1"] .fone-2,[data-step="2"] .fone-3{transform:none}
+    [data-step="0"] .fone-2,[data-step="1"] .fone-3{--p:1}
+    [data-step="0"] .fone-3{--p:2}
+    [data-step="1"] .fone-1,[data-step="2"] .fone-2{--p:-1}
+    [data-step="2"] .fone-1{--p:-2}
+    .hc-tabs button{padding:6px 7px}
+    .dc-prompt{min-height:64px}
+    .device-demo{padding:32px 22px 24px;order:-1}
+    .bracketed{font-size:32px;padding:0 32px}
+    .robots{font-size:10.5px;padding:14px 12px}
+    .robots .row{gap:6px;grid-template-columns:1fr auto 12px}
+    .dash h4{flex-wrap:wrap;gap:6px 12px}
+    .dash h4 .rule{display:none}
+    .platforms{grid-template-columns:repeat(2,1fr);gap:10px}
+    .gbp{grid-template-columns:minmax(0,1fr)}
+    .gbp-l{padding:22px 20px 18px}
+    .gbp-map{min-height:380px;border-left:0;border-top:1px solid var(--mist);--fx:528;--fy:262;cursor:default}
+    .mzoom button{width:40px;height:40px}
+    .local-foot{flex-direction:column;align-items:flex-start}
+    .rep-in{grid-template-columns:minmax(0,1fr);gap:18px}
+    .rep-tabs{flex-direction:row;flex-wrap:wrap}
+    .rep-tabs button{padding:8px 11px;font-size:13.5px}
+    .rep-page{min-height:300px}
+    .rl{grid-template-columns:minmax(0,1fr) 48px;gap:8px 14px}
+    .rl .bar{grid-column:1/-1;grid-row:2}
+    .rl.txt{grid-template-columns:minmax(0,1fr);gap:2px}
+    .foot-cols{gap:44px;flex-wrap:wrap}
+  }
+
+  /* green hero, same pattern as the blog */
+  #hero{background:#0E1116;background:radial-gradient(760px 560px at 74% 46%,#103F33 0%,rgba(16,63,51,0) 74%),linear-gradient(#0E1116,#0E1116)}
+  #hero .hero-grid-bg{stroke:rgba(190,232,217,.1);fill:rgba(190,232,217,.065);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.6),#000 62%);mask-image:linear-gradient(90deg,rgba(0,0,0,.6),#000 62%)}
+  #hero .hero-grid-bg .tk{fill:none;stroke:rgba(47,224,174,.62);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #hero .hero-kicker,#hero .hero-stat,#hero .hero-stat .src,#hero .trust-label{color:#9AA1A9}
+  #hero .hero-kicker{color:#B4BAC1}
+  #hero .hero-sub{color:#C7CCD2}
+  #hero .hero-stat,#hero .trust{border-top-color:rgba(255,255,255,.13)}
+  #hero .trust-logos .lname{color:#C7CCD2}
+  header.nav:not(.scrolled):not(.open) .nav-links > a,header.nav:not(.scrolled):not(.open) .nav-drop-btn{color:#B4BAC1}
+  header.nav:not(.scrolled):not(.open) .nav-links > a:hover,header.nav:not(.scrolled):not(.open) .nav-drop-btn:hover{color:#fff}
+  @media(max-width:980px){#hero .hero-grid-bg .sq{display:none}}
+
+  /* deep green with the hero's grid, glow and ticked squares, for every dark section */
+  section.dark:not(.hero),footer,header.nav{--ink-2:#161A20;--ink-3:#1F242C;--line-dark:rgba(255,255,255,.11);--graphite-2:#9AA1A9;--soft:#C7CCD2}
+  section.dark:not(.hero),footer{position:relative;isolation:isolate}
+  section.dark:not(.hero){--graphite-2:#9AA1A9;background:#0E1116;background:radial-gradient(760px 520px at var(--gl),#0F3F33 0%,rgba(15,63,51,0) 72%),linear-gradient(#0E1116,#0E1116)}
+  .dk-grid{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;stroke:rgba(190,232,217,.1);fill:rgba(190,232,217,.065);-webkit-mask-image:radial-gradient(1100px 800px at var(--gl),#000 0%,rgba(0,0,0,.72) 100%);mask-image:radial-gradient(1100px 800px at var(--gl),#000 0%,rgba(0,0,0,.72) 100%)}
+  .dk-grid .tk{fill:none;stroke:rgba(47,224,174,.62);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  section.dark:not(.hero) .kicker{color:#C7CCD2}
+  section.dark .stage:not(.next){background:#0E1116}
+  @media(max-width:1240px){.dk-grid .sq{display:none}}
+  .dark .lead,.dark .tk-list li,.dark .svc-card p,.dark .stage li,.dark .hero-sub{color:#C7CCD2}
+  :where(section.dark) .qrow .state.off,:where(section.dark) .rubric .r .pip.s1,:where(section.dark) .self label i{border-color:#747C85}
+  #contact form.contact{--ink-3:#0E1116}
+  #contact form.contact input::placeholder,#contact form.contact textarea::placeholder{color:#8A9098;opacity:1}
+  footer{background:#08090C;background:#08090C}
+  header.nav.scrolled{background:rgba(14,17,22,.94)}
+  @media(max-width:980px){header.nav.open .nav-menu{background:#0E1116}}
+  #hero .hero-grid-bg{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.84),#000 62%);mask-image:linear-gradient(90deg,rgba(0,0,0,.84),#000 62%)}
+  #hero .hero-grid-bg use{opacity:.95}
+  #hero .sq-s{display:none}
+  @media(max-width:1240px){#hero .sq-w{display:none}}
+  @media(max-width:980px){#hero .sq-s{display:inline}}
+  .hero .glow{display:none}
+  .post-head.bh .byline-role{color:#B4BAC1}
+  /* small screens: the glow falls behind text, so it is softer */
+  @media(max-width:980px){#hero,section.hero.dark.svc-hero,section.blog-hero.bh,header.post-head.dark.bh{background:radial-gradient(760px 560px at 74% 60%,#0E2E27 0%,rgba(14,46,39,0) 76%),#0E1116}}
 </style>
+<style>@media (prefers-reduced-motion: reduce){.fu{opacity:1;transform:none}}</style>
+<noscript><style>
+  header.nav{background:rgba(14,17,22,.96)}
+  .nav-burger{display:none!important}
+  .rep-tabs,.trend{display:none}
+  .rep-in,.dash-inner{grid-template-columns:minmax(0,1fr)}
+  .rep-page{min-height:0}
+  @media(max-width:820px){.nav-menu{display:flex!important}.nav-links{display:none!important}}
+</style></noscript>
 </head>
 <body>
 <div class="grain"></div>
@@ -596,6 +1096,7 @@
 
 <!-- ════════════════ §0 · HERO ════════════════ -->
 <section class="hero dark" id="hero">
+  <svg class="hero-grid-bg" aria-hidden="true"><defs><pattern id="herogrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M.5 40V.5H40" fill="none"/></pattern></defs><svg x="50%" overflow="visible"><rect x="-2000" width="4000" height="1800" stroke-width="0" fill="url(#herogrid)"/><defs><symbol id="lg-chatgpt" viewBox="0 0 24 24"><g stroke="none" fill="#F5F6F4"><path fill="#FFFFFF" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></g></symbol><symbol id="lg-perplexity" viewBox="0 0 24 24"><g stroke="none" fill="#F5F6F4"><path fill="#20B8CD" d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></g></symbol><symbol id="lg-gemini" viewBox="0 0 24 24"><g stroke="none" fill="#F5F6F4"><path fill="url(#gem)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></g></symbol><symbol id="lg-copilot" viewBox="0 0 24 24"><g stroke="none" fill="#F5F6F4"><path fill="none" stroke="url(#cop)" stroke-width="2.6" stroke-linecap="round" d="M9 5.6a6.6 6.6 0 1 0 6.4 6.4 3.8 3.8 0 1 1-3.9-3.9"/></g></symbol><symbol id="lg-claude" viewBox="0 0 24 24"><g stroke="none" fill="#F5F6F4"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></symbol><symbol id="lg-deepseek" viewBox="0 0 24 24"><g stroke="none" fill="#F5F6F4"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></g></symbol><symbol id="lg-hermes" viewBox="0 0 24 24"><g stroke="none" fill="#F5F6F4" fill-rule="evenodd"><path d="M5.938 12.835c.127-.039.285.02.373.143.028.038.036.092.046.14.003.014-.02.033-.04.05-.124-.098-.24-.194-.354-.291-.011-.01-.016-.027-.025-.042zM8.396 9.412c.195-.032.39-.06.588-.05a.54.54 0 01.148.026c.202.071.402.147.601.224.028.01.05.036.075.055l-.013.027a9.203 9.203 0 01-.26-.089c-.115-.038-.213-.077-.315-.098-.25-.05-.25-.046-.292-.014l.574.144c.275.139.55.276.823.417.042.022.09.057.107.098.026.06.063.076.117.072.066-.006.132-.017.213-.027l-.04.086c.051.08.142.02.216.064-.074.13-.247.09-.334.199l.061.074-.12.087c0 .106-.038.168-.306.243l.026.085-.196.042.07.124h-.25l-.007.137c-.081-.01-.161-.018-.244-.027l-.053.123c-.027-.008-.052-.011-.073-.023-.067-.038-.128-.056-.195.006-.019.017-.063.014-.093.008-.026-.006-.05-.029-.07-.042-.11.095-.11.095-.208.003-.057.046-.12.074-.186.011-.063.027-.123-.02-.178-.014-.07.007-.097-.035-.133-.07l-.13.033c-.013-.236-.194-.19-.34-.203.005-.072.05-.092.095-.094a.474.474 0 01.159.022c.164.05.32.12.496.138.203.021.405.029.601-.015.265-.059.52-.149.707-.365.049-.056.083-.127.117-.195.019-.038.02-.084-.02-.116a1.397 1.397 0 00-.382-.217c.024.12-.031.182-.115.221 0 .014-.004.025 0 .03.08.115.084.16-.007.267a1.39 1.39 0 01-.218.211.477.477 0 01-.641-.05 1.36 1.36 0 01-.133-.152c-.078-.107-.076-.108-.033-.236-.165-.08-.128-.226-.104-.364.008-.05.028-.096.049-.163-.04.014-.067.017-.087.032a.897.897 0 00-.316.357c-.007.016-.01.034-.02.047-.012.015-.034.038-.045.035-.02-.006-.037-.027-.05-.045-.008-.012-.007-.032-.012-.057h-.126l.053-.172a14.82 14.82 0 00-.039-.049l.11-.284c-.06.026-.091.044-.124.051-.03.007-.064 0-.095 0 0-.031-.01-.07.004-.092.149-.22.305-.428.593-.476z"></path><path d="M8.06 10.788c-.003-.038-.004-.075.037-.062.016.006.034.048.028.067-.01.04-.038.032-.064-.005z"></path><path clip-rule="evenodd" d="M11.981.009c.226-.012.453-.011.679 0 .247.01.495.024.74.062.401.064.798.157 1.19.273.463.138.92.299 1.356.511a7.31 7.31 0 012.948 2.642c.292.469.536.963.739 1.479.219.556.446 1.11.623 1.683.204.654.329 1.326.458 1.997.097.504.182 1.01.29 1.511.156.722.329 1.44.494 2.16.186.812.4 1.615.63 2.415.102.355.193.713.282 1.072.11.436.202.876.254 1.323.031.278.066.557.073.837a7.56 7.56 0 01-.017.88c-.037.413-.1.818-.226 1.212a5.017 5.017 0 01-.915 1.649l-.13.156.018.023c.043-.023.088-.041.127-.068.2-.138.373-.307.531-.49.4-.46.721-.973.975-1.529a3.59 3.59 0 00.325-1.72c-.024-.424-.097-.834-.3-1.213-.013-.027-.015-.06-.03-.121.05.035.082.048.101.072.107.13.22.258.315.398.33.494.46 1.052.486 1.64a3.75 3.75 0 01-.47 1.97c-.36.655-.887 1.14-1.526 1.506-.193.111-.394.21-.595.308-.157.078-.248.211-.318.365a.522.522 0 00-.033.406.359.359 0 01.013.139c-.005.077-.077.155-.14.162-.054.006-.125-.043-.15-.116a1.206 1.206 0 01-.06-.233c-.04-.314-.155-.6-.308-.87a3.906 3.906 0 00-.73-.91 2.129 2.129 0 00-.897-.524 4.093 4.093 0 00-.692-.131c-.075-.008-.15-.04-.22.01.18.06.363.11.538.18.434.173.82.43 1.18.728.308.255.58.543.794.884.098.155.186.315.227.496.027.123.042.25.067.375.013.062-.002.109-.053.144-.047.033-.122.034-.163-.01a.455.455 0 01-.08-.14c-.03-.073-.038-.159-.078-.225a7.314 7.314 0 00-1.423-1.664c-.16-.137-.329-.26-.537-.323-.376-.114-.753-.203-1.15-.154-.213.025-.427.032-.64.053a1.6 1.6 0 00-.736.278 5.14 5.14 0 00-.834.72c-.329.342-.642.699-.955 1.055-.136.155-.264.319-.314.531a5.227 5.227 0 00-.012.051.096.096 0 01-.09.076h-.31c-.046 0-.082-.048-.072-.094.023-.108.045-.216.07-.324.075-.325.19-.635.368-.917.024-.039.04-.088.104-.08l.01.049.027.077c.28-.435.571-.834.996-1.135.283-.204.584-.378.89-.55a.196.196 0 00-.098-.002c-.162.043-.325.084-.485.134-.402.124-.764.33-1.11.566-.147.1-.298.193-.414.333a7.314 7.314 0 00-1.07 1.767.845.845 0 00-.04.12.075.075 0 01-.072.056h-.494c-.04 0-.062-.051-.036-.082.123-.14.246-.282.377-.415.275-.281.58-.532.777-.884.027-.048.063-.09.095-.135.238-.333.54-.607.818-.902.082-.086.175-.16.26-.24.029-.027.053-.057.079-.085l-.018-.025-.135.041c-.034.017-.07.031-.102.05-.248.144-.494.292-.743.433-.408.23-.825.439-1.209.711-.281.2-.591.358-.889.533-.02.012-.044.015-.08.028-.015-.135.143-.201.108-.336-.033.014-.064.02-.085.038-.111.096-.227.19-.328.296-.148.157-.284.325-.425.488-.125.143-.25.286-.373.431A.153.153 0 019.89 24H8.762a.316.316 0 00.016-.042c.028-.09.085-.172.083-.28-.091-.018-.162.001-.212.077a4.45 4.45 0 00-.136.215c-.01.016-.024.03-.042.03h-.093c-.019 0-.029-.022-.017-.037.071-.088.14-.178.209-.268.001-.002-.006-.012-.012-.024-.014.004-.03.006-.045.013-.176.09-.352.181-.527.274a.363.363 0 01-.168.042H5.202c-.026 0-.039-.036-.019-.053.21-.178.402-.374.558-.605.335-.496.538-1.047.667-1.629.004-.02-.003-.043-.006-.091-.037.048-.059.072-.076.1a1.943 1.943 0 01-.334.415c-.28.258-.59.448-.983.464-.297.012-.588 0-.865-.127-.46-.21-.722-.57-.794-1.072-.025-.17-.017-.171-.182-.219A3.513 3.513 0 011.97 20.6a2.286 2.286 0 01-.808-1.13 3.569 3.569 0 01-.16-1.245c.002-.034.016-.067.024-.1.032.023.046.043.05.066.033.153.059.308.096.46.086.355.257.664.516.92.258.256.571.419.91.532.358.118.717.138 1.07-.016a1.89 1.89 0 00.621-.452c.328-.348.533-.76.648-1.223.009-.034.005-.071.007-.11-.015.006-.026.006-.03.011-.031.05-.064.1-.093.152-.284.502-.679.887-1.196 1.135-.351.17-.718.255-1.11.159a1.607 1.607 0 01-.971-.64 2.006 2.006 0 01-.368-.924 2.903 2.903 0 01.02-.886c.05-.439.466-1.17.742-1.271-.02.063-.035.112-.053.16-.043.116-.097.227-.13.345a1.901 1.901 0 00-.05.82c.033.212.09.416.204.6.147.236.346.407.62.465.11.023.225.014.338.018a.576.576 0 00.386-.131c.164-.128.282-.292.366-.481.168-.375.24-.777.309-1.179.05-.296.093-.594.133-.893.039-.281.071-.563.104-.845.026-.232.048-.464.074-.696.024-.228.052-.455.076-.683.024-.227.047-.455.069-.683.013-.14.022-.28.034-.42l.037-.417c.022-.25.041-.5.065-.748.008-.082-.02-.132-.09-.177a2.46 2.46 0 01-.492-.418c-.1-.109-.188-.228-.282-.342-.035-.042-.056-.097-.116-.118a2.084 2.084 0 00.275.597c.06.092.131.176.196.265.063.086.182.115.234.226-.028.003-.046.01-.06.006a4.74 4.74 0 01-.22-.057 2.71 2.71 0 01-1.287-.819c-.435-.487-.656-1.076-.71-1.723a5.206 5.206 0 01.014-1.06c.072-.602.22-1.186.45-1.745.155-.376.338-.741.526-1.102.205-.393.466-.75.765-1.076.512-.559 1.104-1.024 1.726-1.448.717-.49 1.478-.898 2.277-1.233C8.244.828 8.767.632 9.31.494c.655-.166 1.31-.33 1.982-.415.229-.03.458-.058.688-.07zm-1.847 22.82c-.07.06-.147.111-.207.18-.238.27-.464.549-.668.869l-.044.108a.177.177 0 00.093-.057c.174-.19.351-.378.519-.574.104-.122.195-.255.288-.386.024-.034.03-.08.046-.12l-.027-.02zm1.65-3.695a5.51 5.51 0 00-.653.593l-.37.386a.963.963 0 01-.377.25 1.372 1.372 0 01-.467.09c-.044 0-.087.006-.151.012.028.058.043.097.064.131.15.242.301.482.45.724.136.22.276.438.399.666.068.125.105.267.156.404.077.027.14-.018.202-.048.29-.135.579-.274.867-.412.213-.101.437-.186.636-.31.347-.215.68-.455 1.018-.685.015-.01.026-.028.042-.046-.023-.019-.038-.037-.056-.044-.287-.111-.527-.3-.77-.482a5.319 5.319 0 01-.506-.42 1.757 1.757 0 01-.41-.653c-.019-.049-.045-.095-.075-.156zm-5.847.264c-.06.096-.097.194-.132.293a3.38 3.38 0 01-.555 1.01c-.2.25-.455.412-.762.493-.23.06-.464.076-.7.07-.048-.002-.097.002-.158.005.016.04.021.066.035.085.1.145.23.246.4.295.157.046.316.034.498.023.181-.037.343-.115.485-.234.238-.199.402-.454.536-.732.175-.363.264-.751.342-1.144.01-.053.008-.11.011-.164zm14.945-4.586c.008.029.016.057.027.107.024.155.051.31.072.464.03.219.067.437.078.657.017.344.027.689-.014 1.033-.037.315-.063.633-.116.946a6.153 6.153 0 01-.46 1.518c-.008.018-.01.039-.02.082.047-.03.077-.042.098-.064.085-.083.17-.167.248-.255.271-.305.458-.66.596-1.043.18-.498.228-1.011.145-1.531-.103-.65-.33-1.263-.597-1.881a9.055 9.055 0 00-.024-.055l-.033.022zM5.797 8.29a.26.26 0 00.018.153c.124.251.25.501.379.75.025.049.066.09.03.163-.284.06-.578.119-.88.255.059.038.097.06.132.087.042.032.112.058.09.12-.01.033-.075.048-.117.072.017.01.043.021.067.036.166.102.33.207.447.368.138.192.229.404.188.644-.079.469-.306.85-.69 1.132-.054.04-.106.083-.161.122a.243.243 0 00-.103.245.77.77 0 00.055.195c.083.196.22.35.375.492.083.076.159.164.222.257a.37.37 0 01.025.377c-.023.05-.05.099-.076.148-.03.06-.028.111.022.162.041.042.08.089.112.138.038.058.078.079.147.05a.486.486 0 01.333-.006c.16.046.302.126.444.21.13.077.264.149.4.219.067.035.14.05.219.026.071-.022.124.01.145.076.02.064-.003.108-.074.139-.07.03-.137.063-.209.088-.1.035-.201.073-.314.077-.013-.107.11-.088.127-.159-.206-.126-.643-.145-.801-.034.063.112.035.21-.096.313-.13-.1-.025-.202.002-.3a.209.209 0 00-.249.17c-.015.101.067.216.178.224.108.007.218-.005.326-.012.06-.005.12-.027.199 0-.103.123-.248.127-.357.19.002.05.07.086.019.131-.053.048-.095-.001-.132-.03-.08-.063-.16-.126-.231-.197a.474.474 0 01-.157-.311.52.52 0 00-.043-.172c-.032-.074-.032-.137.033-.19-.018-.03-.028-.053-.045-.072a1.222 1.222 0 01-.196-.369c-.053-.137-.046-.264.048-.381.024-.03.05-.06.064-.095a.664.664 0 00.047-.168c.017-.165-.064-.287-.182-.387-.186-.156-.36-.322-.46-.551-.005-.011-.024-.017-.037-.026-.011.017-.024.027-.025.038-.019.185-.045.37-.052.557-.014.377.058.743.162 1.104.118.41.289.798.488 1.173.267.502.537 1.002.812 1.5.055.098.13.189.208.27.198.202.452.272.724.273.202 0 .404-.006.605-.026.295-.03.59-.073.884-.113.183-.025.365-.057.548-.08.21-.026.38.073.522.21.16.156.305.327.447.5.22.265.397.56.554.867.05.098.07.1.147.03.13-.121.26-.242.394-.36.067-.059.088-.12.067-.213a3.535 3.535 0 01-.085-.796c.002-.157.006-.314.018-.471.015-.224.03-.45.06-.672a59.114 59.114 0 01.362-2.298c.087-.493.182-.984.268-1.477.06-.347.118-.694.162-1.043.034-.273.055-.55.063-.825.011-.332.003-.665.002-.998 0-.077.004-.155-.01-.23-.028-.142-.01-.155-.162-.19a5.826 5.826 0 00-.607-.107c-.146-.018-.207-.053-.221-.19-.006-.049-.025-.098-.041-.146-.009-.025-.024-.048-.046-.09l-.025.264c-.009.096-.029.116-.127.115-.055 0-.11-.008-.164-.008-.476 0-.952-.008-1.426.032-.095.008-.173-.015-.226-.103-.04-.066-.088-.126-.134-.186-.063-.084-.086-.093-.182-.06-.195.068-.388.138-.582.21a2.71 2.71 0 00-.675.394.986.986 0 01-.323.168c-.033.01-.07.008-.127.013.02-.066.024-.114.047-.15.064-.105.135-.205.205-.306.023-.033.049-.063.073-.095l-.015-.023-.201.037c-.146.04-.296.07-.437.122-.148.053-.266.023-.386-.072a3.623 3.623 0 01-.733-.786l-.093-.132zm8.592 8.963l-.147.09c-.22.134-.44.266-.659.402-.093.058-.184.12-.27.188-.085.07-.124.161-.072.272.047.1.093.2.147.294.047.08.124.138.213.147.11.01.228.012.336-.012.217-.05.372-.205.528-.357a.291.291 0 00.087-.308c-.046-.18-.079-.365-.118-.547-.011-.052-.027-.103-.045-.169zm-.257-2.409c-.12.291-.205.597-.325.91-.151.433-.294.87-.435 1.323.036-.01.054-.01.067-.018.261-.16.522-.324.785-.484.054-.033.071-.078.065-.138-.012-.13-.024-.262-.034-.393l-.068-.886c-.008-.103-.02-.206-.029-.31-.009 0-.017-.002-.026-.004zm3.081-8.13l.099.285c.08.231.159.463.24.714l.58 1.952c.187.63.372 1.262.558 1.893.114.382.235.762.343 1.146.072.257.126.519.186.799.044.206.087.413.127.64.034.106.023.226.077.325l.025-.006-.068-.362c-.038-.206-.077-.412-.113-.638-.015-.07-.029-.141-.046-.211-.095-.396-.177-.796-.29-1.187-.196-.685-.413-1.364-.618-2.046-.165-.549-.322-1.1-.488-1.648-.069-.227-.15-.45-.226-.695l-.117-.336c-.037-.107-.075-.216-.115-.322-.04-.106-.084-.21-.127-.314a7.558 7.558 0 01-.027.01zM6.225 14.304c-.063-.001-.115.014-.134.083a.35.35 0 00.41.012 4.533 4.533 0 00-.276-.095zM5.23 11.98c-.026-.027-.057-.048-.075.002-.012.032-.007.07-.01.113.082-.037.082-.037.085-.115zm.062-1.189a.135.135 0 00-.088.056.197.197 0 00-.025.11c.005.152.01.306.026.457a.751.751 0 00.066.218c.061.136.157.167.288.101.055-.027.06-.054.025-.11a4.52 4.52 0 01-.129-.211c-.015-.068-.066-.131-.033-.207.04-.09-.076-.116-.074-.19V10.874c-.003-.038-.006-.087-.056-.083zm-.017-.968a.867.867 0 00-.467.127c-.076.045-.084.07-.05.158.034.087.07.173.115.254.064.117.09.125.21.077a.657.657 0 01.336-.053c.202.022.357.136.504.264l.092.077c.007-.006.014-.013.022-.018-.019-.105-.035-.226-.149-.264-.157-.053-.324-.075-.508-.117l-.24-.005c.24-.169.452-.044.687.009-.063-.115-.153-.147-.23-.193-.082-.05-.17-.092-.25-.144-.06-.037-.12-.08-.072-.172zm10.233.325c-.23-.01-.427.08-.608.211-.034.026-.06.065-.105.117.087.026.15.046.232.065.044-.015.088-.03.13-.046.306-.114.61-.115.904.031.126.063.237.04.366-.005-.02-.031-.03-.054-.045-.071a.986.986 0 00-.448-.273c-.14-.044-.284-.024-.426-.03zM7.99 6.483a.308.308 0 00.002.133c.08.321.156.643.242.962.104.387.27.75.456 1.103.02.037.061.08.098.087a.404.404 0 00.253-.051l-.472-.84c-.23-.448-.405-.92-.579-1.394zM10.397.497c-.2-.008-.405.004-.603.034-.236.035-.47.087-.7.152-.287.08-.569.18-.852.273-.04.013-.074.038-.11.058.028.014.05.018.07.014.287-.068.58-.085.873-.09.134-.002.269.009.402.025.19.024.382.048.57.09.456.104.874.3 1.265.556.464.306.888.66 1.257 1.078.205.232.395.475.56.739.17.274.315.561.449.856.273.601.456 1.232.6 1.876.04.173.07.348.1.524.017.104.065.167.17.19.122.028.2.105.22.251-.003.102-.06.174-.129.24a1.065 1.065 0 00-.268.358.164.164 0 00.083-.039c.08-.086.162-.172.235-.265a.56.56 0 00.13-.333c.009-.05.022-.1.024-.15.007-.124-.017-.15-.143-.168-.025-.004-.049-.014-.073-.015-.082-.007-.125-.063-.137-.131-.033-.198-.004-.355.247-.408.086-.018.174-.03.26-.042.158-.023.315-.053.473-.067.14-.012.19.033.226.167.008.029.018.057.021.087.019.179-.008.225-.141.288-.027.013-.055.024-.078.042a.148.148 0 00-.051.067c-.039.144.073.382.206.445l.673.32c.023.011.05.015.075.023l.018-.026c-.015-.008-.032-.013-.044-.024a2.27 2.27 0 00-.544-.32 4.898 4.898 0 00-.173-.075.203.203 0 01-.126-.191c-.003-.085.045-.154.128-.187l.059-.025c.099-.044.118-.076.112-.187a.384.384 0 00-.008-.063c-.067-.294-.123-.59-.205-.88a9.478 9.478 0 00-.826-2.036 7.465 7.465 0 00-1.39-1.805 4.536 4.536 0 00-1.177-.824 3.656 3.656 0 00-1.016-.328 6.155 6.155 0 00-.712-.074zm6.719 5.955c.01.014.018.028.038.034l-.022-.044-.016.01zM4.103 3.917a.062.062 0 01-.03.012.455.455 0 01-.04.039c-.01.01-.02.02-.045.04l-.363.354c-.088.085-.17.178-.266.253-.284.22-.425.53-.544.855a.132.132 0 00-.007.071c.013.055.033.108.052.168l.074.026c-.017.056-.03.105-.047.152-.058.164-.118.327-.175.491-.005.015.008.036.019.077.08-.175.158-.33.225-.489.228-.544.484-1.074.819-1.561.09-.133.182-.266.283-.401.004-.006.007-.013.022-.03.001-.016.003-.032.015-.04l.008-.017zm12.976 2.408a.023.023 0 01.009.019.073.073 0 00-.006.01.188.188 0 00.007.02l.018.022c.002-.007.007-.016.005-.021-.003-.01-.012-.018-.02-.038a1.331 1.331 0 01-.013-.012zM4.199 4.48c-.003.004-.008.008-.027.014-.005.013-.011.025-.031.047a2.085 2.085 0 01-.124.167c-.048.07-.116.055-.181.041-.134-.028-.228.016-.287.143-.089.187-.187.37-.273.56-.049.108-.11.216-.118.36.081.003.154.007.228.008h.228a2.563 2.563 0 01-.079.264c-.01.052-.022.103-.033.155l.02.004c.018-.046.037-.092.067-.153.066-.142.13-.285.2-.426.02-.04.034-.1.116-.092 0 .043.004.084 0 .124-.005.045-.017.09-.028.143.141.043.086.174.115.269.102-.022.104-.195.248-.144v.205l.017.002.439-1.059c-.13 0-.246-.02-.358.033-.024.011-.058-.001-.108-.004.075-.15.139-.278.211-.417a.128.128 0 01.025-.036c0-.015-.001-.03.008-.038l.006-.02c-.005.006-.01.011-.028.017-.004.012-.009.024-.026.045a.085.085 0 01-.032.033c-.123.157-.09.164-.258.106-.079-.027-.078-.028-.047-.144.028-.046.056-.093.098-.15 0-.016-.001-.032.007-.042L4.2 4.48zm2.073-.67c-.003.006-.007.011-.027.016-.094.125-.194.246-.28.377-.155.238-.301.481-.451.723-.14.224-.345.368-.575.481-.017.008-.04.006-.079.011.012-.059.016-.109.033-.153a6.076 6.076 0 01.229-.518l-.007-.02a.138.138 0 01-.035.025c-.028.05-.055.1-.093.164-.26.424-.443.817-.442.95.024.004.048.011.073.013.177.013.188.007.26-.165.03-.07.077-.12.147-.15l.175-.07c.044-.018.085-.057.146-.032.003.05-.01.11.014.145.042.062.044.125.047.193.002.049.017.098.026.147.029-.034.039-.065.05-.097.142-.39.277-.782.428-1.17.1-.256.22-.504.33-.756.013-.03.013-.067.03-.092V3.81zm3.987-.34c0 .045.01.084.021.123.042.16.094.318.124.48.024.133.023.27.028.406 0 .033-.019.067-.032.11-.094-.058-.047-.158-.106-.215h-.125c-.015.072-.01.152-.046.2-.066.085-.155.154-.236.227-.043.038-.078.018-.103-.025l-.046-.087c-.065.035-.117.069-.172.093-.116.051-.235.095-.35.147-.085.038-.09.053-.07.147.014.075.034.148.047.223.013.072.05.109.123.124.233.05.462.115.657.265.058-.102.058-.102.168-.151.03-.014.06-.03.092-.042.08-.03.115-.017.15.06.023.048.041.098.066.158.06-.14-.042-.267.017-.416.157.18.24.39.375.567a.235.235 0 00.022-.098c.002-.124 0-.247.002-.371 0-.034.013-.067.02-.1l.032-.003c.11.155.13.354.226.52a3.036 3.036 0 00-.01-.392c-.004-.045 0-.074.05-.088.08.036.116.14.215.158-.03-.275-.423-1.137-.798-1.635-.114-.127-.2-.28-.34-.386zm-2.667.696c-.019.034-.03.05-.037.067-.061.185-.125.37-.18.556-.031.105-.087.169-.195.19-.09.019-.178.052-.268.073-.038.009-.089.015-.118-.003-.024-.016-.025-.069-.036-.106-.064.076-.082.087-.17.047-.133-.062-.262-.135-.393-.201-.048-.025-.093-.063-.17-.03-.043.12-.091.25-.137.382-.099.28-.087.242.095.453.046.048.102.03.154.023.054-.009.106-.03.16-.036.13-.013.26-.08.367-.015.204-.064.387-.122.571-.178.05-.015.089.005.114.054.022.042.034.093.082.121.038-.056-.013-.128.063-.178l.14.241-.042-1.46zm.278.358c-.096-.01-.107.01-.11.108-.002.038-.003.078.002.115.03.2.099.386.174.57.002.006.012.01.022.015l.078-.05c.052.036.081.088.153.088.205-.002.41.014.616.012.099-.001.158.042.205.12.018.03.024.077.088.066l-.08-.394c-.05-.195-.085-.395-.172-.589-.057.057-.114.068-.18.046a.72.72 0 00-.135-.028c-.22-.028-.44-.059-.66-.08zm10.254-1.727c.089.163.155.316.139.491-.016.168.026.342-.044.516-.047-.033-.088-.082-.112-.075-.117.035-.164-.057-.227-.115a4.772 4.772 0 01-.286-.29l-.104-.113a4.856 4.856 0 01-.023.019c.035.046.07.093.11.156.04.064.084.127.122.193.034.058.065.118.031.205-.082-.01-.164-.019-.246-.032-.06-.01-.101 0-.124.07-.031.098-.037.096-.15.09.02.042.036.08.057.116.041.074.03.138-.03.196-.06.06-.118.122-.178.181a.175.175 0 01-.185.046c-.222-.061-.447-.113-.67-.174-.032-.009-.063-.04-.086-.068-.03-.04-.052-.087-.08-.13-.044-.07-.09-.138-.136-.207a.18.18 0 00-.014.105c.012.127.03.253.035.38.005.1-.024.12-.121.104-.104-.017-.206-.04-.31-.058-.064-.012-.131-.028-.202.03l.081.208c.09 0 .166-.01.237.002a.819.819 0 01.458.251c.078.083.154.168.241.26l.018-.005c-.004-.006-.008-.013-.01-.04.014-.056-.062-.118.018-.178.031.03.064.057.088.09.058.078.111.159.169.257l.089.141.024-.013a2093.819 2093.819 0 01-.427-.934c.055.007.083.007.108.016.193.07.385.142.577.216.074.028.147.06.219.094.062.028.112.018.157-.033.05-.056.102-.112.154-.167.05-.051.095-.046.132.014.016.025.026.053.04.08.071.138.143.277.217.433l.159.308.025-.011c-.044-.106-.07-.218-.138-.334-.057-.182-.168-.346-.206-.545.136.034.362.326.567.732l.057.074.018-.011a1.563 1.563 0 01-.052-.127c-.046-.145-.097-.29-.136-.436-.022-.083-.036-.173.022-.26l.109.058-.026-.207.027-.016c.022.02.05.036.065.06.073.108.143.22.215.33.01.016.029.029.043.043-.036-.217-.2-.38-.229-.626l.155.112c.014-.166.012-.319.042-.465.032-.158-.023-.297-.063-.445.024.004.036.006.055.025.092.124.183.249.277.371.02.027.05.047.069.087l.04.063.019-.015a.293.293 0 01-.053-.082 27.922 27.922 0 01-.332-.49c-.221-.311-.363-.467-.485-.521zm-6.57.327c-.003.161.092.275.069.415l-.368.087c.09.139.032.237-.052.331-.05.057-.092.122-.143.178-.037.04-.046.078-.018.126l.16.275c.029.048.072.066.128.064.076-.003.152 0 .228-.001.116-.003.216.022.275.137.006.014.02.024.044.052.004-.059-.003-.098.01-.13.016-.04.04-.099.072-.108.084-.023.173-.024.26-.03.013-.001.027.018.04.029l.071.065c.019-.11-.082-.198-.024-.31l.126.04c-.026-.123-.07-.245-.071-.366 0-.123.051-.243.115-.36.107.062.16.156.234.253.183.265.36.533.494.834.165-.078.27.068.407.088-.003-.106-.133-.441-.197-.492a.142.142 0 00-.102-.028c-.06.011-.119.039-.191.063-.025-.039-.056-.078-.077-.122a3.936 3.936 0 00-.473-.783c-.076-.094-.16-.182-.228-.26l-.391.285c-.049.035-.094.03-.132-.017l-.169-.207c-.025-.03-.053-.059-.097-.108z"></path></g></symbol><symbol id="lg-openclaw" viewBox="0 0 24 24"><g stroke="none" fill="#F5F6F4"><path d="M12 2.568c-6.33 0-9.495 5.275-9.495 9.495 0 4.22 3.165 8.44 6.33 9.494v2.11h2.11v-2.11s1.055.422 2.11 0v2.11h2.11v-2.11c3.165-1.055 6.33-5.274 6.33-9.494S18.33 2.568 12 2.568z" fill="url(#lobe-icons-open-claw-0-_R_0_)"></path><path d="M3.56 9.953C.396 8.898-.66 11.008.396 13.118c1.055 2.11 3.164 1.055 4.22-1.055.632-1.477 0-2.11-1.056-2.11z" fill="url(#lobe-icons-open-claw-1-_R_0_)"></path><path d="M20.44 9.953c3.164-1.055 4.22 1.055 3.164 3.165-1.055 2.11-3.164 1.055-4.22-1.055-.632-1.477 0-2.11 1.056-2.11z" fill="url(#lobe-icons-open-claw-2-_R_0_)"></path><path d="M5.507 1.875c.476-.285 1.036-.233 1.615.037.577.27 1.223.774 1.937 1.488a.316.316 0 01-.447.447c-.693-.693-1.279-1.138-1.757-1.361-.475-.222-.795-.205-1.022-.069a.317.317 0 01-.326-.542zM16.877 1.913c.58-.27 1.14-.323 1.616-.038a.317.317 0 01-.326.542c-.227-.136-.547-.153-1.022.069-.478.223-1.064.668-1.756 1.361a.316.316 0 11-.448-.447c.714-.714 1.36-1.218 1.936-1.487z" fill="#FF4D4D"></path><path d="M8.835 9.109a1.266 1.266 0 100-2.532 1.266 1.266 0 000 2.532zM15.165 9.109a1.266 1.266 0 100-2.532 1.266 1.266 0 000 2.532z" fill="#050810"></path><path d="M9.046 8.16a.527.527 0 100-1.056.527.527 0 000 1.055zM15.376 8.16a.527.527 0 100-1.055.527.527 0 000 1.054z" fill="#00E5CC"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-open-claw-0-_R_0_" x1="-.659" x2="27.023" y1=".458" y2="22.855"><stop stop-color="#FF4D4D"></stop><stop offset="1" stop-color="#991B1B"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-open-claw-1-_R_0_" x1="0" x2="4.311" y1="9.672" y2="14.949"><stop stop-color="#FF4D4D"></stop><stop offset="1" stop-color="#991B1B"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-open-claw-2-_R_0_" x1="19.385" x2="24.399" y1="9.953" y2="14.462"><stop stop-color="#FF4D4D"></stop><stop offset="1" stop-color="#991B1B"></stop></linearGradient></defs></g></symbol><symbol id="lg-grok" viewBox="0 0 24 24"><g stroke="none" fill="#F5F6F4" fill-rule="evenodd"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"></path></g></symbol><symbol id="lg-metaai" viewBox="0 0 24 24"><g stroke="none" fill="#F5F6F4"><path d="M10.547.232c.776-.086 1.543.244 2.152.712.784.598 1.375 1.434 1.757 2.347.19.444.3.92.345 1.402.01.384.024.781-.108 1.148-.126.406-.362.795-.728 1.017-.352.236-.786.3-1.199.288-.84-.073-1.613-.52-2.212-1.106-.15-.1-.236-.263-.368-.38-.801-.97-1.394-2.203-1.324-3.496.048-.698.38-1.44 1.03-1.75.206-.1.428-.164.655-.182z" fill="url(#lobe-icons-meta-ai-0-_R_0_)"></path><path d="M18.595 3.077c.52-.045 1.032.186 1.4.551.402.434.625 1.006.736 1.584.096.605.09 1.233-.048 1.83a5.97 5.97 0 01-.907 2.19c-.198.25-.382.519-.633.719-.493.45-1.181.725-1.848.598-.42-.08-.819-.306-1.085-.646-.514-.591-.687-1.403-.714-2.17a6.11 6.11 0 011.03-3.285c.237-.314.49-.62.797-.867.375-.27.805-.486 1.272-.504z" fill="url(#lobe-icons-meta-ai-1-_R_0_)"></path><path d="M5.038 4.172c.618-.045 1.238.067 1.832.235.871.28 1.741.78 2.182 1.624.177.383.256.826.152 1.242-.097.442-.375.816-.71 1.105-.724.59-1.664.84-2.577.887a5.356 5.356 0 01-2.881-.675c-.39-.248-.765-.539-1.025-.93a1.9 1.9 0 01-.327-1.283c.067-.507.357-.968.741-1.289.723-.62 1.684-.873 2.613-.916z" fill="url(#lobe-icons-meta-ai-2-_R_0_)"></path><path d="M4.87 10.369c.69-.06 1.465.223 1.811.866.213.349.278.763.29 1.166.006.528-.136 1.046-.34 1.529-.34.793-.893 1.478-1.538 2.036-.64.538-1.42.951-2.26 1.015a2.031 2.031 0 01-1.467-.398c-.353-.281-.578-.707-.662-1.15-.156-.8.077-1.62.445-2.327.196-.377.444-.724.72-1.044.767-.886 1.814-1.608 3.001-1.693z" fill="url(#lobe-icons-meta-ai-3-_R_0_)"></path><path d="M20.391 11.05c.881-.087 1.872.116 2.477.822.473.58.534 1.425.239 2.102-.118.317-.32.59-.527.852-.877.962-2.11 1.553-3.379 1.744-.818.123-1.723.036-2.406-.477-.2-.161-.386-.346-.514-.573-.277-.436-.321-.994-.216-1.492.224-.904.92-1.594 1.676-2.073a5.874 5.874 0 012.65-.905z" fill="url(#lobe-icons-meta-ai-4-_R_0_)"></path><path d="M7.553 15.523c.381-.052.775.004 1.118.184.344.154.613.427.866.702.866 1.097 1.267 2.549 1.146 3.944a4.476 4.476 0 01-.497 1.61c-.273.469-.663.91-1.187 1.08-.35.103-.731.118-1.077-.005a2.53 2.53 0 01-.959-.612c-.798-.859-1.236-2.02-1.343-3.185-.055-.646-.006-1.31.21-1.923.146-.471.384-.92.738-1.265.261-.277.62-.452.985-.53z" fill="url(#lobe-icons-meta-ai-5-_R_0_)"></path><path d="M13.637 16.5a4.237 4.237 0 011.82.219c.795.286 1.542.724 2.148 1.323.535.504.963 1.162 1.099 1.899.055.379.038.785-.122 1.138-.19.465-.599.807-1.051.996-.883.364-1.887.253-2.76-.082a5.568 5.568 0 01-2.343-1.685c-.347-.445-.616-.968-.697-1.534-.042-.382-.036-.788.13-1.142.194-.418.55-.76.978-.925.25-.119.525-.174.798-.207z" fill="url(#lobe-icons-meta-ai-6-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-0-_R_0_" x1="9.789" x2="13" y1="0" y2="7.5"><stop stop-color="#C65EFF"></stop><stop offset=".5" stop-color="#EA4FFF"></stop><stop offset="1" stop-color="#9553FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-1-_R_0_" x1="19" x2="17" y1="3" y2="10.5"><stop stop-color="#CF72FF"></stop><stop offset=".5" stop-color="#E541FF"></stop><stop offset="1" stop-color="#944DFF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-2-_R_0_" x1="9" x2="2.5" y1="6.5" y2="8"><stop stop-color="#A555FF"></stop><stop offset=".5" stop-color="#DE67FF"></stop><stop offset="1" stop-color="#E581FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-3-_R_0_" x1="1" x2="6" y1="12" y2="16"><stop stop-color="#6C48FF"></stop><stop offset=".309" stop-color="#AA5AFF"></stop><stop offset="1" stop-color="#5145FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-4-_R_0_" x1="19" x2="21" y1="11.5" y2="16.5"><stop stop-color="#CA3EFF"></stop><stop offset=".5" stop-color="#AB5CFF"></stop><stop offset="1" stop-color="#5042FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-5-_R_0_" x1="6" x2="11" y1="20.5" y2="19"><stop stop-color="#5041FF"></stop><stop offset=".26" stop-color="#734FFF"></stop><stop offset=".75" stop-color="#6A4CFF"></stop><stop offset="1" stop-color="#483FFF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-6-_R_0_" x1="12" x2="18.5" y1="17.5" y2="21.5"><stop stop-color="#7B51FF"></stop><stop offset=".475" stop-color="#6049FF"></stop><stop offset="1" stop-color="#8466FF"></stop></linearGradient></defs></g></symbol></defs><g class="sq"><rect x="-439" y="81" width="39" height="39" stroke-width="0"/><use href="#lg-deepseek" x="-430.5" y="89.5" width="22" height="22"/><rect x="41" y="81" width="39" height="39" stroke-width="0"/><use href="#lg-hermes" x="47" y="87" width="27" height="27"/><rect x="441" y="81" width="39" height="39" stroke-width="0"/><use href="#lg-openclaw" x="449.5" y="89.5" width="22" height="22"/><g class="sq-w"><rect x="-639" y="281" width="39" height="39" stroke-width="0"/><use href="#lg-copilot" x="-630.5" y="289.5" width="22" height="22"/><rect x="-639" y="641" width="39" height="39" stroke-width="0"/><use href="#lg-perplexity" x="-630.5" y="649.5" width="22" height="22"/><rect x="-39" y="601" width="39" height="39" stroke-width="0"/><use href="#lg-chatgpt" x="-30.5" y="609.5" width="22" height="22"/><rect x="601" y="401" width="39" height="39" stroke-width="0"/><use href="#lg-gemini" x="609.5" y="409.5" width="22" height="22"/><rect x="201" y="761" width="39" height="39" stroke-width="0"/><use href="#lg-claude" x="209.5" y="769.5" width="22" height="22"/><rect x="601" y="681" width="39" height="39" stroke-width="0"/><use href="#lg-grok" x="609.5" y="689.5" width="22" height="22"/><rect x="241" y="121" width="39" height="39" stroke-width="0"/><use href="#lg-metaai" x="249.5" y="129.5" width="22" height="22"/><rect x="-279" y="761" width="39" height="39" stroke-width="0"/><rect x="441" y="841" width="39" height="39" stroke-width="0"/><rect x="681" y="521" width="39" height="39" stroke-width="0"/><rect x="-679" y="441" width="39" height="39" stroke-width="0"/><rect x="641" y="201" width="39" height="39" stroke-width="0"/></g></g><g class="sq-s"><rect x="-159" y="81" width="39" height="39" stroke-width="0"/><use href="#lg-deepseek" x="-150.5" y="89.5" width="22" height="22"/><rect x="1" y="81" width="39" height="39" stroke-width="0"/><use href="#lg-hermes" x="7" y="87" width="27" height="27"/><rect x="121" y="81" width="39" height="39" stroke-width="0"/><use href="#lg-openclaw" x="129.5" y="89.5" width="22" height="22"/></g></svg></svg>
   <div class="glow"></div>
   <div class="wrap">
     <div class="hero-grid">
@@ -617,22 +1118,23 @@
 
       <div class="hero-visual fu d4">
         <div class="accent-chip" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="dash-card" role="img" aria-label="Sample AI visibility scan: your firm is cited first; a competitor and a directory also appear; sample visibility score 44 of 75, up 18 since baseline">
+        <div class="hc-toast"><span class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div><b>Visibility is up</b><small>26 to 44 since baseline</small></div></div>
+        <div class="dash-card">
           <div class="dc-head">
-            <div>
-              <div class="dc-sub"><span class="live-dot"></span> visibility dashboard · sample</div>
-            </div>
-            <svg class="mark" style="width:24px;height:24px;color:var(--paper)" aria-hidden="true"><use href="#mark"/></svg>
+            <div class="dc-sub"><span class="live-dot"></span> visibility dashboard · sample</div>
           </div>
-          <div class="dc-prompt"><span class="q">›</span> best chartered accountant for startup compliance</div>
+          <div class="hc-tabs" role="group" aria-label="Choose an example"></div>
+          <div class="dc-prompt"><span class="q">›</span> <span id="hc-q">best chartered accountant for startup compliance</span><span class="car"></span></div>
+          <div class="hc-plats"><span class="on"><svg viewBox="0 0 24 24" role="img" aria-label="ChatGPT"><path fill="#FFFFFF" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span><span class="on"><svg viewBox="0 0 24 24" role="img" aria-label="Perplexity"><path fill="#20B8CD" d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg></span><span class="on"><svg viewBox="0 0 24 24" role="img" aria-label="Gemini"><path fill="url(#gem)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span><span class="on"><svg viewBox="0 0 24 24" role="img" aria-label="Copilot"><path fill="none" stroke="url(#cop)" stroke-width="2.6" stroke-linecap="round" d="M9 5.6a6.6 6.6 0 1 0 6.4 6.4 3.8 3.8 0 1 1-3.9-3.9"/></svg></span><span class="on"><svg viewBox="0 0 24 24" role="img" aria-label="Claude"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span></div>
           <div class="dc-label">// firms the assistant names</div>
           <div class="arow lit"><span class="state on"></span><span class="name">your firm</span><span class="tag">cited · top</span></div>
           <div class="arow"><span class="state off"></span><span class="name">a national competitor</span><span class="tag">also named</span></div>
           <div class="arow"><span class="state off"></span><span class="name">a generic directory</span><span class="tag">not specific</span></div>
           <div class="dc-foot">
-            <div class="dc-metric"><div class="ml">visibility score</div><div class="mv">44 / 75</div></div>
-            <div class="dc-metric right"><div class="ml">since baseline</div><div class="mv sig">▲ +18</div></div>
+            <div class="dc-metric"><div class="ml">visibility score</div><div class="mv"><span id="hc-score">44</span> / 75</div></div>
+            <div class="dc-metric right"><div class="ml">since baseline</div><div class="mv sig" id="hc-delta">▲ +18</div></div>
           </div>
+          <div class="dc-meter"><i></i></div>
         </div>
       </div>
     </div>
@@ -675,49 +1177,72 @@
     </defs>
     <rect width="100%" height="100%" stroke-width="0" fill="url(#shiftgrid)"/>
     <svg x="-1" y="-1" stroke-width="0" overflow="visible">
-      <rect width="39" height="39" x="201" y="81"/>
-      <rect width="39" height="39" x="401" y="41"/>
-      <rect width="39" height="39" x="561" y="81"/>
-      <rect width="39" height="39" x="721" y="121"/>
-      <rect width="39" height="39" x="801" y="41"/>
-      <rect width="39" height="39" x="961" y="81"/>
-      <rect width="39" height="39" x="321" y="201"/>
-      <rect width="39" height="39" x="481" y="161"/>
-      <rect width="39" height="39" x="641" y="241"/>
-      <rect width="39" height="39" x="881" y="201"/>
-      <rect width="39" height="39" x="761" y="241"/>
-      <rect width="39" height="39" x="1041" y="161"/>
+      <rect width="39" height="39" x="41" y="161"/>
+      <rect width="39" height="39" x="81" y="361"/>
+      <rect width="39" height="39" x="681" y="81"/>
+      <rect width="39" height="39" x="841" y="41"/>
+      <rect width="39" height="39" x="1001" y="81"/>
+      <rect width="39" height="39" x="1161" y="41"/>
+      <rect width="39" height="39" x="1321" y="81"/>
+      <rect width="39" height="39" x="1401" y="241"/>
+      <rect width="39" height="39" x="1521" y="81"/>
+      <rect width="39" height="39" x="1361" y="441"/>
+      <rect width="39" height="39" x="1481" y="161"/>
+      <rect width="39" height="39" x="1561" y="321"/>
     </svg>
   </svg>
   <div class="wrap">
     <div class="kicker reveal" data-n="01"><span>the shift</span><span class="rule"></span></div>
-    <div class="shift-intro">
-      <h2 class="reveal shift-title">The client journey changed quietly.</h2>
-      <p class="lead reveal">Referrals still start most engagements. But before a client calls, they check - and increasingly that check happens inside an AI assistant that names just two or three firms. The ones it leaves out lose the client, silently.</p>
+    <div class="jny">
+      <div class="jny-t">
+        <h2 class="reveal shift-title">The client journey changed <span class="hush">quietly.</span></h2>
+        <ol class="jny-s reveal">
+          <li><button type="button" aria-pressed="false">Referrals still start most engagements.</button></li>
+          <li><button type="button" aria-pressed="true">But before a client calls, they check - and increasingly that check happens inside an AI assistant that gives just two or three names.</button></li>
+          <li><button type="button" aria-pressed="false">The ones it leaves out lose the client, silently.</button></li>
+        </ol>
+      </div>
+      <div class="jny-r">
+      <div class="jny-k reveal" role="group" aria-label="Choose an example" hidden></div>
+      <div class="jny-v reveal" data-step="1" role="img" aria-label="Three phones. A friend recommends your firm. An AI assistant names three other firms. Your phone shows no missed calls.">
+        <div class="fone fone-1"><div class="fone-h"><i class="av">K</i>A friend</div>
+          <div class="fone-b"><p class="msg me x">We are starting a company. Do you know a good CA?</p><p class="msg x">Yes. Talk to <b class="you">your firm</b>. They do our accounts.</p><p class="msg me x">Thanks. Let me look them up first.</p></div>
+          <div class="fone-in">Message</div></div>
+        <div class="fone fone-2"><div class="fone-h"><i class="av ai"><svg viewBox="0 0 16 16"><path d="M8 1.5 9.6 6.400 14.5 8 9.600 9.600 8 14.500 6.400 9.600 1.500 8l4.900-1.600z"/></svg></i>AI assistant</div>
+          <div class="fone-b"><p class="msg me x">Good CA firm in Mumbai for a new company?</p><p class="ans x">Three firms to consider:</p><div class="nm x"><i>1</i>A larger firm</div><div class="nm x"><i>2</i>A firm two streets away</div><div class="nm x"><i>3</i>An online service</div><div class="nm no x">your firm is not named</div></div>
+          <div class="fone-in">Ask a follow-up</div></div>
+        <div class="fone fone-3"><div class="fone-l"><span class="tm">7:42</span><span class="dt">Your phone</span></div>
+          <div class="fone-b"><div class="nt x"><b>No missed calls</b></div><div class="nt x"><b>No new messages</b></div><p class="sh x">Nothing tells you a client was looking.</p></div></div>
+      </div>
+      </div>
     </div>
 
     <div class="stat-grid">
       <div class="stat-card reveal">
-        <div class="fig"><span class="em">~50%</span></div>
+        <div class="fig"><span class="em">~<span data-count="50">50</span>%</span></div>
+        <svg class="mini wipe" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4 C90 6 150 12 298 23" fill="none" stroke="#0E7C5E" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M0 43H300" stroke="#E3E6E2" vector-effect="non-scaling-stroke"/></svg>
         <div class="txt">Organic search traffic is forecast to fall by around 50% by 2028.</div>
         <div class="src">- Gartner</div>
       </div>
       <div class="stat-card reveal">
-        <div class="fig">28%</div>
-        <div class="txt">of people now use AI to help find a professional - roughly three times the figure from two years earlier.</div>
-        <div class="src">- Attorney at Work, 2025</div>
+        <div class="fig"><span data-count="46">46</span>%</div>
+        <div class="mini-dots" aria-hidden="true"></div>
+        <div class="txt">of US adults say they would consult AI before contacting a lawyer.</div>
+        <div class="src">- Clio Legal Trends Report, 2026</div>
       </div>
       <div class="stat-card reveal">
-        <div class="fig">76% <span class="em">→</span> 38%</div>
-        <div class="txt">The overlap between Google's top-10 rankings and AI citations fell in under a year.</div>
-        <div class="src">- Ahrefs, 2026</div>
+        <div class="fig">45% <span class="em">→</span> <span data-count="59" data-from="45">59</span>%</div>
+        <svg class="mini" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H300M0 32H300" stroke="#E3E6E2" stroke-width="10"/><path class="draw" pathLength="1" d="M0 12H135" stroke="#0E1116" stroke-width="10"/><path class="draw" pathLength="1" d="M0 32H177" stroke="#0E7C5E" stroke-width="10"/></svg>
+        <div class="txt">The share of US adults who often see AI summaries in their search results rose in one year.</div>
+        <div class="src">- Pew Research Center, 2026</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ════════════════ §2 · HOW AI SEES YOUR FIRM ════════════════ -->
-<section class="dark" id="demo">
+<section class="dark" id="demo" style="--gl:88% 4%">
+  <svg class="dk-grid" aria-hidden="true"><defs><pattern id="dkgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M.5 40V.5H40" fill="none"/></pattern></defs><svg x="50%" overflow="visible"><rect x="-2000" width="4000" height="3600" stroke-width="0" fill="url(#dkgrid)"/><g class="sq"><rect x="361" y="161" width="39" height="39" stroke-width="0"/><rect x="481" y="121" width="39" height="39" stroke-width="0"/><rect x="121" y="41" width="39" height="39" stroke-width="0"/><rect x="601" y="321" width="39" height="39" stroke-width="0"/><rect x="641" y="601" width="39" height="39" stroke-width="0"/><rect x="-639" y="241" width="39" height="39" stroke-width="0"/><rect x="-679" y="521" width="39" height="39" stroke-width="0"/><rect x="-119" y="721" width="39" height="39" stroke-width="0"/><rect x="-399" y="681" width="39" height="39" stroke-width="0"/><rect x="-239" y="761" width="39" height="39" stroke-width="0"/></g></svg></svg>
   <div class="wrap">
     <div class="kicker reveal" data-n="02"><span>how ai sees your firm</span><span class="rule"></span></div>
     <h2 class="reveal demo-title" style="color:var(--paper)">So - how does AI see your firm?</h2>
@@ -736,7 +1261,7 @@
       <div class="score-head">
         <div>
           <div class="who">illustrative example - ca firm</div>
-          <div class="num">44<small>/75</small></div>
+          <div class="num"><span id="sc-num">44</span><small>/75</small></div>
           <div class="delta">▲ +18 since baseline</div>
         </div>
         <svg class="mark" style="width:48px;height:48px;color:var(--paper)" aria-hidden="true"><use href="#mark"/></svg>
@@ -745,7 +1270,7 @@
       <div class="qrow"><span class="state on"></span><span class="q">"gst consultant for exporters"</span><span class="tag cited">cited</span></div>
       <div class="qrow"><span class="state off"></span><span class="q">"chartered accountant for nri taxation"</span><span class="tag">competitor</span></div>
       <div class="qrow"><span class="state on"></span><span class="q">"audit firm for private companies"</span><span class="tag cited">cited</span></div>
-      <div class="qrow"><span class="state off"></span><span class="q">"ca for esop valuation"</span><span class="tag">not present</span></div>
+      <div class="qrow"><span class="state off"></span><span class="q">"ca for esop valuation"</span><span class="tag">source only</span></div>
         </div>
         <p class="caption reveal">A sample score. Every query is tested on each platform and scored by the same rubric, month after month.</p>
       </div>
@@ -786,6 +1311,7 @@
         <div style="text-align:center">
           <span class="bracketed">76% <b>→</b> 38%</span>
           <div class="sub">top-10 rankings cited by AI · in under a year</div>
+          <svg class="slope" viewBox="0 0 400 150" role="img" aria-label="Share of AI citations from top 10 pages fell from 76 percent in mid-2025 to 38 percent in early 2026"><path d="M40 20H360M40 70H360M40 120H360" stroke="#E3E6E2"/><path d="M40 34 L360 82 L360 120 L40 120Z" fill="#0E7C5E" opacity=".07"/><path class="draw" pathLength="1" d="M40 34 L360 82" fill="none" stroke="#0E7C5E" stroke-width="2.5"/><circle cx="40" cy="34" r="4.5" fill="#0E1116"/><circle cx="360" cy="82" r="4.5" fill="#0E7C5E"/><text x="40" y="142">mid-2025</text><text x="360" y="142" text-anchor="end">early 2026</text></svg>
         </div>
       </div>
 
@@ -802,7 +1328,8 @@
 </section>
 
 <!-- ════════════════ §4 · HOW LUMICITE MEASURES ════════════════ -->
-<section class="dark" id="how">
+<section class="dark" id="how" style="--gl:8% 96%">
+  <svg class="dk-grid" aria-hidden="true"><svg x="50%" overflow="visible"><rect x="-2000" width="4000" height="3600" stroke-width="0" fill="url(#dkgrid)"/><g class="sq"><rect x="-159" y="161" width="39" height="39" stroke-width="0"/><rect x="81" y="41" width="39" height="39" stroke-width="0"/><rect x="401" y="41" width="39" height="39" stroke-width="0"/><rect x="601" y="241" width="39" height="39" stroke-width="0"/><rect x="641" y="481" width="39" height="39" stroke-width="0"/><rect x="-639" y="361" width="39" height="39" stroke-width="0"/><rect x="-679" y="641" width="39" height="39" stroke-width="0"/><rect x="601" y="801" width="39" height="39" stroke-width="0"/><rect x="321" y="921" width="39" height="39" stroke-width="0"/><rect x="481" y="961" width="39" height="39" stroke-width="0"/></g></svg></svg>
   <div class="wrap">
     <div class="kicker reveal" data-n="04"><span>how lumicite measures</span><span class="rule"></span></div>
     <div class="sec-head">
@@ -816,47 +1343,40 @@
       <div class="panel reveal">
         <h4><span>the query bank</span><span class="rule"></span></h4>
         <div class="qbank">
-          <div class="item"><span class="n">01</span><span>"best ca firm for startup compliance"</span></div>
-          <div class="item"><span class="n">02</span><span>"gst consultant for exporters"</span></div>
-          <div class="item"><span class="n">03</span><span>"chartered accountant for nri taxation"</span></div>
-          <div class="item"><span class="n">04</span><span>"audit firm for private companies"</span></div>
-          <div class="item"><span class="n">05</span><span>"ca for esop valuation"</span></div>
+          <button type="button" class="item" aria-pressed="false"><span class="n">01</span><span>"best ca firm for startup compliance"</span></button>
+          <button type="button" class="item" aria-pressed="false"><span class="n">02</span><span>"gst consultant for exporters"</span></button>
+          <button type="button" class="item" aria-pressed="false"><span class="n">03</span><span>"chartered accountant for nri taxation"</span></button>
+          <button type="button" class="item" aria-pressed="false"><span class="n">04</span><span>"audit firm for private companies"</span></button>
+          <button type="button" class="item" aria-pressed="false"><span class="n">05</span><span>"ca for esop valuation"</span></button>
           <div class="item"><span class="n">··</span><span>+ the real questions your clients ask</span></div>
         </div>
       </div>
       <div class="panel reveal">
         <h4><span>the scoring rubric</span><span class="rule"></span></h4>
         <div class="rubric">
-          <div class="r"><span class="pip s4"></span><div><div class="name">Named first</div><div class="desc">your firm leads the answer</div></div></div>
-          <div class="r"><span class="pip s3"></span><div><div class="name">Named</div><div class="desc">present among the firms returned</div></div></div>
-          <div class="r"><span class="pip s2"></span><div><div class="name">Cited as a source</div><div class="desc">your pages referenced, not yet named</div></div></div>
-          <div class="r"><span class="pip s1"></span><div><div class="name">Absent</div><div class="desc">a competitor is recommended in your place</div></div></div>
+          <div class="r"><span class="pip s4"></span><div><div class="name">Named first<span class="pts">3 points</span></div><div class="desc">your firm leads the answer</div></div></div>
+          <div class="r"><span class="pip s3"></span><div><div class="name">Named<span class="pts">2 points</span></div><div class="desc">present among the firms returned</div></div></div>
+          <div class="r"><span class="pip s2"></span><div><div class="name">Cited as a source<span class="pts">1 point</span></div><div class="desc">your pages referenced, not yet named</div></div></div>
+          <div class="r"><span class="pip s1"></span><div><div class="name">Absent<span class="pts">0 points</span></div><div class="desc">a competitor is recommended in your place</div></div></div>
         </div>
       </div>
     </div>
 
     <div class="dash panel reveal">
-      <h4><span>tested on a fixed schedule · competitors tracked alongside</span><span class="rule"></span></h4>
+      <h4><span>sample result</span><span class="which" aria-live="polite">all five queries</span><span class="rule"></span></h4>
       <div class="dash-inner">
         <div class="platforms">
-          <div class="pf"><span class="pn"><svg viewBox="0 0 24 24" aria-label="ChatGPT"><path fill="#FFFFFF" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span><span class="pv">3 / 5 named</span></div>
-          <div class="pf"><span class="pn"><svg viewBox="0 0 24 24" aria-label="Perplexity"><path fill="#20B8CD" d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg></span><span class="pv">2 / 5 named</span></div>
-          <div class="pf"><span class="pn"><svg viewBox="0 0 24 24" aria-label="Gemini"><defs><linearGradient id="gem2" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4285F4"/><stop offset=".5" stop-color="#9B72CB"/><stop offset="1" stop-color="#D96570"/></linearGradient></defs><path fill="url(#gem2)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span><span class="pv dim">1 / 5 named</span></div>
-          <div class="pf"><span class="pn"><svg viewBox="0 0 24 24" aria-label="Copilot"><defs><linearGradient id="cop2" x1="2" y1="4" x2="22" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22B4C8"/><stop offset=".5" stop-color="#4F6BED"/><stop offset="1" stop-color="#B14FD8"/></linearGradient></defs><path fill="none" stroke="url(#cop2)" stroke-width="2.6" stroke-linecap="round" d="M9 5.6a6.6 6.6 0 1 0 6.4 6.4 3.8 3.8 0 1 1-3.9-3.9"/></svg></span><span class="pv">2 / 5 named</span></div>
+          <div class="pf" data-p="ChatGPT" style="--w:60%"><div class="top"><span class="pn"><svg viewBox="0 0 24 24" role="img" aria-label="ChatGPT"><path fill="#FFFFFF" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span><span class="pv">9 / 15</span></div><div class="bar"><i></i></div></div>
+          <div class="pf" data-p="Perplexity" style="--w:73.33333333333333%"><div class="top"><span class="pn"><svg viewBox="0 0 24 24" role="img" aria-label="Perplexity"><path fill="#20B8CD" d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg></span><span class="pv">11 / 15</span></div><div class="bar"><i></i></div></div>
+          <div class="pf" data-p="Gemini" style="--w:40%"><div class="top"><span class="pn"><svg viewBox="0 0 24 24" role="img" aria-label="Gemini"><path fill="url(#gem)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></span><span class="pv">6 / 15</span></div><div class="bar"><i></i></div></div>
+          <div class="pf" data-p="Copilot" style="--w:60%"><div class="top"><span class="pn"><svg viewBox="0 0 24 24" role="img" aria-label="Copilot"><path fill="none" stroke="url(#cop)" stroke-width="2.6" stroke-linecap="round" d="M9 5.6a6.6 6.6 0 1 0 6.4 6.4 3.8 3.8 0 1 1-3.9-3.9"/></svg></span><span class="pv">9 / 15</span></div><div class="bar"><i></i></div></div>
+          <div class="pf" data-p="Claude" style="--w:60%"><div class="top"><span class="pn"><svg viewBox="0 0 24 24" role="img" aria-label="Claude"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><span class="pv">9 / 15</span></div><div class="bar"><i></i></div></div>
+          <div class="pf total"><div class="top"><span class="pn">score</span><span class="pv">44 / 75</span></div><div class="bar"><i></i></div></div>
         </div>
         <div class="trend">
           <span class="tlabel">visibility score · last 4 months</span>
-          <svg viewBox="0 0 320 90" width="100%" height="90" preserveAspectRatio="none" aria-label="Visibility score trend rising from 26 to 44">
-            <line x1="0" y1="74" x2="320" y2="74" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
-            <line x1="0" y1="40" x2="320" y2="40" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-            <polyline points="8,68 80,58 160,44 240,30 312,16" fill="none" stroke="#2FE0AE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="8" cy="68" r="3" fill="#8A9098"/>
-            <circle cx="80" cy="58" r="3" fill="#8A9098"/>
-            <circle cx="160" cy="44" r="3" fill="#8A9098"/>
-            <circle cx="240" cy="30" r="3" fill="#8A9098"/>
-            <circle cx="312" cy="16" r="4" fill="#2FE0AE"/>
-          </svg>
-          <span class="tnum">26 → 44 &nbsp;·&nbsp; ▲ +18</span>
+          <div class="chart"><svg class="wipe" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="chart-area" fill="#2FE0AE" opacity=".08"/><path id="chart-line" fill="none" stroke="#2FE0AE" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></div>
+          <div class="mths" role="group" aria-label="Choose a month"></div>
         </div>
       </div>
     </div>
@@ -926,13 +1446,12 @@
         <h3>Earn mentions where AI looks. <span class="muted">The sources that actually feed the answers.</span></h3>
         <p class="btext">AI leans on a few trusted sources. Lumicite earns genuine presence there - plus citations, reviews, and earned placements.</p>
         <div class="bviz">
-          <div class="cbars" aria-label="Where AI citations come from">
-            <div class="cbar lead"><span class="cl">Reddit</span><span class="ctrack"><span class="cfill" style="width:100%"></span></span><span class="cv">40%</span></div>
-            <div class="cbar"><span class="cl">LinkedIn</span><span class="ctrack"><span class="cfill" style="width:62.5%"></span></span><span class="cv">25%</span></div>
-            <div class="cbar"><span class="cl">Review sites</span><span class="ctrack"><span class="cfill" style="width:50%"></span></span><span class="cv">20%</span></div>
-            <div class="cbar"><span class="cl">Directories</span><span class="ctrack"><span class="cfill" style="width:37.5%"></span></span><span class="cv">15%</span></div>
+          <div class="cbars" aria-label="How often AI answers cite LinkedIn">
+            <div class="cbar lead"><span class="cl">ChatGPT</span><span class="ctrack"><span class="cfill" style="width:95%"></span></span><span class="cv">14.3%</span></div>
+            <div class="cbar lead"><span class="cl">AI Mode</span><span class="ctrack"><span class="cfill" style="width:90%"></span></span><span class="cv">13.5%</span></div>
+            <div class="cbar lead"><span class="cl">Perplexity</span><span class="ctrack"><span class="cfill" style="width:35.3%"></span></span><span class="cv">5.3%</span></div>
           </div>
-          <div class="bcap">Where AI citations come from - Reddit leads across major platforms. <span class="src">- citation research, 2026</span></div>
+          <div class="bcap">Answers that cite LinkedIn, the most-cited site for professional queries. <span class="src">- SEMrush, 2026</span></div>
         </div>
       </div>
 
@@ -945,7 +1464,7 @@
           <div class="fanout" aria-label="One entity brief, deployed to every surface">
             <div class="fan-node">the entity brief</div>
             <svg class="fan-svg" viewBox="0 0 200 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <path d="M100 4 L30 26 M100 4 L100 26 M100 4 L170 26" fill="none" stroke="#0E7C5E" stroke-width="1.4" opacity="0.5"/>
+              <path d="M100 4 L30 26 M100 4 L100 26 M100 4 L170 26" class="draw" pathLength="1" fill="none" stroke="#0E7C5E" stroke-width="1.4" opacity="0.5"/>
               <circle cx="100" cy="4" r="2.6" fill="#0E7C5E"/>
             </svg>
             <div class="fan-surfaces">
@@ -962,8 +1481,60 @@
   </div>
 </section>
 
+<!-- ════════════════ LOCAL PRESENCE ════════════════ -->
+<section id="local">
+  <div class="wrap">
+    <div class="kicker reveal"><span>ai-ready local presence</span><span class="rule"></span></div>
+    <div class="sec-head">
+      <h2 class="reveal">A website and Google profile that people and AI can read.</h2>
+      <div class="s-body">
+        <p class="lead reveal">Before anyone can recommend your business, they need to find clear, matching facts about it. Lumicite builds your website, completes your Google Business Profile and aligns your listings, then shows you the before and after.</p>
+      </div>
+    </div>
+    <div class="gbp reveal">
+      <div class="gbp-l">
+        <div class="gbp-top">
+          <div><div class="t">Example &amp; Associates</div><div class="s">google business profile · sample</div></div>
+          <div class="tog" role="group" aria-label="Compare before and after"><button type="button" aria-pressed="true">before</button><button type="button" aria-pressed="false">after</button></div>
+        </div>
+        <div class="gbp-row"><span class="m"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.8l4.6-5.4"/></svg></span><span class="k">website</span><span class="v"><span class="b">not added</span><span class="a">yourfirm.in</span></span></div>
+        <div class="gbp-row"><span class="m"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.8l4.6-5.4"/></svg></span><span class="k">hours</span><span class="v"><span class="b">missing</span><span class="a">Mon to Sat, 10 to 7</span></span></div>
+        <div class="gbp-row"><span class="m"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.8l4.6-5.4"/></svg></span><span class="k">services</span><span class="v"><span class="b">1 listed</span><span class="a">GST, audit and 7 more</span></span></div>
+        <div class="gbp-row"><span class="m"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.8l4.6-5.4"/></svg></span><span class="k">photos</span><span class="v"><span class="b">2, out of date</span><span class="a">24, all current</span></span></div>
+        <div class="gbp-row"><span class="m"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.8l4.6-5.4"/></svg></span><span class="k">address</span><span class="v"><span class="b">3 versions online</span><span class="a">matches everywhere</span></span></div>
+        <div class="gbp-row"><span class="m"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.8l4.6-5.4"/></svg></span><span class="k">reviews</span><span class="v"><span class="b">no request process</span><span class="a">every client is asked</span></span></div>
+      </div>
+      <div class="gbp-map" role="group" aria-label="Sample map. Before: three different addresses for the same CA firm. After: one matching address.">
+        <div class="mapc" aria-hidden="true">
+          <img src="/assets/local-map.svg" width="920" height="620" alt="" loading="lazy" draggable="false">
+          <span class="pin other" style="--x:318;--y:196"><i></i></span><span class="pin other" style="--x:468;--y:408"><i></i></span><span class="pin other" style="--x:742;--y:318"><i></i></span><span class="pin other" style="--x:690;--y:120"><i></i></span><span class="pin other" style="--x:640;--y:398"><i></i></span>
+          <span class="pin old" style="--x:410;--y:284"><i><svg viewBox="0 0 26 36"><path d="M13 .8C6.200.8.8 6.200.8 13c0 8.600 9.400 12.400 11.200 21.400.2 1 1.800 1 2 0C15.800 25.400 25.200 21.600 25.200 13 25.200 6.200 19.800.8 13 .8z"/></svg><b>?</b></i><em>old directory</em></span><span class="pin old" style="--x:446;--y:184"><i><svg viewBox="0 0 26 36"><path d="M13 .8C6.200.8.8 6.200.8 13c0 8.600 9.400 12.400 11.200 21.400.2 1 1.800 1 2 0C15.800 25.400 25.200 21.600 25.200 13 25.200 6.200 19.800.8 13 .8z"/></svg><b>?</b></i><em>social page</em></span><span class="pin old" style="--x:647;--y:222"><i><svg viewBox="0 0 26 36"><path d="M13 .8C6.200.8.8 6.200.8 13c0 8.600 9.400 12.400 11.200 21.400.2 1 1.800 1 2 0C15.800 25.400 25.200 21.600 25.200 13 25.200 6.200 19.800.8 13 .8z"/></svg><b>?</b></i><em>Google profile</em></span>
+          <span class="pin you" style="--x:570;--y:248"><i><svg viewBox="0 0 26 36"><path d="M13 .8C6.200.8.8 6.200.8 13c0 8.600 9.400 12.400 11.200 21.400.2 1 1.800 1 2 0C15.800 25.400 25.200 21.600 25.200 13 25.200 6.200 19.800.8 13 .8z"/></svg><b></b></i><em>Example &amp;<br>Associates</em></span>
+        </div>
+        <div class="msearch" aria-hidden="true"><span>ca firm near me</span><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="m10.6 10.6 3.4 3.4"/></svg></div>
+        <div class="mcard">
+          <div class="c-b"><strong>3 addresses found online</strong><span>Google and AI cannot tell which one is right.</span></div>
+          <div class="c-a"><strong>Example &amp; Associates</strong><span>Chartered accountant, Fort</span><span><b>Open</b>, closes 7 pm</span>
+            <div class="acts" aria-hidden="true">
+              <span><svg viewBox="0 0 16 16"><path d="M8 1.8 14.2 8 8 14.2 1.8 8zM6 9.6V7.6h3.6M8.2 6l1.6 1.6-1.6 1.6"/></svg>Directions</span>
+              <span><svg viewBox="0 0 16 16"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM2 8h12M8 2c3.4 3.6 3.4 8.4 0 12M8 2C4.600 5.600 4.600 10.400 8 14"/></svg>Website</span>
+              <span><svg viewBox="0 0 16 16"><path d="M3.200 2.600h2.400l1.200 3-1.500 1.100a8 8 0 0 0 4 4l1.100-1.500 3 1.200v2.400c0 .5-.4.900-.9.900C7.200 13.700 2.300 8.800 2.300 3.500c0-.5.4-.9.900-.9z"/></svg>Call</span>
+            </div></div>
+        </div>
+        <div class="mzoom"><button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out" disabled>&minus;</button></div>
+        <a class="mattr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+      </div>
+    </div>
+    <div class="local-foot reveal">
+      <p class="caption on-light">An illustrative example. Lumicite completes the profile, makes the address match everywhere and measures the map. It does not promise a position.</p>
+      <a class="btn btn-ink" href="/services/local-presence/">See local presence <span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- ════════════════ §6 · WHERE TO START ════════════════ -->
-<section class="dark" id="audit">
+<section class="dark" id="audit" style="--gl:6% 6%">
+  <svg class="dk-grid" aria-hidden="true"><svg x="50%" overflow="visible"><rect x="-2000" width="4000" height="3600" stroke-width="0" fill="url(#dkgrid)"/><g class="sq"><rect x="-359" y="41" width="39" height="39" stroke-width="0"/><rect x="201" y="41" width="39" height="39" stroke-width="0"/><rect x="-639" y="201" width="39" height="39" stroke-width="0"/><rect x="-679" y="561" width="39" height="39" stroke-width="0"/><rect x="601" y="361" width="39" height="39" stroke-width="0"/><rect x="641" y="681" width="39" height="39" stroke-width="0"/><rect x="-639" y="961" width="39" height="39" stroke-width="0"/><rect x="81" y="1161" width="39" height="39" stroke-width="0"/><rect x="361" y="1201" width="39" height="39" stroke-width="0"/><rect x="-239" y="1161" width="39" height="39" stroke-width="0"/></g></svg></svg>
   <div class="wrap">
     <div class="kicker reveal" data-n="06"><span>where to start</span><span class="rule"></span></div>
     <div class="audit-grid">
@@ -997,6 +1568,14 @@
         </div>
       </div>
     </div>
+    <div class="panel rep reveal">
+      <h4><span>look inside a sample report</span><span class="rule"></span></h4>
+      <div class="rep-in">
+        <div class="rep-tabs" role="tablist" aria-label="Sample report pages"></div>
+        <div class="rep-page" id="rep-page" role="tabpanel"><noscript><div class="ttl">What to do first, in order</div><div class="rl txt"><b>1. Unblock crawlers</b><span>A one-line change. Nothing else works until this is done</span></div><div class="rl txt"><b>2. One description</b><span>The same facts, in the same words, on every profile</span></div><div class="rl txt"><b>3. Three key pages</b><span>Rewritten answer-first, starting where a competitor is named</span></div></noscript></div>
+      </div>
+      <p class="caption">Illustrative figures. The real report is 15 pages, about your firm.</p>
+    </div>
   </div>
 </section>
 
@@ -1010,31 +1589,41 @@
     </defs>
     <rect width="100%" height="100%" stroke-width="0" fill="url(#honestgrid)"/>
     <svg x="-1" y="-1" stroke-width="0" overflow="visible">
-      <rect width="39" height="39" x="201" y="81"/>
-      <rect width="39" height="39" x="401" y="41"/>
-      <rect width="39" height="39" x="561" y="81"/>
-      <rect width="39" height="39" x="721" y="121"/>
-      <rect width="39" height="39" x="801" y="41"/>
-      <rect width="39" height="39" x="961" y="81"/>
-      <rect width="39" height="39" x="321" y="201"/>
-      <rect width="39" height="39" x="481" y="161"/>
-      <rect width="39" height="39" x="641" y="241"/>
-      <rect width="39" height="39" x="881" y="201"/>
-      <rect width="39" height="39" x="761" y="241"/>
-      <rect width="39" height="39" x="1041" y="161"/>
+      <rect width="39" height="39" x="41" y="161"/>
+      <rect width="39" height="39" x="81" y="401"/>
+      <rect width="39" height="39" x="681" y="81"/>
+      <rect width="39" height="39" x="841" y="41"/>
+      <rect width="39" height="39" x="1001" y="81"/>
+      <rect width="39" height="39" x="1161" y="41"/>
+      <rect width="39" height="39" x="1321" y="81"/>
+      <rect width="39" height="39" x="1401" y="241"/>
+      <rect width="39" height="39" x="1521" y="121"/>
+      <rect width="39" height="39" x="1361" y="441"/>
+      <rect width="39" height="39" x="1481" y="201"/>
+      <rect width="39" height="39" x="1561" y="361"/>
     </svg>
   </svg>
   <div class="wrap">
     <div class="kicker reveal" data-n="07"><span>the honest part</span><span class="rule"></span></div>
-    <h2 class="reveal">What Lumicite will not promise.</h2>
-    <p class="lead reveal">AI platforms are probabilistic - their answers shift, and no one controls them outright.</p>
+    <div class="odds">
+      <div class="odds-x">
+        <h2 class="reveal">What Lumicite will not promise.</h2>
+        <p class="lead reveal">AI platforms are probabilistic - their answers shift, and no one controls them outright.</p>
+      </div>
+      <div class="odds-v reveal">
+        <div class="odds-h"><div><small>the same question, asked <span class="odds-n">10 times</span></small><strong>best ca firm for startup compliance</strong></div><button type="button" class="odds-b" hidden>Ask again</button></div>
+        <div class="odds-g" role="img" aria-label="Where your firm appears in a sample of answers to one question: first, second, third or not named."><div class="odds-t"><div class="odds-s"><i class="odds-slip p1"><b></b><b></b><b></b></i><i class="odds-slip p1"><b></b><b></b><b></b></i><i class="odds-slip p1"><b></b><b></b><b></b></i></div><div class="odds-l"><b>3</b>named first</div></div><div class="odds-t"><div class="odds-s"><i class="odds-slip p2"><b></b><b></b><b></b></i><i class="odds-slip p2"><b></b><b></b><b></b></i><i class="odds-slip p2"><b></b><b></b><b></b></i><i class="odds-slip p2"><b></b><b></b><b></b></i></div><div class="odds-l"><b>4</b>second</div></div><div class="odds-t"><div class="odds-s"><i class="odds-slip p3"><b></b><b></b><b></b></i></div><div class="odds-l"><b>1</b>third</div></div><div class="odds-t"><div class="odds-s"><i class="odds-slip p4"><b></b><b></b><b></b></i><i class="odds-slip p4"><b></b><b></b><b></b></i></div><div class="odds-l"><b>2</b>not named</div></div></div>
+        <p class="odds-r">Your firm was named in 8 of 10 answers. No one can promise where the next one lands.</p>
+        <p class="odds-k"><i class="odds-slip p1"><b></b><b></b><b></b></i>One AI answer. The green line is your firm. Illustrative.</p>
+      </div>
+    </div>
     <div class="honest">
       <div class="col reveal">
         <div class="h">will not promise</div>
         <ul class="hlist neg">
-          <li><span class="hi">✕</span><span>the top spot in AI answers</span></li>
-          <li><span class="hi">✕</span><span>a guaranteed ranking</span></li>
-          <li><span class="hi">✕</span><span>a set number of citations</span></li>
+          <li><span class="hi">✕</span><span><span class="stk">the top spot in AI answers</span></span></li>
+          <li><span class="hi">✕</span><span><span class="stk">a guaranteed ranking</span></span></li>
+          <li><span class="hi">✕</span><span><span class="stk">a set number of citations</span></span></li>
         </ul>
       </div>
       <div class="col promise reveal">
@@ -1046,14 +1635,15 @@
         </ul>
       </div>
     </div>
-    <div class="honest-close reveal">
+    <div class="honest-close">
       <p>Anyone who guarantees AI rankings is guessing. Lumicite would rather show you <span class="ev">the evidence</span>.</p>
     </div>
   </div>
 </section>
 
 <!-- ════════════════ §8 · WHO IT'S FOR ════════════════ -->
-<section class="dark" id="who">
+<section class="dark" id="who" style="--gl:92% 96%">
+  <svg class="dk-grid" aria-hidden="true"><svg x="50%" overflow="visible"><rect x="-2000" width="4000" height="3600" stroke-width="0" fill="url(#dkgrid)"/><g class="sq"><rect x="-159" y="41" width="39" height="39" stroke-width="0"/><rect x="281" y="41" width="39" height="39" stroke-width="0"/><rect x="601" y="121" width="39" height="39" stroke-width="0"/><rect x="641" y="401" width="39" height="39" stroke-width="0"/><rect x="-639" y="321" width="39" height="39" stroke-width="0"/><rect x="-679" y="601" width="39" height="39" stroke-width="0"/><rect x="241" y="601" width="39" height="39" stroke-width="0"/><rect x="401" y="641" width="39" height="39" stroke-width="0"/><rect x="521" y="601" width="39" height="39" stroke-width="0"/></g></svg></svg>
   <div class="wrap">
     <div class="kicker reveal" data-n="08"><span>who it's for</span><span class="rule"></span></div>
     <div class="sec-head">
@@ -1064,27 +1654,14 @@
     </div>
 
     <div class="who-grid">
-      <div class="who-card reveal"><div class="ic">/ 01</div><div class="t">CA firms</div><div class="d">Practices whose clients vet carefully before they commit.</div></div>
-      <div class="who-card reveal"><div class="ic">/ 02</div><div class="t">Law firms</div><div class="d">Practice areas where reputation decides the brief.</div></div>
-      <div class="who-card reveal"><div class="ic">/ 03</div><div class="t">Clinics</div><div class="d">Owner-led practices where patients compare before they book.</div></div>
-      <div class="who-card reveal"><div class="ic">/ 04</div><div class="t">Interior designers and consultants</div><div class="d">Specialists whose clients shortlist them before making contact.</div></div>
+      <div class="who-card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg></div><div class="t">CA firms</div><div class="d">Practices whose clients vet carefully before they commit.</div><div class="ex">› best ca firm for startup compliance</div></div>
+      <div class="who-card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-3 7h6zM19 7l-3 7h6z"/></svg></div><div class="t">Law firms</div><div class="d">Practice areas where reputation decides the brief.</div><div class="ex">› best lawyer for a property dispute</div></div>
+      <div class="who-card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></div><div class="t">Clinics</div><div class="d">Owner-led practices where patients compare before they book.</div><div class="ex">› best dental clinic for implants</div></div>
+      <div class="who-card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10z"/><path d="M9 20v-6h6v6"/></svg></div><div class="t">Interior designers and consultants</div><div class="d">Specialists whose clients shortlist them before making contact.</div><div class="ex">› best interior designer for a 3bhk home</div></div>
+      <div class="who-card reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M10 20v-5h4v5"/></svg></div><div class="t">Small businesses</div><div class="d">Local shops and services people look up before they call.</div><div class="ex">› best yoga classes for beginners near me</div></div>
     </div>
 
     <p class="lead reveal" style="margin-top:40px">It isn't for everyone. If what you need is broad, low-cost marketing or a quick traffic spike, Lumicite is the wrong fit - and we'll tell you so.</p>
-  </div>
-</section>
-
-<!-- ════════════════ §9 · WHY LUMICITE ════════════════ -->
-<section id="why">
-  <div class="wrap">
-    <div class="kicker reveal" data-n="09"><span>why lumicite</span><span class="rule"></span></div>
-    <div class="sec-head">
-      <h2 class="reveal">A specialist, built from the technical side.</h2>
-      <div class="s-body">
-        <p class="lead reveal">Most AI-visibility work comes from marketing teams who added "AI" to an existing brochure. Lumicite was built from the other direction - by a technology and AI background, with a working understanding of how these systems actually decide what to cite and recommend. That depth shows up in two places you can feel: the precision of the work, and the honesty of the reporting.</p>
-        <p class="lead reveal">The method is the same for every client, the data behind every claim is third-party and named, and the measurement is yours to inspect.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1099,63 +1676,73 @@
       </div>
     </div>
 
-    <div class="faq-list reveal">
-      <details class="faq-item" open>
-        <summary class="faq-q">What is AI search visibility?<span class="faq-ic" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>AI search visibility is whether your firm gets named when someone asks an AI assistant like ChatGPT or Perplexity to recommend a service in your field. When a potential client asks an AI for the best firm in your category and city, the AI returns specific names. AI search visibility is whether yours is one of them.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">How is AEO and GEO different from SEO?<span class="faq-ic" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>SEO gets your website ranked on Google. AEO and GEO get your firm named and cited inside AI answers, which works through a different mechanism. The two share a technical foundation, but they have measurably diverged. According to Ahrefs, the overlap between Google's top 10 results and AI citations fell from 76% to 38% in under a year, which means ranking on Google no longer guarantees being cited by AI.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">What is Lumicite?<span class="faq-ic" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Lumicite is a specialist AI search visibility firm. Lumicite helps professional services firms become visible, recommended, and cited when potential clients search for their services on AI platforms. The work is answer engine and generative engine optimisation, delivered as a done-for-you service rather than a dashboard you run yourself.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">Which AI platforms does Lumicite optimise for?<span class="faq-ic" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Lumicite optimises for and monitors the major AI platforms, including ChatGPT, Claude, Google Gemini, Perplexity, Microsoft Copilot, and Google's AI Mode and AI Overviews. Coverage spans the assistants and answer engines that clients actually use to research and shortlist firms.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">Why should my firm care about appearing in AI answers?<span class="faq-ic" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Because clients increasingly check AI before they contact you, even after a referral. Research on professional services shows most people validate a recommendation online before making contact, and that validation is shifting onto AI platforms. Firms that appear get shortlisted, and firms that are invisible lose those clients silently.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">Who does Lumicite work with?<span class="faq-ic" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Lumicite is built for owner-led professional firms, including CA firms, law firms, clinics, interior designers, and boutique consultancies. If your field isn't listed but your clients research and compare before they choose, Lumicite may still be a fit. Ask, and you'll get a straight answer.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">How does Lumicite improve a firm's AI visibility?<span class="faq-ic" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Lumicite follows a structured process across three stages: an audit that measures where the firm stands, a 90-day sprint that builds visibility, and a retainer that maintains and extends it. The build works across four layers: technical foundation, content architecture, authority signals, and ongoing monitoring.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">How does Lumicite measure results?<span class="faq-ic" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Lumicite reports an AI Visibility Score across the major platforms on a defined query bank, tracked from a baseline through every month. Alongside it, Lumicite tracks presence rate, share of voice against competitors, citation count, branded search growth, and referral traffic from AI platforms.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">How long does it take to see results?<span class="faq-ic" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>It varies by firm, platform and starting point. Technical and content fixes usually show first. Being recommended by name takes longer, because it depends on reviews, listings and other independent sources. Lumicite reports progress every month, including the slow ones.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">How do I get started with Lumicite?<span class="faq-ic" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>If you have a working website, start with the AI visibility audit. If the website or Google profile is missing or incomplete, start with AI-ready local presence. If you're not sure, write to <a href="mailto:contact@lumicite.in">contact@lumicite.in</a> and Lumicite will tell you which fits.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">Does Lumicite build websites?<span class="faq-ic" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Yes, as part of AI-ready local presence. It is for firms with no website, or one that search engines and AI systems struggle to read. Every build starts with a baseline check, so the change can be measured.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">Does Lumicite manage Google Business Profiles?<span class="faq-ic" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Yes. Lumicite completes and maintains the profile, aligns your name, address and phone number across listings, and sets up a simple process for requesting genuine reviews. You remain the owner of the profile.</p></div>
-      </details>
+    <div class="fqb reveal">
+      <div class="fqb-tabs" role="group" aria-label="Choose a topic" hidden><button type="button" aria-pressed="true">ai search</button><button type="button" aria-pressed="false">the service</button><button type="button" aria-pressed="false">getting started</button></div>
+      <div class="fqb-g">
+        <h3>ai search</h3>
+        <details class="fqb-i" name="faq" open>
+          <summary>What is AI search visibility?<span class="fqb-x" aria-hidden="true"></span></summary>
+          <div class="fqb-a"><div class="fqb-p"><p>AI search visibility is whether your firm gets named when someone asks an AI assistant like ChatGPT or Perplexity to recommend a service in your field. When a potential client asks an AI for the best firm in your category and city, the AI returns specific names. AI search visibility is whether yours is one of them.</p></div><div class="fqv"><ul class="fqv-names"><li>a larger firm</li><li class="me">your firm<span>named</span></li><li>a firm nearby</li></ul></div></div>
+        </details>
+        <details class="fqb-i" name="faq">
+          <summary>How is AEO and GEO different from SEO?<span class="fqb-x" aria-hidden="true"></span></summary>
+          <div class="fqb-a"><div class="fqb-p"><p>SEO gets your website ranked on Google. AEO and GEO get your firm named and cited inside AI answers, which works through a different mechanism. The two share a technical foundation, but they have measurably diverged. According to Ahrefs, the overlap between Google's top 10 results and AI citations fell from 76% to 38% in under a year, which means ranking on Google no longer guarantees being cited by AI.</p></div><div class="fqv"><div class="fqv-bars"><div><b>76%</b><i style="--n:76"></i></div><div><b>38%</b><i class="g" style="--n:38"></i></div><p>Google top 10 and AI citations, the overlap. Ahrefs, 2026</p></div></div></div>
+        </details>
+        <details class="fqb-i" name="faq">
+          <summary>Why should my firm care about appearing in AI answers?<span class="fqb-x" aria-hidden="true"></span></summary>
+          <div class="fqb-a"><div class="fqb-p"><p>Because clients increasingly check AI before they contact you, even after a referral. Research on professional services shows most people validate a recommendation online before making contact, and that validation is shifting onto AI platforms. Firms that appear get shortlisted, and firms that are invisible lose those clients silently.</p></div><div class="fqv"><ol class="fqv-flow"><li>a referral</li><li>a check with AI</li><li>the shortlist</li></ol></div></div>
+        </details>
+        <details class="fqb-i" name="faq">
+          <summary>Which AI platforms does Lumicite optimise for?<span class="fqb-x" aria-hidden="true"></span></summary>
+          <div class="fqb-a"><div class="fqb-p"><p>Lumicite optimises for and monitors the major AI platforms, including ChatGPT, Claude, Google Gemini, Perplexity, Microsoft Copilot, and Google's AI Mode and AI Overviews. Coverage spans the assistants and answer engines that clients actually use to research and shortlist firms.</p></div><div class="fqv"><ul class="fqv-pf"><li><svg viewBox="0 0 24 24" role="img" aria-label="ChatGPT"><path fill="#FFFFFF" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><span>ChatGPT</span></li><li><svg viewBox="0 0 24 24" role="img" aria-label="Perplexity"><path fill="#20B8CD" d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg><span>Perplexity</span></li><li><svg viewBox="0 0 24 24" role="img" aria-label="Gemini"><path fill="url(#gem)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg><span>Gemini</span></li><li><svg viewBox="0 0 24 24" role="img" aria-label="Copilot"><path fill="none" stroke="url(#cop)" stroke-width="2.6" stroke-linecap="round" d="M9 5.6a6.6 6.6 0 1 0 6.4 6.4 3.8 3.8 0 1 1-3.9-3.9"/></svg><span>Copilot</span></li><li><svg viewBox="0 0 24 24" role="img" aria-label="Claude"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude</span></li></ul></div></div>
+        </details>
+      </div>
+      <div class="fqb-g">
+        <h3>the service</h3>
+        <details class="fqb-i" name="faq">
+          <summary>What is Lumicite?<span class="fqb-x" aria-hidden="true"></span></summary>
+          <div class="fqb-a"><div class="fqb-p"><p>Lumicite is a specialist AI search visibility firm. Lumicite helps professional services firms become visible, recommended, and cited when potential clients search for their services on AI platforms. The work is answer engine and generative engine optimisation, delivered as a done-for-you service rather than a dashboard you run yourself.</p></div><div class="fqv"><ul class="fqv-tags"><li>visible</li><li>recommended</li><li>cited</li></ul></div></div>
+        </details>
+        <details class="fqb-i" name="faq">
+          <summary>Who does Lumicite work with?<span class="fqb-x" aria-hidden="true"></span></summary>
+          <div class="fqb-a"><div class="fqb-p"><p>Lumicite is built for owner-led professional firms, including CA firms, law firms, clinics, interior designers, and boutique consultancies. If your field isn't listed but your clients research and compare before they choose, Lumicite may still be a fit. Ask, and you'll get a straight answer.</p></div><div class="fqv"><ul class="fqv-tags"><li>CA firms</li><li>law firms</li><li>clinics</li><li>interior designers</li><li>boutique consultancies</li></ul></div></div>
+        </details>
+        <details class="fqb-i" name="faq">
+          <summary>How does Lumicite improve a firm's AI visibility?<span class="fqb-x" aria-hidden="true"></span></summary>
+          <div class="fqb-a"><div class="fqb-p"><p>Lumicite follows a structured process across three stages: an audit that measures where the firm stands, a 90-day sprint that builds visibility, and a retainer that maintains and extends it. The build works across four layers: technical foundation, content architecture, authority signals, and ongoing monitoring.</p></div><div class="fqv"><ol class="fqv-flow"><li>audit</li><li>90-day sprint</li><li>retainer</li></ol></div></div>
+        </details>
+        <details class="fqb-i" name="faq">
+          <summary>Does Lumicite build websites?<span class="fqb-x" aria-hidden="true"></span></summary>
+          <div class="fqb-a"><div class="fqb-p"><p>Yes, as part of AI-ready local presence. It is for firms with no website, or one that search engines and AI systems struggle to read. Every build starts with a baseline check, so the change can be measured.</p></div><div class="fqv"><ol class="fqv-flow"><li>baseline check</li><li>website build</li><li>change measured</li></ol></div></div>
+        </details>
+        <details class="fqb-i" name="faq">
+          <summary>Does Lumicite manage Google Business Profiles?<span class="fqb-x" aria-hidden="true"></span></summary>
+          <div class="fqb-a"><div class="fqb-p"><p>Yes. Lumicite completes and maintains the profile, aligns your name, address and phone number across listings, and sets up a simple process for requesting genuine reviews. You remain the owner of the profile.</p></div><div class="fqv"><ul class="fqv-ticks"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>profile complete</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>details match everywhere</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>genuine reviews</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>you stay the owner</li></ul></div></div>
+        </details>
+      </div>
+      <div class="fqb-g">
+        <h3>getting started</h3>
+        <details class="fqb-i" name="faq">
+          <summary>How do I get started with Lumicite?<span class="fqb-x" aria-hidden="true"></span></summary>
+          <div class="fqb-a"><div class="fqb-p"><p>If you have a working website, start with the AI visibility audit. If the website or Google profile is missing or incomplete, start with AI-ready local presence. If you're not sure, write to <a href="mailto:contact@lumicite.in">contact@lumicite.in</a> and Lumicite will tell you which fits.</p></div><div class="fqv"><ul class="fqv-go"><li><span>Working website</span><a href="#contact">AI visibility audit</a></li><li><span>Website or profile missing</span><a href="/services/local-presence/">AI-ready local presence</a></li></ul></div></div>
+        </details>
+        <details class="fqb-i" name="faq">
+          <summary>How long does it take to see results?<span class="fqb-x" aria-hidden="true"></span></summary>
+          <div class="fqb-a"><div class="fqb-p"><p>It varies by firm, platform and starting point. Technical and content fixes usually show first. Being recommended by name takes longer, because it depends on reviews, listings and other independent sources. Lumicite reports progress every month, including the slow ones.</p></div><div class="fqv"><ol class="fqv-flow"><li>technical and content fixes</li><li>recommended by name</li></ol></div></div>
+        </details>
+        <details class="fqb-i" name="faq">
+          <summary>How does Lumicite measure results?<span class="fqb-x" aria-hidden="true"></span></summary>
+          <div class="fqb-a"><div class="fqb-p"><p>Lumicite reports an AI Visibility Score across the major platforms on a defined query bank, tracked from a baseline through every month. Alongside it, Lumicite tracks presence rate, share of voice against competitors, citation count, branded search growth, and referral traffic from AI platforms.</p></div><div class="fqv"><ul class="fqv-tags"><li>AI Visibility Score</li><li>presence rate</li><li>share of voice</li><li>citation count</li><li>branded search</li><li>AI referral traffic</li></ul></div></div>
+        </details>
+      </div>
+      <p class="fqb-more">Have a question that isn't here? <a href="#contact">Ask Lumicite directly →</a></p>
     </div>
-
-    <p class="faq-more reveal">Have a question that isn't here? <a href="#contact">Ask Lumicite directly →</a></p>
   </div>
 </section>
 
 <!-- ════════════════ §11 · START ════════════════ -->
-<section class="dark" id="contact">
+<section class="dark" id="contact" style="--gl:10% 92%">
+  <svg class="dk-grid" aria-hidden="true"><svg x="50%" overflow="visible"><rect x="-2000" width="4000" height="3600" stroke-width="0" fill="url(#dkgrid)"/><g class="sq"><rect x="-479" y="561" width="39" height="39" stroke-width="0"/><rect x="-279" y="641" width="39" height="39" stroke-width="0"/><rect x="-119" y="521" width="39" height="39" stroke-width="0"/><rect x="-399" y="761" width="39" height="39" stroke-width="0"/><rect x="601" y="201" width="39" height="39" stroke-width="0"/><rect x="641" y="521" width="39" height="39" stroke-width="0"/><rect x="-639" y="241" width="39" height="39" stroke-width="0"/><rect x="-679" y="441" width="39" height="39" stroke-width="0"/><rect x="201" y="41" width="39" height="39" stroke-width="0"/></g></svg></svg>
   <div class="wrap">
     <div class="kicker reveal" data-n="11"><span>start</span><span class="rule"></span></div>
     <div class="start-grid">
@@ -1219,6 +1806,10 @@
         </a>
         <div class="foot-tag">how AI sees your firm.</div>
       </div>
+      <div class="foot-cols">
+        <div><span>services</span><a href="#audit">AI visibility audit</a><a href="/services/local-presence/">AI-ready local presence</a><a href="#how">How Lumicite measures</a></div>
+        <div><span>reading</span><a href="/blog/geo-guide-professional-services/">The guide to GEO</a><a href="/blog/entity-brief/">The entity brief</a><a href="/blog/">All posts</a></div>
+      </div>
       <div class="foot-contact">
         <a href="mailto:contact@lumicite.in">contact@lumicite.in</a><br>
         <a href="https://www.lumicite.in">www.lumicite.in</a>
@@ -1231,7 +1822,7 @@
     <div class="foot-rule"></div>
     <div class="foot-fine">
       Lumicite measures AI visibility; it does not guarantee AI rankings.<br>
-      Figures are drawn from named third-party research (Ahrefs, Gartner, Attorney at Work, and others), current as of 2026.
+      Figures are drawn from named third-party research (Ahrefs, Clio, Gartner, Pew Research Center, and others), current as of 2026.
     </div>
     <div class="foot-legal">
       <button type="button" data-modal="modal-privacy">Privacy policy</button>
@@ -1688,6 +2279,359 @@
     }
   ]
 }
+</script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const once = (el, fn, threshold = 0.35) => {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold });
+    io.observe(el);
+  };
+  const count = (el, from, to, ms = 900) => {
+    const id = (el._n = (el._n || 0) + 1);
+    if (still) { el.textContent = to; return; }
+    const t0 = performance.now();
+    const f = (t) => {
+      if (el._n !== id) return;
+      const p = Math.min(1, Math.max(0, (t - t0) / ms));
+      el.textContent = Math.round(from + (to - from) * (1 - (1 - p) ** 3));
+      if (p < 1) requestAnimationFrame(f);
+    };
+    requestAnimationFrame(f);
+  };
+
+  /* Placeholder sectors for the hero card. Edit here when the new ones are decided. */
+  const SECTORS = [
+    { tab: 'ca firms', q: 'best chartered accountant for startup compliance', you: 'your firm', a: 'a national competitor', b: 'a generic directory', from: 26, to: 44 },
+    { tab: 'law firms', q: 'best lawyer for a property dispute', you: 'your firm', a: 'a larger law firm', b: 'a legal directory', from: 19, to: 37 },
+    { tab: 'clinics', q: 'best dental clinic for implants', you: 'your clinic', a: 'a hospital chain', b: 'a booking site', from: 31, to: 52 },
+    { tab: 'designers', q: 'best interior designer for a 3bhk home', you: 'your studio', a: 'a design platform', b: 'a home portal', from: 22, to: 41 },
+    { tab: 'small businesses', q: 'best rooftop solar installer for my home', you: 'your business', a: 'a national solar brand', b: 'a listing site', from: 17, to: 35 }
+  ];
+
+  /* ── hero card ── */
+  const vis = $('.hero-visual'), card = $('.dash-card'), rows = $$('.arow', card), plats = $$('.hc-plats span');
+  const qEl = $('#hc-q'), scoreEl = $('#hc-score'), deltaEl = $('#hc-delta'), meter = $('.dc-meter'), toast = $('.hc-toast');
+  let run = 0, hover = false;
+  vis.addEventListener('pointerenter', () => (hover = true));
+  vis.addEventListener('pointerleave', () => { hover = false; card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+  if (!still && matchMedia('(hover:hover)').matches) vis.addEventListener('pointermove', (e) => {
+    const r = vis.getBoundingClientRect();
+    card.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 7 + 'deg');
+    card.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 6 + 'deg');
+  });
+  const fill = (s) => {
+    $('.name', rows[0]).textContent = s.you; $('.name', rows[1]).textContent = s.a; $('.name', rows[2]).textContent = s.b;
+    deltaEl.textContent = '▲ +' + (s.to - s.from);
+    $('small', toast).textContent = `${s.from} to ${s.to} since baseline`;
+  };
+  const press = (i) => $$('.hc-tabs button').forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  async function scan(i, id) {
+    const s = SECTORS[i]; press(i);
+    if (still) { qEl.textContent = s.q; fill(s); scoreEl.textContent = s.to; meter.style.setProperty('--w', (s.to / 75) * 100 + '%'); return true; }
+    const live = () => id === run;
+    toast.classList.add('off'); card.classList.add('scan', 'typing'); plats.forEach((p) => p.classList.remove('on'));
+    scoreEl._n = (scoreEl._n || 0) + 1; scoreEl.textContent = s.from; meter.style.setProperty('--w', (s.from / 75) * 100 + '%');
+    qEl.textContent = ''; await sleep(350); if (!live()) return false;
+    for (let c = 1; c <= s.q.length; c++) { qEl.textContent = s.q.slice(0, c); await sleep(24); if (!live()) return false; }
+    card.classList.remove('typing');
+    for (const p of plats) { p.classList.add('on'); await sleep(150); if (!live()) return false; }
+    fill(s); rows.forEach((r, k) => (r.style.transitionDelay = k * 0.14 + 's')); card.classList.remove('scan');
+    await sleep(650); if (!live()) return false;
+    count(scoreEl, s.from, s.to); meter.style.setProperty('--w', (s.to / 75) * 100 + '%');
+    await sleep(800); if (!live()) return false;
+    toast.classList.remove('off');
+    return true;
+  }
+  /* one tour of the sectors, waiting while the pointer is on the card */
+  async function tour() {
+    const id = ++run;
+    for (const i of [...SECTORS.keys(), 0]) {
+      if (!(await scan(i, id))) return;
+      if (still) return;
+      let t = 0;
+      while (t < 3800) { await sleep(200); if (id !== run) return; if (!hover && !document.hidden) t += 200; }
+    }
+  }
+  $('.hc-tabs').innerHTML = SECTORS.map((s) => `<button type="button" aria-pressed="false">${s.tab}</button>`).join('');
+  $$('.hc-tabs button').forEach((b, i) => b.addEventListener('click', () => scan(i, ++run)));
+  press(0);
+  if (still) scan(0, ++run); else once(vis, tour, 0.3);
+
+  /* ── pointer light on cards ── */
+  $$('.stat-card,.bcard,.panel,.who-card,.scorecard').forEach((c) => {
+    c.classList.add('spot');
+    c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); });
+  });
+
+  /* ── stat figures ── */
+  $$('[data-count]').forEach((el) => { const to = +el.dataset.count, from = +(el.dataset.from || 0); if (!still) { el.textContent = from; once(el, () => count(el, from, to, 1300), 0.6); } });
+  $$('.mini-dots').forEach((d) => { d.innerHTML = Array.from({ length: 50 }, (_, i) => `<i class="${i < 23 ? 'on' : ''}" style="transition-delay:${i * 0.03}s"></i>`).join(''); });
+
+  /* ── scorecard ── */
+  const sc = $('.scorecard');
+  if (!still) {
+    sc.classList.add('pre');
+    $$('.qrow', sc).forEach((r, i) => (r.style.transitionDelay = i * 0.18 + 's'));
+    once(sc, () => { sc.classList.remove('pre'); count($('#sc-num'), 26, 44, 1300); }, 0.5);
+  }
+
+  /* ── method: one sample data set, every figure is summed from it ── */
+  const FIRST = [[2,2,1,2,1],[2,2,1,2,1],[0,0,0,0,0],[2,2,1,1,2],[0,1,0,1,0]];
+  const LAST  = [[3,3,2,3,3],[3,3,2,3,2],[0,1,0,0,0],[3,3,2,2,3],[0,1,0,1,1]];
+  const ups = [];
+  for (let c = 0; c < 5; c++) for (let r = 0; r < 5; r++) for (let k = FIRST[r][c]; k < LAST[r][c]; k++) ups.push([r, c]);
+  const at = (m) => { const g = FIRST.map((r) => [...r]); ups.slice(0, [0, 5, 6, 12, 18][m]).forEach(([r, c]) => g[r][c]++); return g; };
+  const sum = (a) => a.flat().reduce((x, y) => x + y, 0);
+  const SCORES = [0, 1, 2, 3, 4].map((m) => sum(at(m)));
+  const WORD = ['absent', 'source only', 'named', 'named first'];
+  const items = $$('.qbank button.item'), tiles = $$('.pf[data-p]'), totalTile = $('.pf.total'), rub = $('.rubric');
+  let month = 4, pick = -1, auto = true;
+  const paint = () => {
+    const g = at(month);
+    tiles.forEach((t, c) => {
+      const pts = pick < 0 ? sum(g.map((r) => r[c])) : g[pick][c], max = pick < 0 ? 15 : 3;
+      const pv = $('.pv', t);
+      pv.textContent = pick < 0 ? `${pts} / 15` : WORD[pts]; pv.classList.toggle('dim', pts === 0);
+      t.style.setProperty('--w', (pts / max) * 100 + '%');
+    });
+    const tot = pick < 0 ? sum(g) : sum(g[pick]), max = pick < 0 ? 75 : 15;
+    $('.pv', totalTile).textContent = `${tot} / ${max}`; totalTile.style.setProperty('--w', (tot / max) * 100 + '%');
+    $('.which').textContent = pick < 0 ? 'all five queries' : $('span:last-child', items[pick]).textContent;
+    items.forEach((b, i) => b.setAttribute('aria-pressed', i === pick));
+    rub.classList.toggle('pick', pick >= 0);
+    $$('.r', rub).forEach((r, i) => r.classList.toggle('hit', pick >= 0 && g[pick].includes(3 - i)));
+    $$('.mths button').forEach((b, i) => b.setAttribute('aria-pressed', i === month));
+    $$('.chart .pt').forEach((p, i) => p.classList.toggle('on', i === month));
+  };
+  const y = (s) => 100 - ((s - 18) / 34) * 100;
+  $('#chart-line').setAttribute('d', 'M' + SCORES.map((s, i) => `${10 + i * 20} ${y(s)}`).join(' L'));
+  $('#chart-area').setAttribute('d', 'M' + SCORES.map((s, i) => `${10 + i * 20} ${y(s)}`).join(' L') + ' L90 100 L10 100Z');
+  $('.chart').insertAdjacentHTML('beforeend', SCORES.map((s, i) => `<i class="pt" style="left:${10 + i * 20}%;top:${y(s)}%"><span>${s}</span></i>`).join(''));
+  $('.mths').innerHTML = ['start', 'm1', 'm2', 'm3', 'm4'].map((m, i) => `<button type="button" aria-label="${i ? 'Month ' + i : 'Baseline'}, score ${SCORES[i]}">${m}</button>`).join('');
+  $$('.mths button').forEach((b, i) => b.addEventListener('click', () => { auto = false; month = i; paint(); }));
+  items.forEach((b, i) => b.addEventListener('click', () => { pick = !auto && pick === i ? -1 : i; auto = false; paint(); }));
+  paint();
+  if (!still) once($('.dash.panel'), async () => {
+    for (let i = 0; i < 5; i++) { if (!auto) return; pick = i; paint(); await sleep(1700); }
+    if (auto) { pick = -1; paint(); }
+  }, 0.4);
+
+  /* ── the shift: three sentences, three phones, one story per sector ── */
+  {
+  const STORY = [
+    { k: 'ca firm', you: 'your firm', who: 'client', a: 'K', t: '7:42', ask: 'We are starting a company. Do you know a good CA?', yes: ['Yes. Talk to ', '. They do our accounts.'],
+      ai: 'Good CA firm in Mumbai for a new company?', lead: 'Three firms to consider:', n: ['A larger firm', 'A firm two streets away', 'An online service'], none: 'No new messages' },
+    { k: 'clinic', you: 'your clinic', who: 'patient', a: 'S', t: '9:15', ask: 'My knee still hurts. Do you know a good physio?', yes: ['Yes. Try ', '. They helped my father.'],
+      ai: 'Good physiotherapy clinic in Pune for knee pain?', lead: 'Three clinics to consider:', n: ['A hospital chain', 'A clinic across town', 'A booking site'], none: 'No new bookings' },
+    { k: 'law firm', you: 'your firm', who: 'client', a: 'A', t: '6:30', ask: 'We have a property dispute. Do you know a good lawyer?', yes: ['Yes. Speak to ', '. They handled ours.'],
+      ai: 'Good property lawyer in Delhi for a family dispute?', lead: 'Three firms to consider:', n: ['A larger firm', 'A firm across town', 'A legal directory'], none: 'No new enquiries' },
+    { k: 'interior designer', you: 'your studio', who: 'client', a: 'M', t: '8:05', ask: 'We just bought a flat. Who did your interiors?', yes: ['It was ', '. We loved the result.'],
+      ai: 'Good interior designer in Bengaluru for a 3BHK flat?', lead: 'Three studios to consider:', n: ['A national brand', 'A studio nearby', 'An online service'], none: 'No new messages' },
+    { k: 'local business', you: 'your business', who: 'customer', a: 'R', t: '11:20', ask: 'We want solar on our roof. Do you know someone good?', yes: ['Yes. Call ', '. They installed ours.'],
+      ai: 'Good solar installer in Thane for a 3 kW home system?', lead: 'Three installers to consider:', n: ['A national solar brand', 'An installer across town', 'A listing site'], none: 'No new jobs' },
+  ];
+  const jv = $('.jny-v'), jb = $$('.jny-s button'), jp = $$('.fone'), jk = $('.jny-k');
+  const PAUSE = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1h2.5v8H1.5zM6 1h2.5v8H6z"/></svg>';
+  const PLAY = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 .8v8.4L9 5z"/></svg>';
+  jk.innerHTML = STORY.map((s, i) => `<button type="button" class="sec" aria-pressed="${!i}">${s.k}</button>`).join('') + (still ? '' : '<button type="button" class="hold"></button>');
+  jk.hidden = false;
+  const js = $$('.sec', jk), hold = $('.hold', jk);
+  let sector = 0, run = 0, active = false, playing = false, near = false;
+  const seen = (n) => jp.forEach((p, i) => p.classList.toggle('seen', i <= n));
+  const step = (n) => {
+    jv.dataset.step = n;
+    jb.forEach((b, i) => { b.setAttribute('aria-pressed', i === n); b.parentElement.classList.toggle('past', i < n); });
+  };
+  const fill = (i) => {
+    const s = STORY[i], [f, a, y] = jp, m = $$('.msg', f);
+    sector = i;
+    js.forEach((b, x) => b.setAttribute('aria-pressed', x === i));
+    $('.av', f).textContent = s.a;
+    m[0].textContent = s.ask;
+    m[1].innerHTML = `${s.yes[0]}<b class="you">${s.you}</b>${s.yes[1]}`;
+    $('.msg', a).textContent = s.ai;
+    $('.ans', a).textContent = s.lead;
+    $$('.nm', a).forEach((e, x) => { if (x < 3) e.lastChild.textContent = s.n[x]; else e.textContent = `${s.you} is not named`; });
+    $('.tm', y).textContent = s.t;
+    $$('.nt b', y)[1].textContent = s.none;
+    $('.sh', y).textContent = `Nothing tells you a ${s.who} was looking.`;
+    jv.setAttribute('aria-label', `Three phones. A friend recommends ${s.you}. An AI assistant names three others. Your phone shows no missed calls.`);
+  };
+  const setPlaying = (on) => {
+    playing = on;
+    if (!hold) return;
+    hold.innerHTML = on ? PAUSE : PLAY;
+    hold.setAttribute('aria-label', on ? 'Pause the examples' : 'Play the examples');
+  };
+  // time only passes while the phones are on screen and nobody has pressed pause
+  const wait = async (ms, id) => {
+    for (let t = 0; t < ms;) {
+      await sleep(100);
+      if (id !== run) return false;
+      if (near && playing && !document.hidden) t += 100;
+    }
+    return true;
+  };
+  const tell = async (from, count) => {
+    const id = ++run;
+    active = true; setPlaying(true);
+    for (let c = 0; c < count; c++) {
+      seen(-1); fill((from + c) % STORY.length);
+      void jv.offsetWidth;
+      step(0); seen(0);
+      if (!await wait(3000, id)) return;
+      step(1); seen(1);
+      if (!await wait(4400, id)) return;
+      step(2); seen(2);
+      if (!await wait(3400, id)) return;
+    }
+    active = false; setPlaying(false);
+  };
+  const rest = (i) => { run++; active = false; setPlaying(false); seen(2); step(i); };
+  jb.forEach((b, i) => b.addEventListener('click', () => rest(i)));
+  jp.forEach((p, i) => p.addEventListener('click', () => rest(i)));
+  js.forEach((b, i) => b.addEventListener('click', () => { if (still) fill(i); else tell(i, 1); }));
+  if (still) { seen(2); step(1); } else {
+    jv.classList.add('play'); step(0); setPlaying(true);
+    hold.addEventListener('click', () => {
+      if (active) setPlaying(!playing);
+      else if (run === 0 && playing) setPlaying(false);
+      else if (run === 0) tell(0, STORY.length);
+      else tell((sector + 1) % STORY.length, STORY.length);
+    });
+    new IntersectionObserver((es) => {
+      near = es[es.length - 1].isIntersecting;
+      if (near && run === 0 && playing) tell(0, STORY.length);
+    }, { threshold: 0.45 }).observe(jv);
+  }
+  }
+
+  /* ── local presence ── */
+  const gmap = $('.gbp-map'), gr = $$('.gbp-row');
+  const setLocal = (after) => {
+    $$('.tog button').forEach((b, i) => b.setAttribute('aria-pressed', (i === 1) === after));
+    gr.forEach((r, i) => { const t = still ? 0 : i * 130; clearTimeout(r._t); r._t = setTimeout(() => r.classList.toggle('done', after), t); });
+    gmap.classList.toggle('fixed', after);
+  };
+  // the map can be zoomed with its buttons and dragged with a mouse
+  const view = { z: 1, x: parseFloat(getComputedStyle(gmap).getPropertyValue('--fx')), y: parseFloat(getComputedStyle(gmap).getPropertyValue('--fy')) };
+  const place = () => {
+    const w = gmap.clientWidth / 2 / view.z, h = gmap.clientHeight / 2 / view.z;
+    view.x = Math.min(920 - w, Math.max(w, view.x)); view.y = Math.min(620 - h, Math.max(h, view.y));
+    gmap.style.setProperty('--z', view.z); gmap.style.setProperty('--fx', view.x); gmap.style.setProperty('--fy', view.y);
+  };
+  const home = { ...view };
+  const zb = $$('.mzoom button');
+  zb.forEach((b, i) => b.addEventListener('click', () => {
+    view.z = Math.min(2.2, Math.max(1, i ? view.z - 0.4 : view.z + 0.4)); place();
+    zb[0].disabled = view.z > 2.1; zb[1].disabled = view.z < 1.1;
+  }));
+  let grab = null;
+  gmap.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button || e.target.closest('.mzoom,.mcard,a')) return;
+    grab = { px: e.clientX, py: e.clientY, x: view.x, y: view.y }; gmap.setPointerCapture(e.pointerId); gmap.classList.add('drag');
+  });
+  gmap.addEventListener('pointermove', (e) => {
+    if (!grab) return;
+    view.x = grab.x - (e.clientX - grab.px) / view.z; view.y = grab.y - (e.clientY - grab.py) / view.z; place();
+  });
+  ['pointerup', 'pointercancel'].forEach((n) => gmap.addEventListener(n, () => { grab = null; gmap.classList.remove('drag'); }));
+  addEventListener('resize', place);
+  let chose = false;
+  $$('.tog button').forEach((b, i) => b.addEventListener('click', () => { chose = true; Object.assign(view, home); place(); zb[0].disabled = false; zb[1].disabled = true; setLocal(i === 1); }));
+  setLocal(still);
+  if (!still) once($('.gbp'), () => setTimeout(() => { if (!chose) setLocal(true); }, 1300), 0.5);
+
+  /* ── the honest part: ask the same question again ── */
+  {
+    const MORE = [3, 2, 1, 4, 3, 4], box = $('.odds-v'), grid = $('.odds-g', box), stacks = $$('.odds-s', box), btn = $('.odds-b', box), res = $('.odds-r', box);
+    const mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
+    const first = [2, 1, 4, 2, 3, 1, 2, 4, 1, 2];
+    let all = [...first, ...mix(MORE)];
+    let n = first.length, turn = 0;
+    const tally = () => {
+      const named = all.slice(0, n).filter((p) => p < 4).length;
+      $('.odds-n', box).textContent = n === 1 ? '1 time' : n + ' times';
+      $$('.odds-l b', box).forEach((e, i) => { e.textContent = all.slice(0, n).filter((p) => p === i + 1).length; });
+      if (n) res.textContent = `Your firm was named in ${named} of ${n} answer${n === 1 ? '' : 's'}. No one can promise where the next one lands.`;
+      btn.textContent = n === all.length ? 'Start again' : 'Ask again';
+    };
+    const drop = () => {
+      const p = all[n++], s = document.createElement('i');
+      s.className = 'odds-slip p' + p; s.innerHTML = '<b></b><b></b><b></b>';
+      stacks[p - 1].append(s); tally();
+      if (still || !s.animate) return;
+      // every slip starts from the same place, under the question
+      const g = grid.getBoundingClientRect(), r = s.getBoundingClientRect();
+      const x = g.left + g.width / 2 - (r.left + r.width / 2), y = g.top - r.top;
+      s.animate([{ transform: `translate(${x}px,${y}px) scale(1.25)`, opacity: 0 }, { transform: `translate(${x}px,${y + 6}px) scale(1.25)`, opacity: 1, offset: 0.35 }, { transform: 'none', opacity: 1 }], { duration: 720, easing: 'cubic-bezier(.4,.1,.3,1)' });
+    };
+    const clear = () => { stacks.forEach((s) => s.replaceChildren()); n = 0; tally(); };
+    const deal = async () => { const id = ++turn; clear(); for (let i = 0; i < first.length; i++) { await sleep(i ? 430 : 250); if (id !== turn) return; drop(); } };
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      turn++; res.setAttribute('aria-live', 'polite');
+      if (n < all.length) { drop(); return; }
+      all = mix(all);
+      if (still) { clear(); while (n < first.length) drop(); } else deal();
+    });
+    if (!still) once(box, deal, 0.5);
+  }
+
+  /* ── sample report ── */
+  const bar = (n, v, max, you) => `<div class="rl${you ? ' you' : ''}"><span>${n}</span><div class="bar"><i style="--w:${(v / max) * 100}%"></i></div><span class="v">${v}/${max}</span></div>`;
+  const line = (a, b) => `<div class="rl txt"><b>${a}</b><span>${b}</span></div>`;
+  const REP = [
+    ['Test queries', 'Points earned per query, across five platforms', () => items.map((b, i) => bar($('span:last-child', b).textContent, sum(FIRST[i]), 15, true)).join('')],
+    ['Competitors', 'Who is named across the 25 sample answers', () => bar('A national competitor', 17, 25) + bar('A firm nearby', 12, 25) + bar('Your firm', FIRST.flat().filter((x) => x > 1).length, 25, true)],
+    ['Site review', 'What stops AI reading your site', () => line('AI crawlers', 'Two of the main crawlers are blocked in robots.txt') + line('Structured data', 'Missing: services and location are not marked up') + line('Service pages', '2 of 9 answer the question in the first paragraph') + line('Business details', 'Three versions of your address appear online')],
+    ['Sources', 'What the 25 sample answers cited', () => bar('Directories', 14, 25) + bar('LinkedIn', 11, 25) + bar('Your website', FIRST.flat().filter((x) => x === 1).length, 25, true) + bar('Review sites', 6, 25)],
+    ['First steps', 'What to do first, in order', () => line('1. Unblock crawlers', 'A one-line change. Nothing else works until this is done') + line('2. One description', 'The same facts, in the same words, on every profile') + line('3. Three key pages', 'Rewritten answer-first, starting where a competitor is named')]
+  ];
+  const tabs = $('.rep-tabs'), page = $('.rep-page');
+  tabs.innerHTML = REP.map((r, i) => `<button type="button" role="tab" id="rt${i}" aria-controls="rep-page">${r[0]}</button>`).join('');
+  const show = (i) => {
+    page.innerHTML = `<div class="ttl">${REP[i][1]}</div>${REP[i][2]()}`; page.setAttribute('aria-labelledby', 'rt' + i);
+    $$('button', tabs).forEach((b, j) => { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; });
+  };
+  $$('button', tabs).forEach((b, i, all) => {
+    b.addEventListener('click', () => show(i));
+    b.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = (i + d + all.length) % all.length; show(n); all[n].focus(); });
+  });
+  show(0);
+
+  /* ── faq: topics, and one answer always open beside the list ── */
+  {
+    const fb = $('.fqb'), ft = $$('.fqb-tabs button', fb), fg = $$('.fqb-g', fb), wide = matchMedia('(min-width:821px)');
+    const room = () => { fb.style.minHeight = ''; const a = $('.fqb-i[open] .fqb-a', fb); if (!wide.matches || !a) return; a.style.bottom = 'auto'; const need = a.offsetHeight + 2; a.style.bottom = ''; if (need > fb.offsetHeight) fb.style.minHeight = need + 'px'; };
+    const topic = (n) => {
+      ft.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+      fg.forEach((g, i) => { g.hidden = i !== n; $$('details', g).forEach((d, j) => { d.open = i === n && !j; }); });
+      room();
+    };
+    fb.classList.add('on');
+    $('.fqb-tabs', fb).hidden = false;
+    ft.forEach((b, i) => b.addEventListener('click', () => topic(i)));
+    $$('details', fb).forEach((d) => {
+      const s = $('summary', d);
+      s.addEventListener('click', (e) => {
+        if (d.open) { if (wide.matches) e.preventDefault(); return; }
+        const at = s.getBoundingClientRect().top;
+        $$('details', fb).forEach((o) => { o.open = false; });
+        /* on a phone the closing answer must not push the tapped question off the screen */
+        if (!wide.matches) scrollBy({ top: s.getBoundingClientRect().top - at, behavior: 'instant' });
+      });
+      d.addEventListener('toggle', room);
+    });
+    wide.addEventListener('change', () => { const g = fg.find((x) => !x.hidden); if (wide.matches && !$('details[open]', g)) $('details', g).open = true; room(); });
+    addEventListener('resize', room);
+    topic(0);
+  }
+})();
 </script>
 </body>
 </html>

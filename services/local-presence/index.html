@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI-ready local presence: website and Google profile | Lumicite</title>
 <meta name="description" content="A clear website, a complete Google Business Profile and consistent listings, built so people and AI systems can read them. Measured before and after.">
@@ -103,6 +104,288 @@
 <link rel="alternate" type="application/rss+xml" title="Lumicite blog" href="/feed.xml">
 
 <link rel="stylesheet" href="/assets/site.css">
+
+<style>
+  .gbp-map{position:relative;overflow:hidden;background:#F3F1ED;min-height:372px;border-left:1px solid var(--mist);--z:1;--fx:505;--fy:246;font-family:Roboto,'Helvetica Neue',Arial,sans-serif;cursor:grab;user-select:none;-webkit-user-select:none}
+  .gbp-map.drag{cursor:grabbing}
+  .mapc{position:absolute;left:50%;top:50%;width:920px;height:620px;transform-origin:0 0;transform:translate(calc(var(--fx)*var(--z)*-1px),calc(var(--fy)*var(--z)*-1px)) scale(var(--z));transition:transform .35s ease-out}
+  .drag .mapc{transition:none}
+  .mapc img{display:block;width:920px;height:620px;max-width:none}
+  .pin{position:absolute;left:0;top:0;width:0;height:0;transform:translate(calc(var(--x)*1px),calc(var(--y)*1px)) scale(calc(1/var(--z)));transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .3s}
+  .pin i{position:absolute;left:-13px;top:-35px;width:26px;height:36px;font-style:normal;filter:drop-shadow(0 1px 1.5px rgba(14,17,22,.4))}
+  .pin i svg{display:block;width:26px;height:36px}
+  .pin b{position:absolute;left:0;right:0;top:4px;text-align:center;font-size:13px;line-height:18px;font-weight:700;color:#fff}
+  .pin em{position:absolute;font-style:normal;font-size:11px;line-height:1.2;white-space:nowrap}
+  .pin.other i{left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#EA4335;border:2px solid #fff;opacity:.85}
+  .pin.old i svg{fill:#6B737D}
+  .pin.old em{top:4px;left:0;transform:translateX(-50%);background:#fff;color:#3C4043;padding:3px 7px;border-radius:4px;box-shadow:0 1px 2px rgba(14,17,22,.28)}
+  .pin.old em{transition:opacity .2s}
+  .pin.you i{left:-16px;top:-44px;width:32px;height:45px;transform:scale(0);transform-origin:50% 100%;transition:transform .2s}
+  .pin.you i svg{width:32px;height:45px;fill:#EA4335}
+  .pin.you b{left:11px;top:11px;width:10px;height:10px;border-radius:50%;background:#8C1D13}
+  .pin.you em{left:20px;top:-40px;font-size:13px;font-weight:700;color:#B3261E;opacity:0;transition:opacity .2s;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}
+  .fixed .pin.old{--x:570!important;--y:248!important;opacity:0;transition:transform .7s cubic-bezier(.5,0,.2,1) .45s,opacity .2s 1.05s}
+  .fixed .pin.old em{opacity:0;transition-delay:.35s}
+  .fixed .pin.you i{transform:none;transition:transform .4s cubic-bezier(.3,1.5,.5,1) 1.05s}
+  .fixed .pin.you em{opacity:1;transition:opacity .3s 1.3s}
+  .mattr{position:absolute;right:0;bottom:0;padding:2px 6px;background:rgba(255,255,255,.82);font-size:10px;color:#5A5F66;text-decoration:none}
+  .mattr:hover{text-decoration:underline}
+  .foot-cols{display:flex;gap:64px}
+  .foot-cols div>span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--graphite-2);margin-bottom:12px}
+  .foot-cols a{display:block;font-size:14px;color:var(--soft,#C7CCD2);line-height:2}
+  .foot-cols a:hover{color:var(--signal)}
+
+
+  /* ════════ the local presence page ════════ */
+  .tk{width:10px;height:10px;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .caption{font-family:var(--mono);font-size:12px;color:var(--graphite-2);line-height:1.6}
+
+  /* hero card */
+  .hero-grid-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;stroke:rgba(255,255,255,.055);
+    -webkit-mask-image:radial-gradient(ellipse 60% 70% at 78% 34%,#000,transparent 78%);mask-image:radial-gradient(ellipse 60% 70% at 78% 34%,#000,transparent 78%)}
+  .svc-hero{padding:148px 0 96px}
+  @media(min-width:1200px){.svc-hero .hero-kicker{white-space:nowrap;letter-spacing:.12em}}
+  .svc-hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px}
+  .lp-vis{perspective:1400px;min-width:0}
+  .lp-card{background:var(--ink-2);border:1px solid var(--line-dark);border-radius:18px;padding:16px;box-shadow:0 50px 100px -40px rgba(0,0,0,.95);transform:rotate(2deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out}
+  .lp-vis:hover .lp-card{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  .lp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+  .lp-q{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:36px;padding:0 14px;border-radius:18px;background:var(--ink-3);font-size:14px;color:var(--paper);white-space:nowrap}
+  .lens{width:15px;height:15px;flex:none;fill:none;stroke:var(--graphite-2);stroke-width:1.7;stroke-linecap:round}
+  .ltog{display:flex;background:var(--ink-3);border-radius:8px;padding:3px;flex:none}
+  .ltog button{font-family:var(--mono);font-size:12px;border:0;background:none;color:var(--graphite-2);padding:7px 11px;border-radius:6px;cursor:pointer;transition:background .2s,color .2s}
+  .ltog button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+  .gbp-map.lp-map{min-height:0;height:226px;border:0;border-radius:10px;cursor:default;--fx:528;--fy:226}
+  .lp-name{display:flex;justify-content:space-between;align-items:baseline;padding:16px 8px 10px;font-size:16px;font-weight:600}
+  .lp-name small{font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--graphite-2)}
+  .lp-rows{list-style:none;padding:0 8px}
+  .lp-rows li{display:grid;grid-template-columns:112px 1fr 18px;gap:10px;align-items:center;height:36px;border-top:1px solid var(--line-dark);font-size:14px}
+  .lp-rows .k{font-family:var(--mono);font-size:11.5px;color:var(--graphite-2)}
+  .lp-rows .v{position:relative;height:21px}
+  .lp-rows .v span{position:absolute;inset:0;white-space:nowrap;transition:opacity .35s,transform .35s}
+  .lp-rows .b{color:var(--graphite-2)}
+  .lp-rows .a{opacity:0;transform:translateY(6px);color:var(--paper);font-weight:600}
+  .lp-rows .m{width:18px;height:18px;border-radius:50%;border:1.5px dashed var(--graphite);display:flex;align-items:center;justify-content:center;color:transparent;transition:all .35s}
+  .lp-rows .done .m{background:var(--signal);border:1.5px solid var(--signal);color:var(--ink)}
+  .lp-rows .done .a{opacity:1;transform:none}
+  .lp-rows .done .b{opacity:0;transform:translateY(-6px)}
+
+  /* the problem */
+  #problem .svc-card{padding:18px 18px 26px;transition-property:opacity,transform,border-color}
+  #problem .svc-card:hover{border-color:#B9C0BA}
+  #problem .svc-card h3,#problem .svc-card p{padding:0 8px}
+  .pb{height:118px;border:1px solid var(--mist);border-radius:10px;background:var(--paper);overflow:hidden;font-size:13px;color:var(--graphite);display:flex;flex-direction:column;justify-content:center;padding:0 14px}
+  .pb:has(.pb-bar){padding:0;justify-content:flex-start}
+  .pb-bar{display:flex;align-items:center;gap:5px;height:30px;padding:0 11px;background:#E9ECE8;flex:none}
+  .pb-bar i{width:7px;height:7px;border-radius:50%;background:#C3C9C4}
+  .pb-bar span{font-family:var(--mono);font-size:11px;color:var(--graphite);margin-left:7px}
+  .pb-mid{flex:1;display:flex;align-items:center;justify-content:center}
+  .pb-r{display:flex;justify-content:space-between;gap:8px;padding:8px 0;white-space:nowrap}
+  .pb-r + .pb-r{border-top:1px solid var(--mist)}
+  .pb-r span{font-family:var(--mono);font-size:11px;line-height:20px}
+  .pb-r em{font-style:normal;color:var(--graphite-2)}
+  .pb-r b{font-weight:600;color:var(--ink)}
+  .pb-r b.bad{color:#B3261E}
+  .pb-c{align-items:center;gap:6px}
+  .stars{font-size:20px;letter-spacing:3px;color:#C3C9C4;line-height:1}
+
+  /* what is included */
+  .inc{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:32px;margin-top:48px}
+  .inc-i{grid-column:1;position:relative;padding:15px 20px 16px;border-radius:12px;border:1px solid transparent;transition:background .25s,border-color .25s}
+  .inc-i:hover{background:rgba(255,255,255,.03)}
+  .inc-i.on{background:var(--ink-2);border-color:var(--line-dark)}
+  .inc-i h3 button{font:600 17px/1.3 var(--sans);letter-spacing:-.01em;color:var(--soft,#C7CCD2);background:none;border:0;cursor:pointer;text-align:left}
+  .inc-i h3 button::after{content:"";position:absolute;inset:0;border-radius:12px}
+  .inc-i h3 button:focus-visible{outline:0}
+  .inc-i h3 button:focus-visible::after{outline:2px solid var(--signal);outline-offset:2px}
+  .inc-i.on h3 button{color:var(--paper)}
+  .inc-i p{font-size:14.5px;line-height:1.5;color:var(--graphite-2);margin-top:4px}
+  .inc-i.on p{color:var(--soft,#C7CCD2)}
+  .inc-p{grid-column:2;grid-row:1/span 12;display:none;background:var(--ink-2);border:1px solid var(--line-dark);border-radius:16px;padding:24px}
+  .inc-p.on{display:flex;animation:artIn .45s cubic-bezier(.2,.7,.2,1)}
+  @keyframes artIn{from{opacity:0;transform:translateY(8px)}}
+  .inc-cap{margin-top:22px}
+  .art{flex:1;min-width:0;background:var(--paper-2);color:var(--ink);border-radius:10px;overflow:hidden;padding:24px 28px;font-size:14.5px;display:flex;flex-direction:column}
+  .art .a-h{font-family:var(--mono);font-size:11.5px;color:var(--graphite);margin-bottom:10px}
+  .art .a-h:not(:first-child){margin-top:26px}
+  .art .s-h{font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+  .art.site,.art.prof{padding:0}
+  .s-nav{display:flex;align-items:center;gap:20px;padding:15px 28px;border-bottom:1px solid var(--mist);font-size:13px;color:var(--graphite)}
+  .s-nav b{margin-right:auto;color:var(--ink);font-size:14px;font-weight:600}
+  .s-body2{padding:28px 28px 10px}
+  .s-ans{margin:16px 0 14px;padding:14px 16px;border-radius:8px;background:rgba(47,224,174,.13);line-height:1.55}
+  .s-ans small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--signal-deep);margin-bottom:5px}
+  .s-l{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--mist);font-weight:500}
+  .s-l span + span{color:var(--signal-deep)}
+  .s-foot{margin-top:auto;padding:14px 28px;background:var(--paper);font-size:12.5px;line-height:1.6;color:var(--graphite)}
+  .gbp-map.p-map{min-height:0;flex:1;border:0;cursor:default;--fx:590;--fy:240}
+  .p-b{padding:20px 28px 16px}
+  .p-b p{color:var(--graphite);margin-top:3px;font-size:14px}
+  .p-b .ok{color:#137333;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 12px}
+  .chips span{font-size:12.5px;border:1px solid var(--mist);border-radius:14px;padding:4px 11px;color:#3A4048}
+  .t-r{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--mist);font-size:14.5px}
+  .t-r span{font-family:var(--mono);font-size:11.5px;color:var(--graphite)}
+  .t-r b{font-weight:500}
+  .p-b .t-r span{width:72px}
+  .t3 b{margin-right:auto}
+  .mk{width:18px;height:18px;flex:none;border-radius:50%;background:var(--signal-deep);color:#fff;display:flex;align-items:center;justify-content:center}
+  .fact3{background:var(--paper);border:1px solid var(--mist);border-radius:8px;padding:13px 16px;display:flex;flex-wrap:wrap;gap:3px 18px}
+  .fact3 b{font-weight:600}
+  .fact3 b:not(:only-child){width:100%}
+  .fact3 span{color:#3A4048}
+  .bub{position:relative;align-self:flex-end;max-width:400px;background:#E2F7EF;border-radius:12px 12px 3px 12px;padding:16px 18px 26px;line-height:1.55}
+  .bub .rv{display:block;margin-top:12px;padding:10px;text-align:center;border-radius:8px;background:#fff;color:var(--signal-deep);font-weight:600;font-size:14px}
+  .bub.in{align-self:flex-start;background:var(--paper);border-radius:12px 12px 12px 3px;margin-top:10px;padding:12px 18px 24px;min-width:190px}
+  .bub small{position:absolute;right:14px;bottom:7px;font-size:11px;color:var(--graphite)}
+  .code pre{font-family:var(--mono);font-size:13px;line-height:1.85;background:var(--ink);color:var(--soft,#C7CCD2);border-radius:8px;padding:18px 20px;overflow-x:auto}
+  .code pre i{font-style:normal;color:var(--signal)}
+  .c3{display:grid;grid-template-columns:96px 1fr 1fr;gap:14px;padding:17px 0;border-top:1px solid var(--mist);line-height:1.4}
+  .c3 b{font-weight:600}.c3 span{color:var(--graphite)}
+  .c3 strong{font-weight:600;color:var(--signal-deep)}
+  .c3h{border:0;padding:22px 0 9px;font-family:var(--mono);font-size:11.5px}
+  .nb{margin-top:auto;padding-top:16px;border-top:1px solid var(--mist);color:var(--graphite);font-size:13.5px;line-height:1.5}
+
+  /* how it works: the line draws, each step leaves something behind */
+  .steps li{display:flex;flex-direction:column}
+  .steps li:not(:last-child)::before{transform-origin:0 0;transition:transform .8s ease .35s}
+  :where(.js) .steps li.reveal:not(.in)::before{transform:scaleX(0)}
+  .steps li:nth-child(2){transition-delay:.15s}.steps li:nth-child(3){transition-delay:.3s}.steps li:nth-child(4){transition-delay:.45s}
+  .steps p{margin-bottom:20px}
+  .sv{margin-top:auto;height:112px;border:1px solid var(--mist);border-radius:12px;background:var(--paper-2);padding:0 18px;display:flex;flex-direction:column;justify-content:center;gap:9px;font-size:14px;color:#3A4048}
+  .sv-r{display:flex;align-items:center;gap:10px;line-height:18px}
+  .sv-r i{width:16px;height:16px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;border:1.5px dashed #B3B9B5}
+  .sv-r.y i{background:var(--signal-deep);border:0;color:#fff}
+  .sv-r .tk{width:9px;height:9px}
+  .sv-f{line-height:1.5;border-left:3px solid var(--signal-deep);padding-left:12px;font-size:13.5px}
+  .sv-f b{display:block;color:var(--ink);font-weight:600}
+
+  /* after launch */
+  .mon{display:flex;gap:2px;margin:-6px -8px -6px 0}
+  .mon button{width:32px;height:30px;border:0;border-radius:6px;background:none;color:var(--graphite-2);font-family:var(--mono);font-size:12px;cursor:pointer;transition:background .2s,color .2s}
+  .mon button:hover{color:var(--paper)}
+  .mon button[aria-pressed="true"]{background:var(--signal);color:var(--ink)}
+  .care-l .did{font-size:14.5px;font-weight:400;color:var(--soft,#C7CCD2);text-align:right;transition:opacity .16s}
+  .care-l.sw .did{opacity:0}
+
+  /* the next step */
+  .path2 .link{transform-origin:0 50%;transition:transform .9s ease .5s}
+  :where(.js) .path2.reveal:not(.in) .link{transform:scaleX(0)}
+
+  /* closing */
+  .end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:72px;align-items:center}
+  .self{border:1px solid var(--line-dark);border-radius:16px;background:var(--ink-2);padding:26px 30px 24px;min-width:0}
+  .self legend{float:left;width:100%;font-size:16.5px;font-weight:600;padding-bottom:16px}
+  .self label{clear:both;display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line-dark);font-size:15.5px;color:var(--soft,#C7CCD2);cursor:pointer}
+  .self input{position:absolute;opacity:0;width:1px;height:1px}
+  .self label i{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--graphite);flex:none;display:flex;align-items:center;justify-content:center;color:transparent;transition:background .2s,border-color .2s}
+  .self label:hover i{border-color:var(--graphite-2)}
+  .self input:checked + i{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+  .self input:checked ~ span{color:var(--paper)}
+  .self input:focus-visible + i{outline:2px solid var(--signal);outline-offset:3px}
+  .self-f{border-top:1px solid var(--line-dark);padding-top:18px}
+  .self-b{height:4px;border-radius:2px;background:var(--ink-3);overflow:hidden}
+  .self-b i{display:block;height:100%;width:100%;background:var(--signal);transform:scaleX(var(--p,0));transform-origin:0 0;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .self-f p{font-size:14.5px;color:var(--soft,#C7CCD2);margin-top:12px}
+
+  @media(min-width:821px){
+    .art .t3{padding:16px 0}
+    .chat .t2{padding:12px 0}
+    .code .t2{padding:14px 0}
+    .code pre{line-height:2.05}
+    .c3:not(.c3h){padding:30px 0}
+  }
+  @media(max-width:1080px) and (min-width:821px){
+    .svc-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+    .steps li{padding-right:18px}
+    .sv{padding:0 12px;font-size:13px}
+    .s-nav span{display:none}
+    .end{gap:40px}
+  }
+  @media(max-width:820px){
+    .svc-hero{padding:128px 0 72px}
+    .svc-hero-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+    .lp-card,.lp-vis:hover .lp-card{transform:none}
+    .lp-vis{max-width:520px}
+    .lp-card{padding:12px}
+    .lp-q{padding:0 12px;gap:8px}
+    .lp-rows li{grid-template-columns:104px 1fr 18px}
+    .inc{grid-template-columns:minmax(0,1fr);row-gap:0;margin-top:32px}
+    .inc-i{border-radius:0;border:0;border-top:1px solid var(--line-dark);padding:18px 30px 18px 0}
+    .inc-i.on,.inc-i:hover{background:none}
+    .inc-i::after{content:"+";position:absolute;right:2px;top:15px;font-size:22px;line-height:26px;color:var(--signal)}
+    .inc-i.on::after{content:"\2212"}
+    .inc-p{grid-column:1;grid-row:auto;border:0;padding:0;background:none;margin-bottom:22px}
+    .art{padding:20px 18px}
+    .s-nav{padding:14px 18px}.s-nav span{display:none}
+    .s-body2{padding:20px 18px 8px}.s-foot{padding:12px 18px}.p-b{padding:18px 18px 12px}
+    .gbp-map.p-map{flex:none;height:210px;--fx:575}
+    .t3 span{display:none}
+    .code pre{font-size:11.5px;padding:14px}
+    .c3{grid-template-columns:74px 1fr 1fr;gap:10px;font-size:13.5px}
+    .c3h{font-size:11.5px}
+    .steps li{display:block}
+    .steps p{margin-bottom:14px}
+    :where(.js) .steps li.reveal:not(.in)::before{transform:scaleY(0)}
+    .sv{max-width:280px;height:108px}
+    .care-head{flex-wrap:wrap;gap:12px}
+    .mon{margin:0 0 0 -8px;width:100%}
+    .mon button{width:44px;height:38px}
+    .care > .care-l > li{flex-direction:column;align-items:flex-start;gap:3px}
+    .care-l .did{text-align:left}
+    :where(.js) .path2.reveal:not(.in) .link{transform:scaleY(0)}
+    .path2 .link{transform-origin:50% 0}
+    .end{grid-template-columns:minmax(0,1fr);gap:44px}
+    .self{padding:22px 20px 20px}
+    .self label{padding:13px 0}
+    .foot-cols{gap:44px;flex-wrap:wrap}
+  }
+
+  /* green hero, same pattern as the blog */
+  .hero.svc-hero{background:#0E1116;background:radial-gradient(760px 560px at 74% 46%,#103F33 0%,rgba(16,63,51,0) 74%),linear-gradient(#0E1116,#0E1116)}
+  .hero.svc-hero .hero-grid-bg{stroke:rgba(190,232,217,.1);fill:rgba(190,232,217,.065);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.6),#000 62%);mask-image:linear-gradient(90deg,rgba(0,0,0,.6),#000 62%)}
+  .hero.svc-hero .hero-grid-bg .tk{fill:none;stroke:rgba(47,224,174,.62);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .hero.svc-hero .hero-kicker,.hero.svc-hero .hero-stat,.hero.svc-hero .hero-stat .src,.hero.svc-hero .trust-label{color:#9AA1A9}
+  .hero.svc-hero .hero-kicker{color:#B4BAC1}
+  .hero.svc-hero .hero-sub{color:#C7CCD2}
+  .hero.svc-hero .hero-stat,.hero.svc-hero .trust{border-top-color:rgba(255,255,255,.13)}
+  .hero.svc-hero .trust-logos .lname{color:#C7CCD2}
+  header.nav:not(.scrolled):not(.open) .nav-links > a,header.nav:not(.scrolled):not(.open) .nav-drop-btn{color:#B4BAC1}
+  header.nav:not(.scrolled):not(.open) .nav-links > a:hover,header.nav:not(.scrolled):not(.open) .nav-drop-btn:hover{color:#fff}
+  @media(max-width:980px){.hero.svc-hero .hero-grid-bg .sq{display:none}}
+
+  /* every dark section: brand black with the hero's grid, glow and squares */
+  section.dark:not(.hero),footer,header.nav,.takeaways{--ink-2:#161A20;--ink-3:#1F242C;--line-dark:rgba(255,255,255,.11);--graphite-2:#9AA1A9;--soft:#C7CCD2}
+  section.dark:not(.hero),footer{position:relative;isolation:isolate}
+  section.dark:not(.hero){--graphite-2:#9AA1A9;background:#0E1116;background:radial-gradient(760px 520px at var(--gl),#0F3F33 0%,rgba(15,63,51,0) 72%),linear-gradient(#0E1116,#0E1116)}
+  .dk-grid{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;stroke:rgba(190,232,217,.1);fill:rgba(190,232,217,.065);-webkit-mask-image:radial-gradient(1100px 800px at var(--gl),#000 0%,rgba(0,0,0,.72) 100%);mask-image:radial-gradient(1100px 800px at var(--gl),#000 0%,rgba(0,0,0,.72) 100%)}
+  section.dark:not(.hero) .kicker{color:#C7CCD2}
+  section.dark .stage:not(.next){background:#0E1116}
+  @media(max-width:1240px){.dk-grid .sq{display:none}}
+  .dark .lead,.dark .tk-list li,.dark .svc-card p,.dark .stage li,.dark .hero-sub{color:#C7CCD2}
+  :where(section.dark) .qrow .state.off,:where(section.dark) .rubric .r .pip.s1,:where(section.dark) .self label i{border-color:#747C85}
+  #contact form.contact{--ink-3:#0E1116}
+  #contact form.contact input::placeholder,#contact form.contact textarea::placeholder{color:#8A9098;opacity:1}
+  footer{background:#08090C;background:#08090C}
+  header.nav.scrolled{background:rgba(14,17,22,.94)}
+  @media(max-width:980px){header.nav.open .nav-menu{background:#0E1116}}
+  .takeaways{--ink-2:#0E1116}
+  .hero .glow{display:none}
+  .post-head.bh .byline-role{color:#B4BAC1}
+  /* small screens: the glow falls behind text, so it is softer */
+  @media(max-width:980px){#hero,section.hero.dark.svc-hero,section.blog-hero.bh,header.post-head.dark.bh{background:radial-gradient(760px 560px at 74% 60%,#0E2E27 0%,rgba(14,46,39,0) 76%),#0E1116}}
+</style>
+<style>@media (prefers-reduced-motion: reduce){.fu{opacity:1;transform:none}}</style>
+<noscript><style>
+  .reveal{opacity:1;transform:none}
+  header.nav{background:rgba(14,17,22,.96)}
+  .nav-burger{display:none!important}
+  .rep-tabs,.trend{display:none}
+  .rep-in,.dash-inner{grid-template-columns:minmax(0,1fr)}
+  .rep-page{min-height:0}
+  @media(max-width:820px){.nav-menu{display:flex!important}.nav-links{display:none!important}}
+</style></noscript>
+
 </head>
 <body>
 <div class="grain"></div>
@@ -149,6 +432,7 @@
 
 <!-- ════════════════ HERO ════════════════ -->
 <section class="hero dark svc-hero">
+  <svg class="hero-grid-bg" aria-hidden="true"><defs><pattern id="herogrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M.5 40V.5H40" fill="none"/></pattern></defs><svg x="50%" overflow="visible"><rect x="-2000" width="4000" height="1800" stroke-width="0" fill="url(#herogrid)"/><g class="sq"><rect x="-439" y="81" width="39" height="39" stroke-width="0"/><rect x="41" y="81" width="39" height="39" stroke-width="0"/><rect x="481" y="81" width="39" height="39" stroke-width="0"/><rect x="641" y="201" width="39" height="39" stroke-width="0"/><rect x="681" y="361" width="39" height="39" stroke-width="0"/><rect x="601" y="561" width="39" height="39" stroke-width="0"/><rect x="81" y="721" width="39" height="39" stroke-width="0"/><rect x="401" y="721" width="39" height="39" stroke-width="0"/><rect x="-679" y="321" width="39" height="39" stroke-width="0"/><rect x="-639" y="601" width="39" height="39" stroke-width="0"/><rect x="-39" y="601" width="39" height="39" stroke-width="0"/></g></svg></svg>
   <div class="glow"></div>
   <div class="wrap svc-hero-grid">
     <div>
@@ -160,11 +444,22 @@
         <a class="btn-ghost" href="#included"><span class="u">see what's included</span></a>
       </div>
     </div>
-    <!-- three public sources (site, map profile, listing) carrying the same lit line -->
-    <div class="facts fu d4" aria-hidden="true">
-      <div class="fact f-site"><div class="bar"><i></i><i></i><i></i></div><span class="w70"></span><span class="lit"></span><span class="w50"></span></div>
-      <div class="fact f-map"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><span class="w50"></span><span class="lit"></span><span class="w70"></span></div></div>
-      <div class="fact f-list"><span class="w70"></span><span class="lit"></span><span class="w90"></span><span class="w50"></span></div>
+    <!-- the same sample firm before and after: three addresses become one -->
+    <div class="lp-vis fu d4">
+      <div class="lp-card">
+        <div class="lp-top">
+          <div class="lp-q"><svg class="lens" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.600"/><path d="m10.600 10.600 3.400 3.400"/></svg>ca firm near me</div>
+          <div class="ltog" role="group" aria-label="Compare before and after"><button type="button" aria-pressed="true">before</button><button type="button" aria-pressed="false">after</button></div>
+        </div>
+        <div class="gbp-map lp-map"><div class="mapc" aria-hidden="true"><img src="/assets/local-map.svg" width="920" height="620" alt="" draggable="false"><span class="pin other" style="--x:742;--y:318"><i></i></span><span class="pin other" style="--x:690;--y:120"><i></i></span><span class="pin other" style="--x:330;--y:196"><i></i></span><span class="pin old" style="--x:410;--y:284"><i><svg viewBox="0 0 26 36"><path d="M13 .8C6.200.8.8 6.200.8 13c0 8.600 9.400 12.400 11.200 21.400.2 1 1.800 1 2 0C15.800 25.400 25.200 21.600 25.200 13 25.200 6.200 19.800.8 13 .8z"/></svg><b>?</b></i><em>directory</em></span><span class="pin old" style="--x:446;--y:184"><i><svg viewBox="0 0 26 36"><path d="M13 .8C6.200.8.8 6.200.8 13c0 8.600 9.400 12.400 11.200 21.400.2 1 1.800 1 2 0C15.800 25.400 25.200 21.600 25.200 13 25.200 6.200 19.800.8 13 .8z"/></svg><b>?</b></i><em>social page</em></span><span class="pin old" style="--x:647;--y:222"><i><svg viewBox="0 0 26 36"><path d="M13 .8C6.200.8.8 6.200.8 13c0 8.600 9.400 12.400 11.200 21.400.2 1 1.800 1 2 0C15.800 25.400 25.200 21.600 25.200 13 25.200 6.200 19.800.8 13 .8z"/></svg><b>?</b></i><em>Google profile</em></span><span class="pin you" style="--x:570;--y:248"><i><svg viewBox="0 0 26 36"><path d="M13 .8C6.200.8.8 6.200.8 13c0 8.600 9.400 12.400 11.200 21.400.2 1 1.800 1 2 0C15.800 25.400 25.200 21.600 25.200 13 25.200 6.200 19.800.8 13 .8z"/></svg><b></b></i><em>Example &amp;<br>Associates</em></span></div><a class="mattr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+        <div class="lp-name"><span>Example &amp; Associates</span><small>sample firm</small></div>
+        <ul class="lp-rows">
+          <li><span class="k">website</span><span class="v"><span class="b">none found</span><span class="a">yourfirm.in</span></span><span class="m"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></span></li>
+          <li><span class="k">google profile</span><span class="v"><span class="b">DN Road, Fort</span><span class="a">Veer Nariman Rd, Fort</span></span><span class="m"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></span></li>
+          <li><span class="k">directory</span><span class="v"><span class="b">Jamshedji Tata Rd</span><span class="a">Veer Nariman Rd, Fort</span></span><span class="m"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></span></li>
+          <li><span class="k">social page</span><span class="v"><span class="b">Maharshi Karve Rd</span><span class="a">Veer Nariman Rd, Fort</span></span><span class="m"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -180,27 +475,52 @@
       </div>
     </div>
     <div class="svc-cards four">
-      <div class="svc-card reveal"><span class="state off" aria-hidden="true"></span><h3>No website</h3><p>There is no page of your own that explains what you do.</p></div>
-      <div class="svc-card reveal"><span class="state off" aria-hidden="true"></span><h3>An incomplete profile</h3><p>Hours, services or photos are missing, or the listing is marked closed.</p></div>
-      <div class="svc-card reveal"><span class="state off" aria-hidden="true"></span><h3>Details that don&#39;t match</h3><p>Different addresses or phone numbers appear on different sites.</p></div>
-      <div class="svc-card reveal"><span class="state off" aria-hidden="true"></span><h3>Few recent reviews</h3><p>Clients have little to compare you on.</p></div>
+      <div class="svc-card reveal"><div class="pb" aria-hidden="true"><div class="pb-bar"><i></i><i></i><i></i><span>yourfirm.in</span></div><div class="pb-mid">This site can't be reached</div></div><h3>No website</h3><p>There is no page of your own that explains what you do.</p></div>
+      <div class="svc-card reveal"><div class="pb" aria-hidden="true"><div class="pb-r"><span>hours</span><em>not added</em></div><div class="pb-r"><span>services</span><em>not added</em></div><div class="pb-r"><span>status</span><b class="bad">Marked closed</b></div></div><h3>An incomplete profile</h3><p>Hours, services or photos are missing, or the listing is marked closed.</p></div>
+      <div class="svc-card reveal"><div class="pb" aria-hidden="true"><div class="pb-r"><span>website</span><b>Veer Nariman Rd</b></div><div class="pb-r"><span>google</span><b class="bad">DN Road</b></div><div class="pb-r"><span>directory</span><b class="bad">Jamshedji Tata Rd</b></div></div><h3>Details that don&#39;t match</h3><p>Different addresses or phone numbers appear on different sites.</p></div>
+      <div class="svc-card reveal"><div class="pb pb-c" aria-hidden="true"><div class="stars">★★★★★</div><div>Last review: 3 years ago</div></div><h3>Few recent reviews</h3><p>Clients have little to compare you on.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ════════════════ WHAT'S INCLUDED ════════════════ -->
-<section class="dark" id="included">
+<section class="dark" id="included" style="--gl:88% 4%">
+  <svg class="dk-grid" aria-hidden="true"><defs><pattern id="dkgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M.5 40V.5H40" fill="none"/></pattern></defs><svg x="50%" overflow="visible"><rect x="-2000" width="4000" height="3600" stroke-width="0" fill="url(#dkgrid)"/><g class="sq"><rect x="81" y="161" width="39" height="39" stroke-width="0"/><rect x="321" y="121" width="39" height="39" stroke-width="0"/><rect x="481" y="161" width="39" height="39" stroke-width="0"/><rect x="601" y="481" width="39" height="39" stroke-width="0"/><rect x="-639" y="361" width="39" height="39" stroke-width="0"/><rect x="-679" y="721" width="39" height="39" stroke-width="0"/><rect x="641" y="841" width="39" height="39" stroke-width="0"/><rect x="121" y="961" width="39" height="39" stroke-width="0"/><rect x="361" y="961" width="39" height="39" stroke-width="0"/></g></svg></svg>
   <div class="wrap">
     <div class="kicker reveal"><span>what's included</span><span class="rule"></span></div>
     <h2 class="reveal">One fixed package, done for you.</h2>
-    <div class="svc-cards">
-      <div class="svc-card reveal"><span class="state on" aria-hidden="true"></span><h3>Website</h3><p>Mobile-first, fast, and written so each service has a clear answer.</p></div>
-      <div class="svc-card reveal"><span class="state on" aria-hidden="true"></span><h3>Google Business Profile</h3><p>Claimed or corrected, completed, and kept in your ownership.</p></div>
-      <div class="svc-card reveal"><span class="state on" aria-hidden="true"></span><h3>Consistent listings</h3><p>The same name, address and phone number on the directories that matter.</p></div>
-      <div class="svc-card reveal"><span class="state on" aria-hidden="true"></span><h3>Review process</h3><p>A simple way to ask real clients for honest reviews.</p></div>
-      <div class="svc-card reveal"><span class="state on" aria-hidden="true"></span><h3>Search setup</h3><p>Structured data, sitemap, and submission to Google and Bing.</p></div>
-      <div class="svc-card reveal"><span class="state on" aria-hidden="true"></span><h3>Before-and-after check</h3><p>The same searches on Google, Maps and AI assistants, before the work and again after launch.</p></div>
+    <div class="inc reveal">
+      <div class="inc-i on"><h3><button type="button" aria-expanded="true" aria-controls="inc-0">Website</button></h3><p>Mobile-first, fast, and written so each service has a clear answer.</p></div>
+      <div class="inc-p on" id="inc-0"><div class="art site"><div class="pb-bar"><i></i><i></i><i></i><span>yourfirm.in/gst-registration</span></div>
+  <div class="s-nav"><b>Example &amp; Associates</b><span>GST</span><span>Audit</span><span>Tax</span><span>Contact</span></div>
+  <div class="s-body2"><div class="s-h">GST registration for new companies</div><div class="s-ans"><small>the answer comes first</small>Example &amp; Associates registers new companies for GST. You send four documents, and the firm files and follows up until the number is issued.</div>
+  <div class="s-l"><span>Which documents do I need?</span><span>+</span></div><div class="s-l"><span>What does it cost?</span><span>+</span></div><div class="s-l"><span>Who will handle my file?</span><span>+</span></div><div class="s-l"><span>What happens after registration?</span><span>+</span></div></div>
+  <div class="s-foot">Veer Nariman Rd, Fort, Mumbai<br>Mon to Sat, 10 to 7</div></div></div>
+      <div class="inc-i"><h3><button type="button" aria-expanded="false" aria-controls="inc-1">Google Business Profile</button></h3><p>Claimed or corrected, completed, and kept in your ownership.</p></div>
+      <div class="inc-p" id="inc-1"><div class="art prof"><div class="gbp-map p-map fixed"><div class="mapc" aria-hidden="true"><img src="/assets/local-map.svg" width="920" height="620" alt="" draggable="false"><span class="pin other" style="--x:742;--y:318"><i></i></span><span class="pin other" style="--x:690;--y:120"><i></i></span><span class="pin other" style="--x:330;--y:196"><i></i></span><span class="pin you" style="--x:570;--y:248"><i><svg viewBox="0 0 26 36"><path d="M13 .8C6.200.8.8 6.200.8 13c0 8.600 9.400 12.400 11.200 21.400.2 1 1.800 1 2 0C15.800 25.400 25.200 21.600 25.200 13 25.200 6.200 19.800.8 13 .8z"/></svg><b></b></i><em>Example &amp;<br>Associates</em></span></div><a class="mattr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+  <div class="p-b"><div class="s-h">Example &amp; Associates</div><p>Chartered accountant, Fort</p><p><b class="ok">Open</b>, closes 7 pm</p><div class="chips"><span>GST</span><span>Audit</span><span>Income tax</span><span>Company registration</span><span>+5</span></div>
+  <div class="t-r"><span>owner</span><b>You</b></div><div class="t-r"><span>manager</span><b>Lumicite, removable at any time</b></div></div></div></div>
+      <div class="inc-i"><h3><button type="button" aria-expanded="false" aria-controls="inc-2">Consistent listings</button></h3><p>The same name, address and phone number on the directories that matter.</p></div>
+      <div class="inc-p" id="inc-2"><div class="art"><div class="a-h">agreed facts</div><div class="fact3"><b>Example &amp; Associates</b><span>Veer Nariman Rd, Fort, Mumbai</span><span>022 xxxx 1400</span></div>
+  <div class="a-h">where they appear</div><div class="t-r t3"><b>Your website</b><span>name, address, phone</span><i class="mk"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i></div><div class="t-r t3"><b>Google</b><span>name, address, phone</span><i class="mk"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i></div><div class="t-r t3"><b>Bing</b><span>name, address, phone</span><i class="mk"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i></div><div class="t-r t3"><b>Local directory</b><span>name, address, phone</span><i class="mk"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i></div><div class="t-r t3"><b>Professional directory</b><span>name, address, phone</span><i class="mk"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i></div><div class="t-r t3"><b>Social page</b><span>name, address, phone</span><i class="mk"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i></div></div></div>
+      <div class="inc-i"><h3><button type="button" aria-expanded="false" aria-controls="inc-3">Review process</button></h3><p>A simple way to ask real clients for honest reviews.</p></div>
+      <div class="inc-p" id="inc-3"><div class="art chat"><div class="a-h">message to a client, sent after the work is done</div><div class="bub">Hello, thank you for trusting us with your GST filing. If you have two minutes, would you share an honest review? It helps others know what to expect.<span class="rv">Write a review</span><small>10:42</small></div><div class="bub in">Of course, just posted it.<small>10:51</small></div>
+  <div class="a-h">how it is asked</div><div class="t-r t2"><i class="mk"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i><b>Every client is asked, not only the happy ones</b></div><div class="t-r t2"><i class="mk"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i><b>No gifts or discounts for a review</b></div><div class="t-r t2"><i class="mk"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i><b>The link opens your Google review form</b></div></div></div>
+      <div class="inc-i"><h3><button type="button" aria-expanded="false" aria-controls="inc-4">Search setup</button></h3><p>Structured data, sitemap, and submission to Google and Bing.</p></div>
+      <div class="inc-p" id="inc-4"><div class="art code"><div class="a-h">structured data on your website</div><pre>{
+  <i>"@type"</i>: "AccountingService",
+  <i>"name"</i>: "Example &amp; Associates",
+  <i>"address"</i>: "Veer Nariman Rd, Fort",
+  <i>"areaServed"</i>: "Mumbai",
+  <i>"openingHours"</i>: "Mo-Sa 10:00-19:00",
+  <i>"url"</i>: "https://yourfirm.in"
+}</pre><div class="a-h">sitemap.xml</div><div class="t-r t2"><i class="mk"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i><b>Lists every page of the site</b></div><div class="t-r t2"><i class="mk"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i><b>Submitted to Google</b></div><div class="t-r t2"><i class="mk"><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i><b>Submitted to Bing</b></div></div></div>
+      <div class="inc-i"><h3><button type="button" aria-expanded="false" aria-controls="inc-5">Before-and-after check</button></h3><p>The same searches on Google, Maps and AI assistants, before the work and again after launch.</p></div>
+      <div class="inc-p" id="inc-5"><div class="art chk"><div class="a-h">search used both times</div><div class="fact3"><b>ca firm in fort, mumbai</b></div><div class="c3 c3h"><span></span><span>before</span><span>after</span></div>
+  <div class="c3"><b>Google</b><span>No website to show</span><strong>Website found</strong></div><div class="c3"><b>Maps</b><span>Old address, no hours</span><strong>Right address, open hours</strong></div><div class="c3"><b>AI assistant</b><span>Unsure of the address</span><strong>Gives the right address</strong></div>
+  <p class="nb">You get both sets of results, including anything that did not change.</p></div></div>
     </div>
+    <p class="caption inc-cap">Samples for an invented CA firm. Your own will carry your services and facts.</p>
   </div>
 </section>
 
@@ -210,16 +530,17 @@
     <div class="kicker reveal"><span>how it works</span><span class="rule"></span></div>
     <h2 class="reveal">Measured first, then built.</h2>
     <ol class="steps">
-      <li class="reveal"><span class="n" aria-hidden="true">1</span><h3>Baseline</h3><p>Lumicite records how you appear today.</p></li>
-      <li class="reveal"><span class="n" aria-hidden="true">2</span><h3>Build</h3><p>The website, profile and listings are prepared from one agreed set of facts.</p></li>
-      <li class="reveal"><span class="n" aria-hidden="true">3</span><h3>Launch</h3><p>Everything goes live and is submitted to search engines.</p></li>
-      <li class="reveal"><span class="n" aria-hidden="true">4</span><h3>Re-test</h3><p>About 60 days after launch, the same checks are run again and shared with you.</p></li>
+      <li class="reveal"><span class="n" aria-hidden="true">1</span><h3>Baseline</h3><p>Lumicite records how you appear today.</p><div class="sv" aria-hidden="true"><div class="sv-r todo"><i></i>website</div><div class="sv-r todo"><i></i>google profile</div><div class="sv-r todo"><i></i>listings</div></div></li>
+      <li class="reveal"><span class="n" aria-hidden="true">2</span><h3>Build</h3><p>The website, profile and listings are prepared from one agreed set of facts.</p><div class="sv" aria-hidden="true"><div class="sv-f"><b>one set of facts</b>name<br>address and phone<br>hours and services</div></div></li>
+      <li class="reveal"><span class="n" aria-hidden="true">3</span><h3>Launch</h3><p>Everything goes live and is submitted to search engines.</p><div class="sv" aria-hidden="true"><div class="sv-r y"><i><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i>website live</div><div class="sv-r y"><i><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i>sent to Google</div><div class="sv-r y"><i><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i>sent to Bing</div></div></li>
+      <li class="reveal"><span class="n" aria-hidden="true">4</span><h3>Re-test</h3><p>About 60 days after launch, the same checks are run again and shared with you.</p><div class="sv" aria-hidden="true"><div class="sv-r y"><i><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i>website</div><div class="sv-r y"><i><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i>google profile</div><div class="sv-r y"><i><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i>listings</div></div></li>
     </ol>
   </div>
 </section>
 
 <!-- ════════════════ AFTER LAUNCH ════════════════ -->
-<section class="dark" id="after-launch">
+<section class="dark" id="after-launch" style="--gl:8% 94%">
+  <svg class="dk-grid" aria-hidden="true"><svg x="50%" overflow="visible"><rect x="-2000" width="4000" height="3600" stroke-width="0" fill="url(#dkgrid)"/><g class="sq"><rect x="-399" y="161" width="39" height="39" stroke-width="0"/><rect x="-199" y="121" width="39" height="39" stroke-width="0"/><rect x="-479" y="521" width="39" height="39" stroke-width="0"/><rect x="-239" y="561" width="39" height="39" stroke-width="0"/><rect x="601" y="161" width="39" height="39" stroke-width="0"/><rect x="641" y="441" width="39" height="39" stroke-width="0"/><rect x="-639" y="321" width="39" height="39" stroke-width="0"/><rect x="321" y="601" width="39" height="39" stroke-width="0"/></g></svg></svg>
   <div class="wrap">
     <div class="kicker reveal"><span>after launch</span><span class="rule"></span></div>
     <div class="care-grid">
@@ -228,12 +549,12 @@
         <p class="lead reveal">Profiles go out of date and competitors keep moving. Monthly care covers Google profile updates, review requests, small website changes, and a short AI visibility check.</p>
       </div>
       <div class="care reveal">
-        <div class="care-head" aria-hidden="true"><span>monthly care, by month</span><span class="months"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></span></div>
-        <ul>
-          <li><span>Google profile updates</span><span class="months" aria-hidden="true"><i class="on" style="transition-delay:130ms"></i><i class="on" style="transition-delay:260ms"></i><i class="on" style="transition-delay:390ms"></i><i class="on" style="transition-delay:520ms"></i><i class="on" style="transition-delay:650ms"></i><i class="on" style="transition-delay:780ms"></i></span></li>
-          <li><span>Review requests</span><span class="months" aria-hidden="true"><i class="on" style="transition-delay:130ms"></i><i class="on" style="transition-delay:260ms"></i><i class="on" style="transition-delay:390ms"></i><i class="on" style="transition-delay:520ms"></i><i class="on" style="transition-delay:650ms"></i><i class="on" style="transition-delay:780ms"></i></span></li>
-          <li><span>Small website changes</span><span class="months" aria-hidden="true"><i class="on" style="transition-delay:130ms"></i><i class="on" style="transition-delay:260ms"></i><i class="on" style="transition-delay:390ms"></i><i class="on" style="transition-delay:520ms"></i><i class="on" style="transition-delay:650ms"></i><i class="on" style="transition-delay:780ms"></i></span></li>
-          <li><span>A short AI visibility check</span><span class="months" aria-hidden="true"><i class="on" style="transition-delay:130ms"></i><i class="on" style="transition-delay:260ms"></i><i class="on" style="transition-delay:390ms"></i><i class="on" style="transition-delay:520ms"></i><i class="on" style="transition-delay:650ms"></i><i class="on" style="transition-delay:780ms"></i></span></li>
+        <div class="care-head"><span>a sample six months</span><span class="mon" role="group" aria-label="Choose a month"><button type="button" aria-label="Month 1" aria-pressed="true">1</button><button type="button" aria-label="Month 2" aria-pressed="false">2</button><button type="button" aria-label="Month 3" aria-pressed="false">3</button><button type="button" aria-label="Month 4" aria-pressed="false">4</button><button type="button" aria-label="Month 5" aria-pressed="false">5</button><button type="button" aria-label="Month 6" aria-pressed="false">6</button></span></div>
+        <ul class="care-l" aria-live="polite">
+          <li data-m="New office photos added|Festival hours added|Two services added|Tax deadline reminder posted|Old phone number removed|Team photo replaced"><span>Google profile updates</span><span class="did">New office photos added</span></li>
+          <li data-m="Every client from the month asked|Every client from the month asked|Two clients reminded once|Every client from the month asked|One client reminded once|Every client from the month asked"><span>Review requests</span><span class="did">Every client from the month asked</span></li>
+          <li data-m="GST page updated|New partner added|Audit questions added|Holiday notice added|Fees page made clearer|Office directions updated"><span>Small website changes</span><span class="did">GST page updated</span></li>
+          <li data-m="Address given correctly|An old phone number found|Phone number now correct|A new service missing|Service now mentioned|Facts still correct"><span>A short AI visibility check</span><span class="did">Address given correctly</span></li>
         </ul>
         <div class="care-not">
           <div class="care-head">not included</div>
@@ -298,7 +619,8 @@
 </section>
 
 <!-- ════════════════ THE NEXT STEP ════════════════ -->
-<section class="dark" id="next-step">
+<section class="dark" id="next-step" style="--gl:10% 50%">
+  <svg class="dk-grid" aria-hidden="true"><svg x="50%" overflow="visible"><rect x="-2000" width="4000" height="3600" stroke-width="0" fill="url(#dkgrid)"/><g class="sq"><rect x="-439" y="321" width="39" height="39" stroke-width="0"/><rect x="-239" y="281" width="39" height="39" stroke-width="0"/><rect x="-119" y="321" width="39" height="39" stroke-width="0"/><rect x="601" y="201" width="39" height="39" stroke-width="0"/><rect x="641" y="481" width="39" height="39" stroke-width="0"/><rect x="-639" y="481" width="39" height="39" stroke-width="0"/><rect x="-319" y="681" width="39" height="39" stroke-width="0"/><rect x="161" y="641" width="39" height="39" stroke-width="0"/></g></svg></svg>
   <div class="wrap">
     <div class="kicker reveal"><span>the next step</span><span class="rule"></span></div>
     <div class="sec-head">
@@ -366,11 +688,22 @@
 </section>
 
 <!-- ════════════════ CLOSING CTA ════════════════ -->
-<section class="dark" id="start">
+<section class="dark" id="start" style="--gl:90% 6%">
+  <svg class="dk-grid" aria-hidden="true"><svg x="50%" overflow="visible"><rect x="-2000" width="4000" height="3600" stroke-width="0" fill="url(#dkgrid)"/><g class="sq"><rect x="-399" y="81" width="39" height="39" stroke-width="0"/><rect x="-159" y="41" width="39" height="39" stroke-width="0"/><rect x="-279" y="481" width="39" height="39" stroke-width="0"/><rect x="-479" y="481" width="39" height="39" stroke-width="0"/><rect x="601" y="121" width="39" height="39" stroke-width="0"/><rect x="641" y="361" width="39" height="39" stroke-width="0"/><rect x="-639" y="241" width="39" height="39" stroke-width="0"/><rect x="161" y="521" width="39" height="39" stroke-width="0"/></g></svg></svg>
   <div class="wrap">
+    <div class="end"><div>
     <h2 class="reveal">See what clients find today.</h2>
     <p class="lead reveal">Request a free check. Lumicite will look up your business on Google, Maps and an AI assistant, and send you what it finds.</p>
     <div class="cta-row reveal"><a class="btn btn-primary" href="/#contact">Request a free check <span class="ar">→</span></a></div>
+    </div>
+    <fieldset class="self reveal"><legend>Check yourself first. Tick what is true today.</legend>
+      <label><input type="checkbox"><i><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i><span>My website explains each service</span></label>
+      <label><input type="checkbox"><i><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i><span>My Google hours are right</span></label>
+      <label><input type="checkbox"><i><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i><span>My address is the same everywhere</span></label>
+      <label><input type="checkbox"><i><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i><span>A client reviewed us in the last three months</span></label>
+      <label><input type="checkbox"><i><svg class="tk" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.800l4.600-5.400"/></svg></i><span>An AI assistant gets my details right</span></label>
+      <div class="self-f"><div class="self-b" aria-hidden="true"><i></i></div><p role="status">0 of 5 in place</p></div>
+    </fieldset></div>
   </div>
 </section>
 
@@ -387,6 +720,10 @@
           <span class="wm">lumicite</span>
         </a>
         <div class="foot-tag">how AI sees your firm.</div>
+      </div>
+      <div class="foot-cols">
+        <div><span>services</span><a href="/#audit">AI visibility audit</a><a href="/services/local-presence/">AI-ready local presence</a><a href="/#how">How Lumicite measures</a></div>
+        <div><span>reading</span><a href="/blog/geo-guide-professional-services/">The guide to GEO</a><a href="/blog/entity-brief/">The entity brief</a><a href="/blog/">All posts</a></div>
       </div>
       <div class="foot-contact">
         <a href="mailto:contact@lumicite.in">contact@lumicite.in</a><br>
@@ -410,5 +747,94 @@
 </footer>
 
 <script src="/assets/site.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = matchMedia('(min-width: 821px)');
+
+  /* hero: three addresses become one */
+  const map = $('.lp-map'), rows = $$('.lp-rows li'), tb = $$('.ltog button');
+  const setHero = (after) => {
+    tb.forEach((b, i) => b.setAttribute('aria-pressed', (i === 1) === after));
+    rows.forEach((r, i) => { clearTimeout(r._t); r._t = setTimeout(() => r.classList.toggle('done', after), still ? 0 : i * 160); });
+    map.classList.toggle('fixed', after);
+  };
+  let chose = false;
+  tb.forEach((b, i) => b.addEventListener('click', () => { chose = true; setHero(i === 1); }));
+  if (still) setHero(true);
+  else {
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(() => { if (!chose) setHero(true); }, 2400); }
+    }, { threshold: 0.5 });
+    io.observe(map);
+  }
+  const vis = $('.lp-vis'), card = $('.lp-card');
+  if (!still) {
+    vis.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || !wide.matches) return;
+      const r = vis.getBoundingClientRect();
+      card.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 5 + 'deg');
+      card.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 5 + 'deg');
+    });
+    vis.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+  }
+
+  /* what is included: tabs on a wide screen, an accordion on a phone */
+  const items = $$('.inc-i'), pans = $$('.inc-p'), inc = $('.inc');
+  const show = (n) => items.forEach((it, i) => {
+    it.classList.toggle('on', i === n); pans[i].classList.toggle('on', i === n);
+    $('button', it).setAttribute('aria-expanded', i === n);
+  });
+  let auto = !still;
+  items.forEach((it, i) => $('button', it).addEventListener('click', () => {
+    auto = false;
+    const shut = !wide.matches && it.classList.contains('on');
+    const y = it.getBoundingClientRect().top;
+    show(shut ? -1 : i);
+    // keep the tapped heading where it was when a panel above it closes
+    if (!wide.matches) scrollBy({ top: it.getBoundingClientRect().top - y, behavior: 'instant' });
+  }));
+  wide.addEventListener('change', () => { if (wide.matches && !$('.inc-i.on')) show(0); });
+  inc.addEventListener('pointerenter', () => { auto = false; });
+  inc.addEventListener('focusin', () => { auto = false; });
+  if (auto) {
+    const io = new IntersectionObserver(async (es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      for (let i = 1; i <= items.length; i++) {
+        await new Promise((r) => setTimeout(r, 3200));
+        if (!auto || !wide.matches) return;
+        show(i % items.length);
+      }
+    }, { threshold: 0.6 });
+    io.observe(inc);
+  }
+
+  /* monthly care */
+  const list = $('.care-l'), mb = $$('.mon button');
+  let mt;
+  mb.forEach((b, n) => b.addEventListener('click', () => {
+    mb.forEach((x) => x.setAttribute('aria-pressed', x === b));
+    list.classList.add('sw'); clearTimeout(mt);
+    mt = setTimeout(() => {
+      $$('li', list).forEach((li) => { $('.did', li).textContent = li.dataset.m.split('|')[n]; });
+      list.classList.remove('sw');
+    }, still ? 0 : 160);
+  }));
+
+  /* self check */
+  const box = $$('.self input'), msg = $('.self-f p');
+  const tally = () => {
+    const n = box.filter((b) => b.checked).length;
+    $('.self-b').style.setProperty('--p', n / box.length);
+    msg.textContent = n === box.length ? 'All 5 in place. The free check can confirm it.'
+      : n ? `${n} of 5 in place. The free check looks at the rest.` : '0 of 5 in place';
+  };
+  box.forEach((b) => b.addEventListener('change', tally));
+  tally();
+})();
+</script>
 </body>
 </html>
